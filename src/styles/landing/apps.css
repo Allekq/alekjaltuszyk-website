@@ -1,6 +1,4 @@
-/* App directory and simple app headers. */
-
-@import "./app-showcase.css";
+/* Simple app header, shared by the PlanKept article pages and the get pages. */
 
 .simple-site-header {
   padding: var(--space-lg) 0 0;
@@ -30,11 +28,5 @@
 
   .simple-site-header__brand {
     padding-inline: 0.4rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .app-grid__link {
-    transition: none;
   }
 }

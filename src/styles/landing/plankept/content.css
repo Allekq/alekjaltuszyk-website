@@ -10,7 +10,8 @@
 
 .plan-kept-breadcrumbs {
   align-items: center;
-  color: var(--color-text-soft);
+  /* Full text colour: the softer one fell under 4.5:1 over the dark backdrop glow. */
+  color: var(--color-text);
   display: flex;
   flex-wrap: wrap;
   font-size: 0.88rem;
@@ -21,13 +22,21 @@
 }
 
 .plan-kept-breadcrumbs a {
+  align-items: center;
+  display: inline-flex;
+  min-height: var(--tap-min);
   transition: color var(--motion-standard);
 }
 
 .plan-kept-breadcrumbs a:hover,
 .plan-kept-breadcrumbs a:focus-visible {
-  color: var(--color-text);
+  color: var(--color-text-strong);
   outline: none;
+}
+
+.plan-kept-breadcrumbs a:focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 2px;
 }
 
 .plan-kept-content-hero {
@@ -148,6 +157,14 @@
   line-height: 1.08;
 }
 
+/* Sections span the full 64rem shell; body copy keeps a reading measure so
+   desktop lines stay near 75 characters instead of ~130. */
+.plan-kept-content-section > p,
+.plan-kept-content-section > ul,
+.plan-kept-comparison__intro {
+  max-width: var(--container-reading);
+}
+
 .plan-kept-content-section ul,
 .plan-kept-comparison ul {
   display: grid;
@@ -165,7 +182,6 @@
 .plan-kept-comparison__intro {
   display: grid;
   gap: 0.75rem;
-  max-width: 48rem;
 }
 
 .plan-kept-comparison h2 {

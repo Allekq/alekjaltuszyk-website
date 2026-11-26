@@ -1,0 +1,95 @@
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .js .hero-section__visual .reflection-story-visual__stage,
+  .js .hero-section__visual .floating-feature-card,
+  .js .feature-card[data-reveal],
+  .js .why-showcase[data-reveal] .why-showcase__visual,
+  .js .why-showcase[data-reveal] .why-showcase__copy > *,
+  .js .why-story-beat,
+  .js .positioning-panel[data-fold-panel],
+  .js .positioning-panel__list li {
+    filter: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .landing-header,
+  .nav-pills__highlight,
+  .nav-pill,
+  .nav-pill__glow,
+  .landing-button,
+  .landing-brand,
+  .landing-header__bar,
+  .landing-header__mobile-nav,
+  .landing-header__cta,
+  .feature-card,
+  .feature-card::before,
+  .why-showcase__visual,
+  .why-showcase__copy > *,
+  .why-story-beat,
+  .why-story-beat::before,
+  .why-story-beat::after,
+  .why-growth-stage,
+  .why-growth-stage::after,
+  .why-growth-stage__scan,
+  .why-growth-stage__entry-shimmer,
+  .why-relic-card,
+  .why-relic-card::before,
+  .why-relic-card__growth-panel,
+  .why-growth-stage__timeline-fill,
+  .why-growth-stage__timeline-marker,
+  .why-growth-stage__metric,
+  .why-growth-stage__signal-bar,
+  .why-growth-stage__prepared-bar,
+  .positioning-panel,
+  .positioning-panel::before,
+  .positioning-panel__list li,
+  .reflection-story-visual__stage,
+  .reflection-story-visual__image,
+  .floating-feature-card,
+  .floating-feature-card__inner,
+  .step-card__content,
+  .step-card__media,
+  .step-card__media::before,
+  .step-card__image,
+  .step-card__node,
+  .faq-item__content,
+  .faq-item__icon {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .landing-surface,
+  .landing-header__bar,
+  .why-relic-card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .landing-surface {
+    background:
+      linear-gradient(180deg, light-dark(var(--color-surface-light), rgba(26, 31, 48, 0.98)), light-dark(var(--color-surface-light), rgba(16, 20, 33, 0.98))),
+      light-dark(var(--color-surface-light), rgba(20, 25, 40, 0.96));
+  }
+
+  .landing-header__bar {
+    background: light-dark(var(--color-surface-light), rgba(10, 16, 27, 0.88));
+  }
+
+  .landing-header.is-scrolled .landing-header__bar {
+    background: light-dark(var(--color-surface-light), rgba(8, 14, 24, 0.94));
+  }
+
+  .why-relic-card {
+    background:
+      linear-gradient(180deg, light-dark(var(--color-surface-light), rgba(18, 24, 38, 0.98)), light-dark(var(--color-surface-light), rgba(10, 14, 24, 0.96))),
+      light-dark(var(--color-surface-light), rgba(13, 17, 28, 0.94));
+  }
+}

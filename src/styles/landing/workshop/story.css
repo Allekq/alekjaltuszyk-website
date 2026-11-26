@@ -354,13 +354,20 @@
   transform-origin: top;
   transform: scaleY(var(--thread-progress, 0));
 }
+/* A full-rail box moved by transform, so scroll updates never trigger layout. */
 .workshop-history__rail b {
   position: absolute;
-  left: -2px;
-  top: calc(var(--thread-progress, 0) * 100%);
+  inset: 0 auto 0 -2px;
+  width: 6px;
+  transform: translateY(calc(var(--thread-progress, 0) * 100%));
+}
+.workshop-history__rail b::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 0;
   width: 6px;
   height: 16px;
-  margin-top: -8px;
   border-radius: 4px;
   background: var(--w-accent);
 }

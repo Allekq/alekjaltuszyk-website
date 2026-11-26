@@ -42,15 +42,25 @@ export const setupParallax = () => {
     const viewportHeight = Math.max(window.innerHeight, 1);
     const viewportCentre = viewportHeight / 2;
 
-    layers.forEach(({ element, speed }) => {
+    // Measure every layer before writing to any of them. Interleaving the two
+    // makes each read recompute the style the previous write just dirtied.
+    const shifts = layers.map(({ element }) => {
       const rect = element.getBoundingClientRect();
 
       if (rect.bottom < -viewportHeight || rect.top > viewportHeight * 2) {
-        return;
+        return null;
       }
 
       const centre = rect.top + rect.height / 2;
-      const shift = clamp((viewportCentre - centre) / viewportHeight, -1.2, 1.2);
+      return clamp((viewportCentre - centre) / viewportHeight, -1.2, 1.2);
+    });
+
+    layers.forEach(({ element, speed }, index) => {
+      const shift = shifts[index];
+
+      if (shift === null) {
+        return;
+      }
 
       setVar(element, "--parallax-shift", shift.toFixed(4));
       setVar(element, "--parallax-y", `${(shift * speed).toFixed(2)}px`);

@@ -524,6 +524,8 @@ export function createIsland(environment: THREE.Texture): SpatialModel {
   pennant.position.set(0, 0.86, 0);
   assemble(flag, 0.81, 0.98, 0.8);
   const butterflies = createButterflies(root);
+  const pos = new THREE.Vector3(),
+    tangent = new THREE.Vector3();
   return {
     ...model,
     update({ progress, pointerX, pointerY, reduced, time }) {
@@ -545,8 +547,8 @@ export function createIsland(environment: THREE.Texture): SpatialModel {
         r.position.z = -2.65 + i * 0.45 + Math.sin(p * 5 + i) * 0.035;
       });
       const walk = smoothstep(0.78, 1, p) * 0.93;
-      const pos = path.getPoint(walk),
-        tangent = path.getTangent(walk);
+      path.getPoint(walk, pos);
+      path.getTangent(walk, tangent);
       traveller.visible = p > 0.78;
       traveller.position.copy(pos);
       traveller.rotation.y = Math.atan2(tangent.x, tangent.z);

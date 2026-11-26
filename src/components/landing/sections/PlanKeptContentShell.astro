@@ -6,7 +6,7 @@ import type {
   PlanKeptLink,
 } from "../../../config/planKeptContent";
 import ActionButton from "../ui/ActionButton.astro";
-import SimpleSiteHeader from "./SimpleSiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
 
 interface PlanKeptContentAction {
   label: string;
@@ -43,9 +43,11 @@ const {
   sourceLinks = [],
   heroActions = [],
 } = Astro.props as Props;
----
 
-<SimpleSiteHeader brand={planKeptConfig.name} brandHref={planKeptConfig.homeHref} />
+// Content pages already get the layout's site header, so the PlanKept brand
+// lives in the breadcrumb rather than a second stacked header bar. The footer
+// matches /apps/PlanKept/support/.
+---
 
 <div class="plan-kept-content-shell">
   <nav class="plan-kept-breadcrumbs" aria-label="Breadcrumb">
@@ -161,3 +163,5 @@ const {
     </section>
   ) : null}
 </div>
+
+<SiteFooter links={planKeptConfig.footerLinks} showBrand={false} showSocials={false} />

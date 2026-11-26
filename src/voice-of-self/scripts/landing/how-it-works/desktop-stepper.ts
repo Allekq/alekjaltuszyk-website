@@ -1,3 +1,4 @@
+import { createFrameClock, getFrameLerpAmount } from "../shared/frame-smoothing";
 import { createCoarseViewportResizeGuard } from "../shared/stable-viewport";
 
 import { clamp, lerp } from "./shared";
@@ -85,9 +86,11 @@ export const setupDesktopHowItWorks = () => {
     .filter((state): state is DesktopRootState => state !== null);
 
   let frameId = 0;
+  const clock = createFrameClock();
   const ignoreResize = createCoarseViewportResizeGuard();
 
-  const tick = () => {
+  const tick = (now: number) => {
+    const amount = getFrameLerpAmount(0.18, clock.tick(now));
     let keepAnimating = false;
 
     states.forEach((state) => {
@@ -96,14 +99,19 @@ export const setupDesktopHowItWorks = () => {
       if (Math.abs(delta) < 0.001) {
         state.currentProgress = state.targetProgress;
       } else {
-        state.currentProgress = lerp(state.currentProgress, state.targetProgress, 0.18);
+        state.currentProgress = lerp(state.currentProgress, state.targetProgress, amount);
         keepAnimating = true;
       }
 
       applyProgress(state, state.currentProgress);
     });
 
-    frameId = keepAnimating ? window.requestAnimationFrame(tick) : 0;
+    if (keepAnimating) {
+      frameId = window.requestAnimationFrame(tick);
+    } else {
+      frameId = 0;
+      clock.reset();
+    }
   };
 
   const ensureAnimation = () => {

@@ -5,8 +5,12 @@
   gap: clamp(2rem, 5vw, 5rem);
   padding-block: clamp(3rem, 7vw, 6rem);
 }
+.workshop-practice {
+  /* Scroll distance that drives the recording while the stage is pinned. */
+  --film-runway: clamp(1400px, 240svh, 2600px);
+}
 .workshop-practice[data-film-active] {
-  height: calc(100svh + clamp(1400px, 240svh, 2600px));
+  height: calc(100svh + var(--film-runway));
 }
 .workshop-practice[data-film-active] .workshop-practice__pin {
   position: sticky;
@@ -14,6 +18,11 @@
   height: 100svh;
   display: flex;
   align-items: center;
+}
+/* The pinned stage is centred in a full-height pin, so its own empty lower half
+   already separates it from the footer. */
+.workshop-practice[data-film-active] + .workshop-footer {
+  padding-top: clamp(1.5rem, 3vw, 3rem);
 }
 .workshop-practice h2 {
   font-size: clamp(2.6rem, 4vw, 4.5rem);
@@ -126,11 +135,20 @@
   transform-origin: left;
   transform: scaleX(var(--film-progress, 0));
 }
-@media (max-width: 48rem) {
+/* Smaller screens ask for less thumb travel to play the recording through. */
+@media (max-width: 62rem) {
+  .workshop-practice {
+    --film-runway: clamp(1100px, 170svh, 1800px);
+  }
+}
+/* Stack the copy so the film can use the full width. */
+@media (max-width: 48rem), (max-width: 62rem) and (orientation: portrait) {
   .workshop-practice__stage {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
+}
+@media (max-width: 48rem) {
   .workshop-practice h2 {
     font-size: 2.8rem;
     margin-block: 0.8rem;

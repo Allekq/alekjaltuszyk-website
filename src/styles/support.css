@@ -1,8 +1,16 @@
-@import "./landing/shared.css";
+/* Support pages use the shared surface, buttons and footer only — not the
+   app-landing shell or the scroll-motion layer. */
+@import "./landing/shared/base.css";
+@import "./landing/shared/footer.css";
+@import "./landing/shared/motion.css";
 
 .support-guide__email {
+  align-items: center;
   color: var(--color-text-strong);
+  display: inline-flex;
   font-size: clamp(1rem, 2.5vw, 1.35rem);
+  justify-self: start;
+  min-height: var(--tap-min, 2.75rem); /* fallback: see footer.css */
   overflow-wrap: anywhere;
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -22,4 +30,62 @@
 .support-guide .action-button:focus-visible {
   outline: 2px solid var(--color-text-strong);
   outline-offset: 4px;
+}
+
+/* Root support directory: one card per app. */
+.support-directory__grid {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: 1fr;
+}
+/* Explicit column counts so a leftover card can span its row instead of
+   sitting alone beside empty space (7 cards: 2+2+2+1 or 3+3+1). */
+@media (min-width: 40rem) {
+  .support-directory__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .support-directory__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 64rem) {
+  .support-directory__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .support-directory__item:last-child:nth-child(odd) { grid-column: auto; }
+  .support-directory__item:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+  .support-directory__item:last-child:nth-child(3n + 2) { grid-column: span 2; }
+}
+.support-directory__item { grid-template-rows: auto 1fr auto auto; }
+.support-directory__link {
+  align-items: center;
+  color: var(--color-text-strong);
+  display: inline-flex;
+  font-weight: 700;
+  gap: var(--space-xs);
+  justify-self: start;
+  min-height: var(--tap-min);
+  text-decoration: underline;
+  text-decoration-color: var(--color-line-strong);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--motion-standard);
+}
+.support-directory__link span { transition: transform var(--motion-standard); }
+.support-directory__link:hover,
+.support-directory__link:focus-visible { text-decoration-color: currentColor; }
+.support-directory__link:hover span,
+.support-directory__link:focus-visible span { transform: translateX(0.2rem); }
+.support-directory__email {
+  color: var(--color-text-soft);
+  font-size: var(--text-body-sm);
+  justify-self: start;
+  overflow-wrap: anywhere;
+}
+.support-directory__closing { text-align: center; }
+.support-directory__email:hover,
+.support-directory__closing a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.support-directory :is(.support-directory__link, .support-directory__email, .support-directory__closing a):focus-visible {
+  outline: 2px solid var(--color-text-strong);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .support-directory__link,
+  .support-directory__link span { transition: none; }
 }

@@ -1,4 +1,7 @@
 /** Circuit state lives only in this page's memory. No storage or network calls. */
+/** How long one wire takes to fill; each gate passes the signal on after one stage. */
+const STAGE_MS = 240;
+
 export function setupLogicCircuits() {
   const circuits = [...document.querySelectorAll<HTMLElement>("[data-logic-circuit]")];
   if (!circuits.length) return;
@@ -12,20 +15,32 @@ export function setupLogicCircuits() {
     if (circuit.dataset.interactive !== "true") continue;
     const inputs = { a: true, b: true };
     const buttons = [...circuit.querySelectorAll<HTMLButtonElement>("[data-input]")];
+    const result = circuit.querySelector("[data-circuit-result]");
+    let pending: number[] = [];
+    const setSignal = (key: string, value: boolean) => {
+      circuit.querySelectorAll<SVGElement>(`[data-signal="${key}"]`).forEach((node) => {
+        node.dataset.high = String(value);
+      });
+      const text = circuit.querySelector(`[data-value="${key}"]`);
+      if (text) text.textContent = String(Number(value));
+    };
+    // The signal travels: inputs, then the AND output, then the inverter, one
+    // wire-draw apart. Reduced motion applies every stage at once.
     const render = () => {
+      pending.forEach(clearTimeout);
+      pending = [];
       const and = inputs.a && inputs.b;
-      const values = { ...inputs, and, out: !and };
-      for (const [key, value] of Object.entries(values)) {
-        circuit.querySelectorAll<SVGElement>(`[data-signal="${key}"]`).forEach((node) => {
-          node.dataset.high = String(value);
-        });
-        const text = circuit.querySelector(`[data-value="${key}"]`);
-        if (text) text.textContent = String(Number(value));
-      }
+      const stages: [string, boolean][][] = [[["a", inputs.a], ["b", inputs.b]], [["and", and]], [["out", !and]]];
+      const stageMs = motion.matches ? 0 : STAGE_MS;
+      circuit.style.setProperty("--logic-stage", `${stageMs}ms`);
+      stages.forEach((stage, index) => {
+        const apply = () => stage.forEach(([key, value]) => setSignal(key, value));
+        if (!index || !stageMs) apply();
+        else pending.push(window.setTimeout(apply, index * stageMs));
+      });
       for (const button of buttons) {
         button.setAttribute("aria-pressed", String(inputs[button.dataset.input as "a" | "b"]));
       }
-      const result = circuit.querySelector("[data-circuit-result]");
       if (result) result.textContent = `${Number(inputs.a)} AND ${Number(inputs.b)} = ${Number(and)}; NOT ${Number(and)} = ${Number(!and)}`;
     };
     for (const button of buttons) {
@@ -35,6 +50,7 @@ export function setupLogicCircuits() {
         render();
       }, { signal });
     }
+    signal.addEventListener("abort", () => pending.forEach(clearTimeout));
     circuit.querySelectorAll<HTMLElement>(".logic-circuit__controls, [data-circuit-hint]").forEach((node) => { node.hidden = false; });
     render();
   }

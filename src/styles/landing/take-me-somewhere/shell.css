@@ -175,7 +175,6 @@ body:has(.tms-page) > .theme-picker {
 }
 
 .tms-hero__ticket {
-  backdrop-filter: blur(16px);
   background: linear-gradient(155deg, light-dark(var(--app-surface-light), rgb(18 44 36 / 94%)), light-dark(var(--app-surface-light), rgb(6 18 15 / 94%)));
   border: 1px solid color-mix(in srgb, var(--tms-sun) 30%, transparent);
   border-radius: 1rem;
@@ -374,22 +373,65 @@ body:has(.tms-page) > .theme-picker {
   }
 }
 
+/*
+ * Each swing overshoots its new bearing and settles back before resting, the
+ * way a damped needle does, rather than gliding between angles at one speed.
+ */
 @keyframes tms-needle-loop {
   0%,
   100% {
     rotate: -34deg;
   }
 
+  6% {
+    rotate: 24deg;
+  }
+
+  10% {
+    rotate: 9deg;
+  }
+
+  13%,
   30% {
     rotate: 14deg;
   }
 
+  35% {
+    rotate: -17deg;
+  }
+
+  39% {
+    rotate: -4deg;
+  }
+
+  42%,
   55% {
     rotate: -8deg;
   }
 
+  61% {
+    rotate: 35deg;
+  }
+
+  65% {
+    rotate: 22deg;
+  }
+
+  68%,
   80% {
     rotate: 26deg;
+  }
+
+  87% {
+    rotate: -45deg;
+  }
+
+  91% {
+    rotate: -29deg;
+  }
+
+  94% {
+    rotate: -34deg;
   }
 }
 

@@ -158,7 +158,6 @@
 }
 
 .abc-tree-scene__frame {
-  backdrop-filter: blur(20px);
   background: linear-gradient(165deg, light-dark(var(--app-surface-light), rgb(38 24 58 / 80%)), light-dark(var(--app-surface-light), rgb(12 8 22 / 90%)));
   border: 1px solid var(--app-line);
   border-radius: clamp(1.2rem, 2.6vw, 1.9rem);
@@ -198,7 +197,6 @@
   font-weight: 800;
   gap: 0.45rem;
   letter-spacing: 0.1em;
-  opacity: calc(0.3 + var(--item-progress) * 0.7);
   text-transform: uppercase;
   transition: color var(--motion-standard);
 }
@@ -210,6 +208,8 @@
 .abc-tree-scene__legend-dot {
   border-radius: 999px;
   height: 0.55rem;
+  /* The dot carries the "not yet" state; fading the label too left its text unreadable. */
+  opacity: calc(0.3 + var(--item-progress) * 0.7);
   transform: scale(calc(0.5 + var(--item-progress) * 0.5));
   width: 0.55rem;
 }

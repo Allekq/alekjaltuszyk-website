@@ -33,7 +33,9 @@ export const setupRevealOnScroll = () => {
     },
     {
       threshold: 0.16,
-      rootMargin: "0px 0px -40px 0px",
+      // The tall top margin counts everything above the viewport as seen, so a
+      // jump past a section (anchor link, fast fling) cannot leave it hidden.
+      rootMargin: "100000px 0px -40px 0px",
     },
   );
 

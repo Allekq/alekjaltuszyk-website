@@ -13,11 +13,17 @@
   display: flex;
   flex-wrap: wrap;
   font-size: var(--text-body-sm);
-  gap: var(--space-xs);
+  gap: 0 var(--space-xs);
+  /* The links below are full-height touch targets; pull the row back to one
+     line box so the page keeps its original spacing. */
+  margin-block: calc((1lh - var(--tap-min)) / 2);
 }
 
 .visibility-breadcrumb a {
+  align-items: center;
   color: var(--color-text-muted);
+  display: inline-flex;
+  min-height: var(--tap-min);
   transition: color var(--motion-quick);
 }
 
@@ -222,4 +228,12 @@
   .visibility-link-list a {
     transition: none;
   }
+}
+
+/* Keyboard focus gets a ring, not only the hover colour. */
+.visibility-breadcrumb a:focus-visible,
+.visibility-card h2 a:focus-visible,
+.visibility-link-list a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }

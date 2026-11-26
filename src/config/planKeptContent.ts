@@ -25,9 +25,6 @@ const buildUpdatePath = (slug: string) => planKeptContentPaths.update(slug);
 export const planKeptCategorySentence =
   "PlanKept is a resolution enforcement app that motivates you with reminders, app limits, and proof-aware follow-through until the real-life goal is achieved.";
 
-export const planKeptProofSentence =
-  "Proof Review can use your explanation, allowed Apple Health step or workout evidence, and supporting images when available.";
-
 export const planKeptHeroExamples = [
   "Block social apps until the walk is done.",
   "Keep video apps limited until a workout clears.",
@@ -537,6 +534,3 @@ export const getPlanKeptAnswerPage = (slug: string) =>
 
 export const getPlanKeptComparisonPage = (slug: string) =>
   planKeptComparisonPages.find((page) => page.slug === slug);
-
-export const getPlanKeptUpdatePost = (slug: string) =>
-  planKeptUpdatePosts.find((post) => post.slug === slug);

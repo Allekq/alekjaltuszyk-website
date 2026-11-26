@@ -38,10 +38,8 @@ export interface StoryTreeEdge {
 
 export interface StoryTreeEnding {
   at: number;
-  emote: string;
   id: string;
   kind: EndingKind;
-  label: string;
   scale: number;
   x: number;
   y: number;
@@ -189,27 +187,25 @@ export const buildStoryTree = ({
 
   // Endings sit on the final column. The app's three ending kinds are mixed so
   // no branch direction reads as "the safe one".
-  const endingPlan: { kind: EndingKind; emote: string; label: string }[] = [
-    { kind: "win", emote: "☀", label: "Daybreak" },
-    { kind: "neutral", emote: "◐", label: "Even trade" },
-    { kind: "death", emote: "✕", label: "The drop" },
-    { kind: "win", emote: "☀", label: "Carried out" },
-    { kind: "neutral", emote: "◐", label: "Still there" },
-    { kind: "death", emote: "✕", label: "Cold water" },
-    { kind: "win", emote: "☀", label: "Long way round" },
-    { kind: "neutral", emote: "◐", label: "Walked away" },
+  const endingPlan: readonly EndingKind[] = [
+    "win",
+    "neutral",
+    "death",
+    "win",
+    "neutral",
+    "death",
+    "win",
+    "neutral",
   ];
 
   const leafNodes = nodes.filter((node) => node.depth === depth);
   const endings: StoryTreeEnding[] = leafNodes.map((node, index) => {
-    const plan = endingPlan[index % endingPlan.length];
+    const kind = endingPlan[index % endingPlan.length];
 
     return {
       at: round(Math.min(lead + depth * levelSpan + index * 0.012, 0.97)),
-      emote: plan.emote,
       id: `end-${node.id}`,
-      kind: plan.kind,
-      label: plan.label,
+      kind,
       scale: round(1 / Math.max(levelSpan * 0.7, 0.02)),
       x: node.x,
       y: node.y,

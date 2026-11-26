@@ -9,7 +9,6 @@
 
 .abc-player {
   --demo-progress: 0;
-  backdrop-filter: blur(22px);
   background: linear-gradient(168deg, light-dark(var(--app-surface-light), rgb(40 26 62 / 88%)), light-dark(var(--app-surface-light), rgb(13 9 24 / 94%)));
   border: 1px solid var(--app-line);
   border-radius: clamp(1.2rem, 2.6vw, 1.8rem);
@@ -21,25 +20,37 @@
   position: relative;
 }
 
+/*
+ * Gradients cannot be transitioned, but a registered colour can: the glow's
+ * tint is a typed custom property, so reaching an ending fades it instead of
+ * snapping. Browsers without @property simply swap the colour.
+ */
+@property --abc-player-glow {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: rgb(255 157 77 / 16%);
+}
+
 .abc-player::before {
-  background: radial-gradient(80% 60% at 50% 0%, rgb(255 157 77 / 16%), transparent 70%);
+  --abc-player-glow: rgb(255 157 77 / 16%);
+  background: radial-gradient(84% 64% at 50% 0%, var(--abc-player-glow), transparent 72%);
   content: "";
   inset: 0;
   pointer-events: none;
   position: absolute;
-  transition: background var(--motion-slow);
+  transition: --abc-player-glow var(--motion-slow);
 }
 
 .abc-player[data-demo-ending="win"]::before {
-  background: radial-gradient(85% 65% at 50% 0%, rgb(255 208 138 / 24%), transparent 72%);
+  --abc-player-glow: rgb(255 208 138 / 24%);
 }
 
 .abc-player[data-demo-ending="death"]::before {
-  background: radial-gradient(85% 65% at 50% 0%, rgb(255 123 123 / 22%), transparent 72%);
+  --abc-player-glow: rgb(255 123 123 / 22%);
 }
 
 .abc-player[data-demo-ending="neutral"]::before {
-  background: radial-gradient(85% 65% at 50% 0%, rgb(86 223 212 / 20%), transparent 72%);
+  --abc-player-glow: rgb(86 223 212 / 20%);
 }
 
 .abc-player > * {
@@ -103,16 +114,48 @@
   width: 100%;
 }
 
+/*
+ * Every panel shares one grid cell. Once the script is running, the inactive
+ * ones stay in layout (invisible and inert), so the stage is always as tall as
+ * its tallest scene at the current width: moving between scenes never shifts
+ * the controls under the visitor's finger, with no hand-tuned min-height.
+ */
 .abc-player__stage {
   align-content: start;
   display: grid;
-  min-height: clamp(17rem, 34vh, 20rem);
 }
 
 .abc-player__panel {
-  animation: abc-panel-in 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  align-content: start;
   display: grid;
   gap: clamp(0.7rem, 1.8vw, 1.05rem);
+  grid-area: 1 / 1;
+}
+
+/*
+ * The leaving scene fades out first and the entering one starts as it goes, so
+ * the two never share the cell at readable opacity. The entry fill is
+ * `backwards`, not `both`: Chrome will not transition a property a CSS
+ * animation is still holding, so a `both` fill silently cancelled the fade-out.
+ */
+.abc-player__panel {
+  --abc-panel-leave: 140ms;
+}
+
+.abc-player__panel.is-active {
+  animation: abc-panel-in 460ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+[data-demo-ready] .abc-player__panel.is-active {
+  animation-delay: calc(var(--abc-panel-leave) * 0.8);
+}
+
+[data-demo-ready] .abc-player__panel:not(.is-active) {
+  opacity: 0;
+  transition:
+    opacity var(--abc-panel-leave) ease,
+    visibility 0s linear var(--abc-panel-leave);
+  visibility: hidden;
 }
 
 /* `display` here outranks the UA's `[hidden] { display: none }`, so say it again. */
@@ -214,27 +257,45 @@
   background: radial-gradient(120% 100% at 0% 100%, rgb(86 223 212 / 30%), transparent 68%);
 }
 
-.abc-answer:hover,
 .abc-answer:focus-visible {
   outline: none;
   transform: translateY(-2px);
 }
 
-.abc-answer:hover::after,
 .abc-answer:focus-visible::after {
   opacity: 1;
 }
 
-.abc-answer--yes:hover,
 .abc-answer--yes:focus-visible {
   border-color: color-mix(in srgb, var(--abc-ember) 58%, transparent);
   box-shadow: 0 16px 34px rgb(255 157 77 / 18%);
 }
 
-.abc-answer--no:hover,
 .abc-answer--no:focus-visible {
   border-color: color-mix(in srgb, var(--abc-tide) 58%, transparent);
   box-shadow: 0 16px 34px rgb(86 223 212 / 16%);
+}
+
+/* Hover only where hover exists: after a tap on a phone it would stay lit on
+   whichever button ends up under the finger in the next scene. */
+@media (hover: hover) {
+  .abc-answer:hover {
+    transform: translateY(-2px);
+  }
+
+  .abc-answer:hover::after {
+    opacity: 1;
+  }
+
+  .abc-answer--yes:hover {
+    border-color: color-mix(in srgb, var(--abc-ember) 58%, transparent);
+    box-shadow: 0 16px 34px rgb(255 157 77 / 18%);
+  }
+
+  .abc-answer--no:hover {
+    border-color: color-mix(in srgb, var(--abc-tide) 58%, transparent);
+    box-shadow: 0 16px 34px rgb(86 223 212 / 16%);
+  }
 }
 
 .abc-answer:active {
@@ -357,6 +418,12 @@
 .abc-player__control:focus-visible:not(:disabled) {
   border-color: color-mix(in srgb, var(--abc-ember) 55%, transparent);
   outline: none;
+}
+
+.abc-player__replay:focus-visible,
+.abc-player__control:focus-visible:not(:disabled) {
+  outline: 2px solid var(--abc-ember);
+  outline-offset: 3px;
 }
 
 .abc-player__control:disabled {
@@ -668,16 +735,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .abc-player__panel,
+  .abc-player__panel.is-active,
   .abc-player__token,
   .abc-head__pivot,
   .abc-head__pulse,
+  /* The looping head's own rule is more specific than the bare classes above. */
+  .abc-head--loop :is(.abc-head__pivot, .abc-head__pulse),
   .abc-ending-mark--win .abc-ending-mark__glyph {
     animation: none;
   }
 
   .abc-answer,
   .abc-answer::after,
+  [data-demo-ready] .abc-player__panel:not(.is-active),
   .abc-player__meter-fill,
   .abc-player::before,
   .abc-player__control,

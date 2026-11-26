@@ -1,0 +1,114 @@
+---
+/*
+ * Not-found page. GitHub Pages serves `/404.html` for every unknown path, at
+ * any depth, so every link and asset here has to be root-relative — which is
+ * what `siteRoutes` and `withBase()` already produce.
+ */
+import "../styles/home.css";
+import "../styles/landing/workshop/not-found.css";
+import WorkshopHeader from "../components/landing/sections/home/WorkshopHeader.astro";
+import WorkshopFooter from "../components/landing/sections/home/WorkshopFooter.astro";
+import ArrowIcon from "../components/landing/ui/ArrowIcon.astro";
+import { siteRoutes } from "../config/routes";
+import { siteConfig } from "../config/site";
+import { apps } from "../lib/appState";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const places = [
+  { label: "Home", note: "The workshop", href: siteRoutes.home.href },
+  { label: "Apps", note: "The collection", href: siteConfig.appsHref },
+  ...apps
+    .filter((app) => !app.external)
+    .map((app) => ({ label: app.shortName, note: "App", href: app.href })),
+  { label: "Support", note: "Help", href: siteRoutes.support.href },
+  { label: "Legal", note: "Documents", href: siteRoutes.legal.href },
+];
+---
+
+<SiteLayout
+  title="Page not found"
+  description="This page does not exist. Find the homepage, the app collection, support and legal documents from here."
+  pageType="landing"
+  workshopShell
+  robotsContent="noindex,follow"
+  noCanonical
+>
+  <div class="workshop workshop-directory workshop-lost" id="top">
+    <a class="workshop-skip" href="#places">Skip to working links</a>
+    <WorkshopHeader directory />
+    <section
+      class="workshop-directory__intro w-container"
+      aria-labelledby="lost-title"
+    >
+      <div>
+        <p class="w-eyebrow">
+          <span class="w-status-dot" aria-hidden="true"></span> Error 404 / off
+          the map
+        </p>
+        <h1 id="lost-title">
+          Nothing here.<br />
+          <em>Not yet.</em>
+        </h1>
+      </div>
+      <div>
+        <svg
+          class="workshop-lost__trail"
+          viewBox="0 0 240 90"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            class="workshop-lost__trail-line"
+            d="M6 70C40 20 78 86 116 50S184 14 206 40"
+            pathLength="1"></path>
+          <circle class="workshop-lost__trail-end" cx="206" cy="40" r="3.5"
+          ></circle>
+          <path class="workshop-lost__trail-mark" d="m221 23 13 13m0-13-13 13"
+          ></path>
+        </svg>
+        <p class="workshop-directory__count">
+          This page moved, or it never existed.
+        </p>
+        <p class="w-section-description">
+          The rest of the workshop is still where you left it.
+        </p>
+        <a class="w-text-link" href={siteRoutes.home.href}>
+          Back home <span aria-hidden="true"
+            ><ArrowIcon direction="up-right" /></span
+          >
+        </a>
+      </div>
+    </section>
+    <section
+      class="workshop-lost__places w-container"
+      id="places"
+      aria-label="Pages that do exist"
+    >
+      <div class="workshop-directory__rule">
+        <span class="w-eyebrow">Pages that do exist</span>
+        <span class="w-eyebrow">
+          {String(places.length).padStart(2, "0")} / Ways out
+        </span>
+      </div>
+      <ul class="workshop-lost__list" role="list">
+        {
+          places.map((place, index) => (
+            <li style={`--lost-index:${index}`}>
+              <a href={place.href}>
+                <span class="workshop-lost__number" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span class="workshop-lost__label">{place.label}</span>
+                <span class="workshop-lost__note">{place.note}</span>
+                <span class="workshop-lost__arrow" aria-hidden="true">
+                  <ArrowIcon direction="right" />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <WorkshopFooter />
+  </div>
+</SiteLayout>

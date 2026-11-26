@@ -1,0 +1,115 @@
+.download-callout {
+  margin-inline: auto;
+  max-width: 40rem;
+  padding: clamp(2rem, 5vw, 3rem);
+  text-align: center;
+}
+
+.download-callout__title {
+  color: var(--color-text-strong);
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 5vw, 3.3rem);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.05;
+  margin: 0 0 var(--space-md);
+  text-wrap: balance;
+}
+
+.download-callout__body,
+.download-callout__caption {
+  margin: 0;
+}
+
+.download-callout__body {
+  color: var(--color-text-muted);
+  font-size: var(--text-body-lg);
+  line-height: 1.75;
+}
+
+.download-callout__actions {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: var(--space-sm);
+  justify-content: center;
+  margin: var(--space-xl) 0 var(--space-md);
+}
+
+.download-callout__caption {
+  color: var(--color-text-dim);
+  font-size: var(--text-caption);
+}
+
+.download-callout__caption a {
+  color: var(--color-accent-strong);
+  text-decoration-color: rgb(var(--rgb-accent) / 0.28);
+  text-underline-offset: 0.18em;
+  transition:
+    color var(--motion-standard),
+    text-decoration-color var(--motion-standard);
+}
+
+.download-callout__caption a:hover,
+.download-callout__caption a:focus-visible {
+  color: var(--color-text-strong);
+  text-decoration-color: light-dark(var(--color-text-muted), rgba(240, 216, 169, 0.72));
+}
+
+.site-footer {
+  border-top: 1px solid var(--color-divider);
+  margin-top: var(--space-xl);
+  padding: var(--space-lg) 0 var(--space-sm);
+}
+
+.site-footer__inner {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
+  justify-content: space-between;
+}
+
+.site-footer__brand {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-strong));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.site-footer__links a,
+.site-footer__copy {
+  color: var(--color-text-dim);
+  font-size: var(--text-caption);
+}
+
+/* Taller tap area without moving anything: the padding is cancelled by the
+   negative margin, and it stays within the row gap so rows never overlap. */
+.site-footer__links a {
+  margin-block: calc(var(--space-xs) * -1);
+  padding-block: var(--space-xs);
+  transition:
+    color var(--motion-standard),
+    opacity var(--motion-standard),
+    transform var(--motion-standard);
+}
+
+.site-footer__links a:hover {
+  color: var(--color-text);
+  transform: translateY(-1px);
+}
+
+.site-footer__links a:focus-visible {
+  color: var(--color-text);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  transform: translateY(-1px);
+}

@@ -27,7 +27,8 @@ const supportDraftLines = [
 ];
 const supportBody = supportDraftLines.join("\r\n");
 const appStoreHref = voiceOfSelfAppStoreHref;
-const logoImagePath = "/media/apps/voice-of-self/app-icon-light.png";
+const logoImagePath = "/media/apps/voice-of-self/app-icon-512.png";
+const faviconPath = "/media/apps/voice-of-self/app-icon-180.png";
 const defaultSocialImagePath = "/media/apps/voice-of-self/app-icon-480.jpg";
 const appleTouchIconHref = withBase("/media/apps/voice-of-self/app-icon-180.png");
 export const voiceOfSelfAIUsageBody = aiUsageBody.trim();
@@ -89,7 +90,7 @@ export const siteConfig = {
   socialImageHeight: 480,
   socialImageType: "image/jpeg",
   appleTouchIconHref,
-  faviconHref: withBase(logoImagePath),
+  faviconHref: withBase(faviconPath),
   faviconType: "image/png",
   homeHref: siteRoutes.apps.voiceOfSelf.href,
   answersHref: siteRoutes.apps.voiceOfSelfAnswers.href,

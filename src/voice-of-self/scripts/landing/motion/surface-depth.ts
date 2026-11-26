@@ -1,3 +1,5 @@
+import { createFrameClock, getFrameLerpAmount } from "../shared/frame-smoothing";
+
 const resetSurfaceDepth = (element: HTMLElement) => {
   element.style.setProperty("--surface-shift-x", "0px");
   element.style.setProperty("--surface-shift-y", "0px");
@@ -84,12 +86,24 @@ const resetSurfaceTarget = (state: SurfaceState) => {
   state.targetStrength = 0;
 };
 
-const renderSurfaceState = (state: SurfaceState) => {
-  state.currentX = lerp(state.currentX, state.targetX, 0.18);
-  state.currentY = lerp(state.currentY, state.targetY, 0.18);
-  state.currentGlowX = lerp(state.currentGlowX, state.targetGlowX, 0.18);
-  state.currentGlowY = lerp(state.currentGlowY, state.targetGlowY, 0.18);
-  state.currentStrength = lerp(state.currentStrength, state.targetStrength, 0.16);
+const settleThreshold = 0.001;
+
+const isSurfaceSettled = (state: SurfaceState) =>
+  Math.abs(state.targetX - state.currentX) <= settleThreshold &&
+  Math.abs(state.targetY - state.currentY) <= settleThreshold &&
+  Math.abs(state.targetGlowX - state.currentGlowX) <= settleThreshold &&
+  Math.abs(state.targetGlowY - state.currentGlowY) <= settleThreshold &&
+  Math.abs(state.targetStrength - state.currentStrength) <= settleThreshold;
+
+const renderSurfaceState = (state: SurfaceState, frameMs: number) => {
+  const moveAmount = getFrameLerpAmount(0.18, frameMs);
+  const strengthAmount = getFrameLerpAmount(0.16, frameMs);
+
+  state.currentX = lerp(state.currentX, state.targetX, moveAmount);
+  state.currentY = lerp(state.currentY, state.targetY, moveAmount);
+  state.currentGlowX = lerp(state.currentGlowX, state.targetGlowX, moveAmount);
+  state.currentGlowY = lerp(state.currentGlowY, state.targetGlowY, moveAmount);
+  state.currentStrength = lerp(state.currentStrength, state.targetStrength, strengthAmount);
 
   state.element.classList.toggle("is-depth-active", state.currentStrength > 0.045);
   state.element.style.setProperty(
@@ -152,28 +166,37 @@ export const setupSurfaceDepth = () => {
   });
 
   let frameId = 0;
+  const clock = createFrameClock();
+  // Only surfaces that are still moving are written each frame; resting cards
+  // keep their last values instead of being re-styled on every pointer move.
+  const movingStates = new Set<SurfaceState>();
 
-  const render = () => {
-    let keepAnimating = false;
+  const render = (now: number) => {
+    const frameMs = clock.tick(now);
 
-    states.forEach((state) => {
-      renderSurfaceState(state);
+    movingStates.forEach((state) => {
+      renderSurfaceState(state, frameMs);
 
-      if (
-        Math.abs(state.targetX - state.currentX) > 0.001 ||
-        Math.abs(state.targetY - state.currentY) > 0.001 ||
-        Math.abs(state.targetGlowX - state.currentGlowX) > 0.001 ||
-        Math.abs(state.targetGlowY - state.currentGlowY) > 0.001 ||
-        Math.abs(state.targetStrength - state.currentStrength) > 0.001
-      ) {
-        keepAnimating = true;
+      if (isSurfaceSettled(state)) {
+        movingStates.delete(state);
       }
     });
 
-    frameId = keepAnimating ? window.requestAnimationFrame(render) : 0;
+    if (movingStates.size > 0) {
+      frameId = window.requestAnimationFrame(render);
+    } else {
+      frameId = 0;
+      clock.reset();
+    }
   };
 
-  const ensureAnimation = () => {
+  const ensureAnimation = (state?: SurfaceState) => {
+    if (state) {
+      movingStates.add(state);
+    } else {
+      states.forEach((item) => movingStates.add(item));
+    }
+
     if (frameId !== 0) {
       return;
     }
@@ -188,7 +211,7 @@ export const setupSurfaceDepth = () => {
       }
 
       updateSurfaceTarget(state, event.clientX, event.clientY, 1, true);
-      ensureAnimation();
+      ensureAnimation(state);
     });
 
     state.element.addEventListener("pointermove", (event) => {
@@ -197,7 +220,7 @@ export const setupSurfaceDepth = () => {
       }
 
       updateSurfaceTarget(state, event.clientX, event.clientY);
-      ensureAnimation();
+      ensureAnimation(state);
     });
 
     state.element.addEventListener("pointerleave", (event) => {
@@ -206,7 +229,7 @@ export const setupSurfaceDepth = () => {
       }
 
       resetSurfaceTarget(state);
-      ensureAnimation();
+      ensureAnimation(state);
     });
 
     state.element.addEventListener(
@@ -224,7 +247,7 @@ export const setupSurfaceDepth = () => {
 
         state.touchIdentifier = touch.identifier;
         updateSurfaceTarget(state, touch.clientX, touch.clientY, 0.38, true);
-        ensureAnimation();
+        ensureAnimation(state);
       },
       { passive: true },
     );
@@ -245,7 +268,7 @@ export const setupSurfaceDepth = () => {
         }
 
         updateSurfaceTarget(state, touch.clientX, touch.clientY, 0.38);
-        ensureAnimation();
+        ensureAnimation(state);
       },
       { passive: true },
     );
@@ -264,7 +287,7 @@ export const setupSurfaceDepth = () => {
       updateSurfaceTarget(state, touch.clientX, touch.clientY, state.targetStrength, true);
       state.touchIdentifier = null;
       resetSurfaceTarget(state);
-      ensureAnimation();
+      ensureAnimation(state);
     };
 
     state.element.addEventListener(
@@ -298,7 +321,10 @@ export const setupSurfaceDepth = () => {
       if (frameId !== 0) {
         window.cancelAnimationFrame(frameId);
       }
+
+      // Reset so the loop can restart if the page is restored from the back/forward cache.
+      frameId = 0;
+      clock.reset();
     },
-    { once: true },
   );
 };

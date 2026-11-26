@@ -16,16 +16,18 @@
     grid-template-columns: 1fr;
   }
 
+/* Tablets keep two columns; a single column at 820px stretched every card
+   to ~750px wide with ~110-character lines and a 10,800px-tall page. */
 .plan-kept-analytics__grid,
 .plan-kept-discovery__layout,
-.plan-kept-positioning__grid,
-.plan-kept-step-grid,
-.plan-kept-comparison__columns {
-    grid-template-columns: 1fr;
+.plan-kept-step-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-.plan-kept-mode-grid {
-    grid-template-columns: 1fr;
+/* Three-card rows become 2 + 1; the last card spans instead of leaving a hole. */
+.plan-kept-analytics__grid > :last-child:nth-child(odd),
+.plan-kept-discovery__layout > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
 .plan-kept-hero__copy {
@@ -163,9 +165,50 @@
     margin-bottom: 1rem;
   }
 
-.plan-kept-hero__examples li {
-    font-size: 0.78rem;
+.plan-kept-hero__examples li,
+.plan-kept-discovery__query-list span,
+.plan-kept-content-hero__examples li {
+    font-size: var(--text-label);
     padding: 0.48rem 0.62rem;
+  }
+
+/* Sixteen long queries stacked one per row ran ~680px on a phone. Show them
+   as one swipeable row, like the hero's pill rail, with faded edges. */
+.plan-kept-discovery__query-list {
+    --query-edge: var(--space-md);
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    justify-content: flex-start;
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 var(--query-edge),
+      #000 calc(100% - var(--query-edge)),
+      transparent
+    );
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: 0.1rem var(--query-edge) 0.25rem;
+    scroll-padding-inline: var(--query-edge);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 var(--query-edge),
+      #000 calc(100% - var(--query-edge)),
+      transparent
+    );
+  }
+
+.plan-kept-discovery__query-list::-webkit-scrollbar {
+    display: none;
+  }
+
+.plan-kept-discovery__query-list span {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    white-space: nowrap;
   }
 
 .plan-kept-content-hero {
@@ -178,8 +221,14 @@
     max-width: 11.5ch;
   }
 
+.plan-kept-analytics__grid,
+.plan-kept-comparison__columns,
+.plan-kept-discovery__layout,
 .plan-kept-hub-grid,
-.plan-kept-related__grid {
+.plan-kept-mode-grid,
+.plan-kept-positioning__grid,
+.plan-kept-related__grid,
+.plan-kept-step-grid {
     grid-template-columns: 1fr;
   }
 
@@ -223,11 +272,13 @@
   }
 
 .plan-kept-mode-card,
-.plan-kept-positioning-card,
 .plan-kept-faq,
-.plan-kept-faq__content,
+.js .plan-kept-mode-card[data-reveal],
+.js .plan-kept-faq[data-reveal],
 .plan-kept-faq__question,
-.plan-kept-faq__icon {
+.plan-kept-faq__icon,
+.plan-kept-hub-card,
+.plan-kept-related-card {
     transition: none;
   }
 }

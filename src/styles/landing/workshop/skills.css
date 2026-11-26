@@ -131,9 +131,19 @@
   font-weight: 500;
   letter-spacing: -0.03em;
 }
+.workshop-education summary {
+  min-height: var(--tap-min);
+}
 .workshop-education summary > span:last-child {
   font-size: 0.75rem;
   color: var(--w-muted);
+}
+.workshop-education summary [aria-hidden] {
+  display: inline-block;
+  transition: transform var(--motion-standard);
+}
+.workshop-education[open] summary [aria-hidden] {
+  transform: rotate(45deg);
 }
 .workshop-education p {
   margin-top: 1rem;

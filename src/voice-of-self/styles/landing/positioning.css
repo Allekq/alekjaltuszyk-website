@@ -1,0 +1,140 @@
+.positioning-grid {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.positioning-panel {
+  padding: 1.8rem;
+  position: relative;
+}
+
+.positioning-panel::before {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--rgb-accent) / 0),
+    rgb(var(--rgb-accent) / 0.52),
+    rgb(var(--rgb-accent) / 0)
+  );
+  content: "";
+  height: 1px;
+  left: 1.8rem;
+  opacity: 0.42;
+  position: absolute;
+  right: 1.8rem;
+  top: 0;
+  transform-origin: left center;
+}
+
+.js .positioning-panel[data-fold-panel] {
+  opacity: 0;
+  transform:
+    perspective(1400px)
+    translateY(1.65rem)
+    rotateX(-11deg)
+    scale(0.984);
+  transform-origin: top center;
+  transition:
+    opacity var(--motion-slow),
+    transform var(--motion-fold),
+    border-color var(--motion-standard),
+    box-shadow var(--motion-standard);
+}
+
+.js .positioning-panel[data-fold-panel].is-visible {
+  opacity: 1;
+  transform:
+    perspective(1400px)
+    translateY(0)
+    rotateX(0deg)
+    scale(1);
+}
+
+.js .positioning-panel[data-fold-panel]::before {
+  opacity: 0;
+  transform: scaleX(0.2);
+  transition:
+    opacity var(--motion-standard),
+    transform var(--motion-fold);
+}
+
+.js .positioning-panel[data-fold-panel].is-visible::before {
+  opacity: 0.42;
+  transform: scaleX(1);
+}
+
+.js .positioning-panel:nth-child(2).is-visible {
+  transition-delay: 90ms;
+}
+
+.js .positioning-panel__list li {
+  opacity: 0;
+  transform: translateY(0.85rem);
+  transition:
+    opacity var(--motion-standard),
+    transform var(--motion-emphasis);
+}
+
+.js .positioning-panel.is-visible .positioning-panel__list li {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js .positioning-panel.is-visible .positioning-panel__list li:nth-child(1) {
+  transition-delay: 140ms;
+}
+
+.js .positioning-panel.is-visible .positioning-panel__list li:nth-child(2) {
+  transition-delay: 220ms;
+}
+
+.js .positioning-panel.is-visible .positioning-panel__list li:nth-child(3) {
+  transition-delay: 300ms;
+}
+
+.js .positioning-panel.is-visible .positioning-panel__list li:nth-child(4) {
+  transition-delay: 380ms;
+}
+
+.positioning-panel__eyebrow {
+  color: var(--color-accent);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin: 0 0 var(--space-lg);
+  text-transform: uppercase;
+}
+
+.positioning-panel__eyebrow--muted {
+  color: var(--color-text-dim);
+}
+
+.positioning-panel__list {
+  display: grid;
+  gap: var(--space-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.positioning-panel__list li {
+  align-items: flex-start;
+  color: var(--color-text);
+  display: flex;
+  gap: var(--space-sm);
+  line-height: 1.65;
+}
+
+.positioning-panel__list svg {
+  color: var(--color-accent);
+  flex-shrink: 0;
+  margin-top: 0.12rem;
+}
+
+.positioning-panel__list--muted li {
+  color: var(--color-text-dim);
+}
+
+.positioning-panel__list--muted svg {
+  color: light-dark(var(--color-text-muted), rgb(var(--rgb-cream) / 0.34));
+}

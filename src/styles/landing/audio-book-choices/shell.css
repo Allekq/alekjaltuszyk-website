@@ -163,7 +163,6 @@ body:has(.abc-page) > .theme-picker {
 }
 
 .abc-hero__panel {
-  backdrop-filter: blur(24px);
   background:
     radial-gradient(
       120% 90% at var(--pointer-x, 50%) var(--pointer-y, 12%),
@@ -247,7 +246,6 @@ body:has(.abc-page) > .theme-picker {
 
 /* Floating "now playing" card */
 .abc-hero__now {
-  backdrop-filter: blur(18px);
   background: linear-gradient(150deg, light-dark(var(--app-surface-light), rgb(46 28 66 / 94%)), light-dark(var(--app-surface-light), rgb(16 11 28 / 94%)));
   border: 1px solid color-mix(in srgb, var(--abc-ember) 26%, transparent);
   border-radius: 1.15rem;
@@ -294,12 +292,14 @@ body:has(.abc-page) > .theme-picker {
   height: 1.6rem;
 }
 
+/* Bars scale rather than change height, so the loop never touches layout. */
 .abc-wave__bar {
   animation: abc-wave-bar 1.15s ease-in-out infinite alternate;
   animation-delay: calc(var(--bar-index) * -0.13s);
   background: linear-gradient(180deg, var(--abc-ember), var(--abc-ember-deep));
   border-radius: 999px;
-  height: 38%;
+  height: 100%;
+  transform: scaleY(0.38);
   width: 0.2rem;
 }
 
@@ -309,13 +309,13 @@ body:has(.abc-page) > .theme-picker {
 
 @keyframes abc-wave-bar {
   from {
-    height: 22%;
     opacity: 0.5;
+    transform: scaleY(0.22);
   }
 
   to {
-    height: 100%;
     opacity: 1;
+    transform: scaleY(1);
   }
 }
 
@@ -346,6 +346,6 @@ body:has(.abc-page) > .theme-picker {
   }
 
   .abc-wave__bar {
-    height: 62%;
+    transform: scaleY(0.62);
   }
 }

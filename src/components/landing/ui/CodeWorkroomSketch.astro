@@ -23,7 +23,7 @@ const lines = [
     </div>
     <div class="sketch-output">
       <span class="sketch-label">Last run</span>
-      <samp>{levels.map((level) => <span>{"■".repeat(level)}</span>)}</samp>
+      <samp>{levels.map((level, index) => <span style={`--run-index:${index}`}>{"■".repeat(level)}</span>)}</samp>
     </div>
   </Panel>
 </div>
@@ -62,10 +62,19 @@ const lines = [
   .syntax-string { color: #95e2c8; }
   .syntax-keyword { color: #d4baff; }
   .sketch-caret { display: none; height: 1em; border-left: 2px solid #a9d4ff; vertical-align: -.13em; }
-  [data-active] .sketch-caret { display: inline-block; }
+  [data-active] .sketch-caret { display: inline-block; animation: sketch-caret 1.1s steps(1, end) infinite; }
   .sketch-output { border-top: 1px solid #374859; padding: 1.2em 1.6em 1.6em; background: #101e2b; }
   .sketch-label { display: block; margin-bottom: .8em; color: #abc3d6; font-size: .85em; }
   samp { display: grid; color: #88ddc0; font: inherit; font-size: 1.2em; line-height: .98; letter-spacing: .11em; }
+  /* Until the element upgrades, hide the line the script is about to erase so it never flashes. */
+  :global(.js) .sketch-panel:not(:defined) .sketch-line:last-child code { visibility: hidden; }
+  /* Set once the scroll typing finishes: the output redraws row by row, as if the code just ran. */
+  [data-ran] samp span { animation: sketch-run var(--motion-slow) both; animation-delay: calc(var(--run-index) * 70ms); }
+  @keyframes sketch-caret { 50% { opacity: 0; } }
+  @keyframes sketch-run { from { opacity: 0; transform: translateX(-.75em); } }
+  @media (prefers-reduced-motion: reduce) {
+    [data-active] .sketch-caret, [data-ran] samp span { animation: none; }
+  }
   .sketch--compact { width: min(78%, 330px); padding: 0; transform: rotate(-6deg); }
   .sketch--compact .sketch-panel { font-size: .65rem; }
   .sketch--compact .sketch-source { font-size: clamp(.65rem, 1vw, .83rem); padding-block: 1.2em; }

@@ -1,0 +1,120 @@
+@media (min-width: 62rem) {
+  .hero-section__grid {
+    grid-template-columns: minmax(0, 0.98fr) minmax(19rem, 0.92fr);
+  }
+
+  .steps-desktop {
+    display: block;
+  }
+
+  .steps-mobile {
+    display: none;
+  }
+
+  .floating-feature-card {
+    display: flex;
+  }
+
+  .floating-feature-card--top-left {
+    left: -1.1rem;
+    top: 1.2rem;
+  }
+
+  .floating-feature-card--bottom-left {
+    bottom: 5.8rem;
+    left: -1.75rem;
+  }
+
+  .floating-feature-card--right {
+    right: -1rem;
+    top: 42%;
+  }
+}
+
+@media (max-width: 61.99rem) {
+  .reflection-story-visual {
+    padding: 1.55rem 0.35rem 2.7rem;
+    width: min(100%, 23rem);
+  }
+
+  .floating-feature-card {
+    --floating-card-range-x: 0.24rem;
+    --floating-card-range-y: 0.45rem;
+    --floating-card-tilt: 0.9deg;
+    display: flex;
+    max-width: 8.7rem;
+  }
+
+  .floating-feature-card__inner {
+    gap: 0.58rem;
+    padding: 0.62rem 0.72rem;
+  }
+
+  .floating-feature-card__icon {
+    border-radius: 0.7rem;
+    height: 1.9rem;
+    width: 1.9rem;
+  }
+
+  .floating-feature-card__title {
+    font-size: 0.66rem;
+  }
+
+  .floating-feature-card__subtitle {
+    font-size: 0.58rem;
+  }
+
+  .floating-feature-card--top-left {
+    left: 0;
+    top: 0.45rem;
+  }
+
+  .floating-feature-card--bottom-left {
+    bottom: 1.3rem;
+    left: 0.1rem;
+  }
+
+  .floating-feature-card--right {
+    right: 0;
+    top: 43%;
+  }
+}
+
+@media (max-width: 67.99rem) {
+  .landing-header__bar {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+  }
+
+  .landing-header__desktop-nav {
+    display: none;
+  }
+
+  .landing-header__mobile-nav {
+    display: block;
+  }
+
+  .why-showcase {
+    gap: var(--space-xl);
+    grid-template-columns: 1fr;
+  }
+
+  .why-showcase__visual {
+    min-height: clamp(29rem, 92vh, 40rem);
+    order: -1;
+  }
+
+  .why-showcase__copy {
+    gap: var(--space-lg);
+  }
+
+  .why-showcase__intro {
+    min-height: 0;
+  }
+
+  .feature-grid,
+  .faq-grid,
+  .positioning-grid {
+    grid-template-columns: 1fr;
+  }
+}

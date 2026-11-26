@@ -1,0 +1,44 @@
+---
+import {
+  getResponsiveFallbackSrc,
+  getResponsiveSrcset,
+  type ResponsiveImage,
+} from "../../../lib/responsive-images";
+
+interface Props {
+  image: ResponsiveImage;
+  /** Rendered CSS width hint for the browser's srcset choice. */
+  sizes: string;
+  alt: string;
+  className?: string;
+  loading?: "eager" | "lazy";
+  fetchpriority?: "high" | "low" | "auto";
+  ariaHidden?: boolean;
+}
+
+const {
+  image,
+  sizes,
+  alt,
+  className,
+  loading = "lazy",
+  fetchpriority,
+  ariaHidden = false,
+} = Astro.props as Props;
+---
+
+<picture class="responsive-picture">
+  <source type="image/avif" srcset={getResponsiveSrcset(image, "avif")} sizes={sizes} />
+  <source type="image/webp" srcset={getResponsiveSrcset(image, "webp")} sizes={sizes} />
+  <img
+    class={className}
+    src={getResponsiveFallbackSrc(image)}
+    alt={alt}
+    width={image.intrinsicWidth}
+    height={image.intrinsicHeight}
+    loading={loading}
+    decoding="async"
+    fetchpriority={fetchpriority}
+    aria-hidden={ariaHidden ? "true" : undefined}
+  />
+</picture>

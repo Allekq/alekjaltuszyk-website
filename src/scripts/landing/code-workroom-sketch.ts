@@ -47,7 +47,11 @@ class CodeWorkroomSketch extends HTMLElement {
       // Never erase finished letters when scrolling back or changing orientation.
       const next = Math.max(count, Math.round(initial + progress * (total - initial)));
       draw(next);
-      if (next === total) stop();
+      if (next === total) {
+        stop();
+        // The finished print call "runs": CSS redraws the output rows once.
+        this.setAttribute('data-ran', '');
+      }
     };
     const schedule = () => {
       if (!frame && !complete) frame = requestAnimationFrame(update);
@@ -59,7 +63,7 @@ class CodeWorkroomSketch extends HTMLElement {
     this.dispose = () => { stop(); motion.removeEventListener('change', reduce); };
     if (motion.matches) { draw(total); return; }
     window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
+    window.addEventListener('resize', schedule, { passive: true });
     motion.addEventListener('change', reduce);
     update();
   }

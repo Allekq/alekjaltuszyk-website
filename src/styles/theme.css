@@ -4,6 +4,22 @@
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 
+/* Keyboard users' first stop; off-screen until focused. System colours follow
+   the active scheme in both shells. */
+.skip-link {
+  background: CanvasText;
+  border-radius: 0.65rem;
+  color: Canvas;
+  font: 600 0.9rem/1.2 var(--font-sans);
+  left: 1rem;
+  padding: 0.8rem 1.2rem;
+  position: fixed;
+  top: 0.75rem;
+  transform: translateY(-250%);
+  z-index: 100;
+}
+.skip-link:focus { transform: none; }
+
 .theme-picker {
   display: flex;
   align-items: center;

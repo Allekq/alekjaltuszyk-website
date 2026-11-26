@@ -4,6 +4,11 @@ import ActionButton from "../../ui/ActionButton.astro";
 import CompassDial from "./CompassDial.astro";
 import { heroChips } from "./take-me-somewhere.data";
 import { takeMeSomewhereConfig } from "../../../../config/site";
+import { apps } from "../../../../lib/appState";
+
+/* Availability comes from the app directory, never from typed-in copy. */
+const isReleased = apps.find((item) => item.id === "take-me-somewhere")?.releaseStage === "released";
+const statusLabel = isReleased ? "Live on the App Store" : "Coming soon";
 ---
 
 <section class="tms-hero" id="top">
@@ -15,9 +20,9 @@ import { takeMeSomewhereConfig } from "../../../../config/site";
 
   <div class="app-shell tms-hero__grid">
     <div class="tms-hero__copy">
-      <p class="app-status app-status--live" data-rise style="--rise-index:0">
+      <p class:list={["app-status", isReleased && "app-status--live"]} data-rise style="--rise-index:0">
         <span class="app-status__dot"></span>
-        Live on the App Store
+        {statusLabel}
       </p>
 
       <h1 class="tms-hero__title" data-rise style="--rise-index:1">

@@ -97,15 +97,34 @@ const buildCells = (grid: HTMLElement, total: number) => {
   return cells;
 };
 
-const applyAttract = (cells: Cell[], total: number) => {
-  ATTRACT.forEach(({ at, phase }) => {
-    const cell = cells[Math.floor(at * total)];
+/**
+ * The attract phase for one cell. The hero's server-rendered grid uses this
+ * too, so the board does not change pattern when the script takes over.
+ */
+export const attractPhase = (index: number, total: number): CellPhase =>
+  ATTRACT.find(({ at }) => Math.floor(at * total) === index)?.phase ?? "idle";
 
-    if (cell) {
-      cell.phase = phase;
-      cell.button.dataset.phase = phase;
-    }
+const applyAttract = (cells: Cell[], total: number) => {
+  cells.forEach((cell) => {
+    cell.phase = attractPhase(cell.index, total);
+    cell.button.dataset.phase = cell.phase;
   });
+};
+
+/** Restarts a one-shot CSS animation class, even on a rapid second tap. */
+const flashTimers = new WeakMap<HTMLElement, number>();
+const flash = (element: HTMLElement, className: string, ms: number) => {
+  window.clearTimeout(flashTimers.get(element));
+  element.classList.remove(className);
+  void element.offsetWidth;
+  element.classList.add(className);
+  flashTimers.set(element, window.setTimeout(() => element.classList.remove(className), ms));
+};
+
+const setText = (element: HTMLElement | null, text: string) => {
+  if (element && element.textContent !== text) {
+    element.textContent = text;
+  }
 };
 
 const setupBoard = (root: HTMLElement) => {
@@ -146,23 +165,33 @@ const setupBoard = (root: HTMLElement) => {
   const renderReadouts = () => {
     const elapsed = CONFIG.runMs - Math.max(remaining, 0);
 
-    if (scoreOut) {
-      scoreOut.textContent = String(score);
-    }
-
+    setText(scoreOut, String(score));
     // The app counts elapsed time up rather than counting a budget down.
-    if (clockOut) {
-      clockOut.textContent = (elapsed / 1000).toFixed(1);
-    }
+    setText(clockOut, (elapsed / 1000).toFixed(1));
 
-    // Heat rises as the run gets on, which is what tints the board.
-    root.style.setProperty("--board-heat", (elapsed / CONFIG.runMs).toFixed(3));
+    // Heat rises as the run gets on, which is what tints the board. Two
+    // decimals keep the gradient repaint to a few times a second, not every frame.
+    const heat = (elapsed / CONFIG.runMs).toFixed(2);
+
+    if (root.style.getPropertyValue("--board-heat") !== heat) {
+      root.style.setProperty("--board-heat", heat);
+    }
+  };
+
+  /** Disabling the cells drops their focus, so hand it to the overlay button. */
+  const disableCells = () => {
+    const hadFocus = grid.contains(document.activeElement);
+    cells.forEach(({ button }) => { button.disabled = true; });
+
+    if (hadFocus) {
+      startButton.focus({ preventScroll: true });
+    }
   };
 
   const stop = (reason: "time" | "burnout") => {
     running = false;
     root.dataset.boardState = "over";
-    cells.forEach(({ button }) => { button.disabled = true; });
+    disableCells();
     cells.forEach((cell) => setPhase(cell, "idle"));
 
     if (resultOut) {
@@ -239,8 +268,7 @@ const setupBoard = (root: HTMLElement) => {
 
       // Burnout. In the app what this costs is the level's decision; here it
       // simply ends the run.
-      root.classList.add("is-hit");
-      window.setTimeout(() => root.classList.remove("is-hit"), 320);
+      flash(root, "is-hit", 320);
       stop("burnout");
     });
 
@@ -268,6 +296,7 @@ const setupBoard = (root: HTMLElement) => {
       spawn();
     }
 
+    const fromKeyboard = document.activeElement === startButton;
     paused = false;
     running = true;
     lastFrame = performance.now();
@@ -275,6 +304,12 @@ const setupBoard = (root: HTMLElement) => {
     root.dataset.boardState = "playing";
     startButton.textContent = "Restart";
     renderReadouts();
+
+    // The overlay (and the focused button) hides while playing; keep keyboard
+    // players on the board instead of dropping focus to the page.
+    if (fromKeyboard) {
+      cells[0]?.button.focus({ preventScroll: true });
+    }
 
     if (frameId === 0) {
       frameId = window.requestAnimationFrame(tick);
@@ -302,35 +337,51 @@ const setupBoard = (root: HTMLElement) => {
 
     if (!cell || cell.phase === "idle") {
       // Hitting a dead cell is a miss, but a cheap one: no life, just noise.
-      button.classList.add("is-miss");
-      window.setTimeout(() => button.classList.remove("is-miss"), 260);
+      flash(button, "is-miss", 260);
       return;
     }
 
     score += PHASE_SCORE[cell.phase];
-    button.classList.add("is-cleared");
-    window.setTimeout(() => button.classList.remove("is-cleared"), 320);
+    flash(button, "is-cleared", 320);
     setPhase(cell, "idle");
     renderReadouts();
   });
 
   startButton.addEventListener("click", start);
 
-  // Pause when the tab is hidden so a backgrounded page does not burn a run.
+  const pause = () => {
+    if (!running) {
+      return;
+    }
+
+    running = false;
+    paused = true;
+    window.cancelAnimationFrame(frameId);
+    frameId = 0;
+    root.dataset.boardState = "paused";
+    disableCells();
+    setText(resultOut, "Paused. Your run is waiting.");
+    startButton.textContent = "Resume";
+  };
+
+  // Pause when the tab is hidden or the board is scrolled mostly out of view,
+  // so a run is never lost to something the player cannot see.
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden && running) {
-      running = false;
-      paused = true;
-      window.cancelAnimationFrame(frameId);
-      frameId = 0;
-      root.dataset.boardState = "paused";
-      cells.forEach(({ button }) => { button.disabled = true; });
-      if (resultOut) {
-        resultOut.textContent = "Paused. Your run is waiting.";
-      }
-      startButton.textContent = "Resume";
+    if (document.hidden) {
+      pause();
     }
   });
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(
+      ([entry]) => {
+        if (entry && entry.intersectionRatio < 0.35) {
+          pause();
+        }
+      },
+      { threshold: [0, 0.35] },
+    ).observe(root);
+  }
 
   applyAttract(cells, total);
   root.dataset.boardState = "idle";

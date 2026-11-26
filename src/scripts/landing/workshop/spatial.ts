@@ -22,7 +22,12 @@ interface View {
   model?: SpatialModel;
   story?: ReturnType<typeof worldStory>;
   name: SceneName;
+  button: HTMLButtonElement | null;
+  label: HTMLElement | null;
   visible: boolean;
+  /** Measured at the start of a frame, before any view writes to the DOM. */
+  rect?: DOMRect;
+  progress: number;
   action: number;
   x: number;
   y: number;
@@ -83,11 +88,14 @@ export function setupSpatialScenes() {
         canvas,
         context,
         name: element.dataset.spatialScene as SceneName,
+        button: element.querySelector<HTMLButtonElement>("button"),
+        label: element.querySelector<HTMLElement>("[data-action-label]"),
         story:
           element.dataset.spatialScene === "island"
             ? worldStory(element)
             : undefined,
         visible: false,
+        progress: 0,
         action: 0,
         x: 0,
         y: 0,
@@ -103,6 +111,11 @@ export function setupSpatialScenes() {
       },
     ];
   });
+  const size = new THREE.Vector2();
+  const channels = ["progress", "pointerX", "pointerY", "action"] as const;
+  const setText = (element: HTMLElement | null, text: string) => {
+    if (element && element.textContent !== text) element.textContent = text;
+  };
   const request = () => {
     if (!frame && !document.hidden && !failed && !disposed)
       frame = requestAnimationFrame(render);
@@ -111,10 +124,9 @@ export function setupSpatialScenes() {
     failed = true;
     cancelAnimationFrame(frame);
     frame = 0;
-    views.forEach(({ element, story }) => {
+    views.forEach(({ element, story, button }) => {
       story?.fallback();
       element.classList.remove("is-rendered");
-      const button = element.querySelector<HTMLButtonElement>("button");
       if (button) button.hidden = true;
     });
   }
@@ -129,7 +141,10 @@ export function setupSpatialScenes() {
     const dt = Math.min((now - last) / 1000 || 1 / 60, 0.05);
     last = now;
     let unsettled = false;
+    // Read every layout value first: a write to one view (button label, canvas
+    // size, story status) would otherwise force a fresh layout for the next.
     for (const view of views) {
+      view.rect = undefined;
       if (!view.visible) continue;
       const rect = view.canvas.getBoundingClientRect();
       if (
@@ -139,6 +154,14 @@ export function setupSpatialScenes() {
         rect.top >= innerHeight
       )
         continue;
+      view.rect = rect;
+      view.progress =
+        view.story?.progress() ??
+        sceneProgress(rect.top, rect.height, innerHeight);
+    }
+    for (const view of views) {
+      const rect = view.rect;
+      if (!rect) continue;
       try {
         if (!view.model)
           view.model =
@@ -148,21 +171,13 @@ export function setupSpatialScenes() {
                   view.element.dataset.productIds!.split(","),
                 )
               : builders[view.name](environment.texture);
-        const progress =
-          view.story?.progress() ??
-          sceneProgress(rect.top, rect.height, innerHeight);
         const target = {
-          progress: media.matches && !view.story ? 0.6 : progress,
+          progress: media.matches && !view.story ? 0.6 : view.progress,
           pointerX: media.matches ? 0 : view.x,
           pointerY: media.matches ? 0 : view.y,
           action: view.action,
         };
-        for (const key of [
-          "progress",
-          "pointerX",
-          "pointerY",
-          "action",
-        ] as const) {
+        for (const key of channels) {
           if (key === "action" && view.model.actionDuration) {
             view.current.action = view.action;
             continue;
@@ -203,7 +218,7 @@ export function setupSpatialScenes() {
           view.canvas.width = width;
           view.canvas.height = height;
         }
-        const size = renderer.getSize(new THREE.Vector2());
+        renderer.getSize(size);
         if (size.x !== width || size.y !== height)
           renderer.setSize(width, height, false);
         view.model.camera.aspect = rect.width / rect.height;
@@ -216,17 +231,19 @@ export function setupSpatialScenes() {
         renderer.render(view.model.scene, view.model.camera);
         view.context.clearRect(0, 0, width, height);
         view.context.drawImage(renderer.domElement, 0, 0);
-        view.element.classList.add("is-rendered");
-        const button = view.element.querySelector<HTMLButtonElement>("button");
+        if (!view.element.classList.contains("is-rendered"))
+          view.element.classList.add("is-rendered");
+        const { button } = view;
         if (button) {
-          button.hidden = false;
-          button.disabled = view.action > 0 && view.current.elapsed < duration;
+          const busy = view.action > 0 && view.current.elapsed < duration;
+          if (button.hidden) button.hidden = false;
+          if (button.disabled !== busy) button.disabled = busy;
           const labels = view.model.actionLabels;
           if (labels)
-            button.querySelector("[data-action-label]")!.textContent =
-              button.disabled
-                ? "Watch this…"
-                : labels[view.action % labels.length];
+            setText(
+              view.label,
+              busy ? "Watch this…" : labels[view.action % labels.length],
+            );
         }
         view.story?.update(view.current.progress);
       } catch {
@@ -271,7 +288,7 @@ export function setupSpatialScenes() {
       },
       { signal },
     );
-    const button = view.element.querySelector<HTMLButtonElement>("button");
+    const { button } = view;
     button?.addEventListener(
       "click",
       () => {
@@ -282,8 +299,7 @@ export function setupSpatialScenes() {
         // restart an encounter or confuse the completion state.
         if (view.model?.actionDuration && !media.matches) {
           button.disabled = true;
-          button.querySelector("[data-action-label]")!.textContent =
-            "Watch this…";
+          setText(view.label, "Watch this…");
         }
         request();
       },

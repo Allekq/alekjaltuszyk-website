@@ -130,6 +130,7 @@ export function createWorld(environment: THREE.Texture): SpatialModel {
   cylinder(flag, 0.018, 1, [0, 0.4, 0], dark);
   block(flag, [0.47, 0.28, 0.025], [0.23, 0.76, 0], red, 0.01);
   const encounter = createEncounter(root, fighter);
+  const tangent = new THREE.Vector3();
   return {
     ...model,
     actionDuration: encounterDuration,
@@ -142,9 +143,8 @@ export function createWorld(environment: THREE.Texture): SpatialModel {
             0.02,
             0.95,
           );
-      const point = path.getPoint(p);
-      player.position.copy(point);
-      const tangent = path.getTangent(p);
+      path.getPoint(p, player.position);
+      path.getTangent(p, tangent);
       player.rotation.set(0, Math.atan2(tangent.x, tangent.z) - Math.PI / 2, 0);
       const stride = reduced ? 0 : Math.sin(p * 48);
       fighter.pose(1, 0, 0, 0, stride * 0.5);
@@ -153,7 +153,6 @@ export function createWorld(environment: THREE.Texture): SpatialModel {
       ring.position.set(player.position.x, 0.355, player.position.z);
       flag.rotation.y = reduced ? 0 : Math.sin(progress * 7) * 0.045;
       crate.rotation.y = reduced ? 0.3 : progress;
-      crate.rotation.z = reduced ? 0 : 0;
       root.rotation.set(
         pointerY * 0.05,
         -0.3 + (reduced ? 0 : (progress - 0.5) * 0.3) + pointerX * 0.13,

@@ -1,3 +1,9 @@
+/*
+ * A tall top margin counts everything above the viewport as seen, so a jump
+ * past a section (anchor link, fast fling) cannot leave it hidden.
+ */
+const SEEN_ABOVE = "100000px";
+
 export const setupRevealOnScroll = () => {
   const items = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
 
@@ -34,22 +40,22 @@ export const setupRevealOnScroll = () => {
     isPhoneViewport
       ? {
           threshold: 0.03,
-          rootMargin: "0px 0px -6% 0px",
+          rootMargin: `${SEEN_ABOVE} 0px -6% 0px`,
         }
       : {
           threshold: 0.18,
-          rootMargin: "0px 0px -40px 0px",
+          rootMargin: `${SEEN_ABOVE} 0px -40px 0px`,
         },
   );
   const earlyObserver = createRevealObserver(
     isPhoneViewport
       ? {
           threshold: 0,
-          rootMargin: "0px 0px -2% 0px",
+          rootMargin: `${SEEN_ABOVE} 0px -2% 0px`,
         }
       : {
           threshold: 0.08,
-          rootMargin: "0px 0px 48px 0px",
+          rootMargin: `${SEEN_ABOVE} 0px 48px 0px`,
         },
   );
 

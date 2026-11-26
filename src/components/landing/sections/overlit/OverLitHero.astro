@@ -2,6 +2,10 @@
 import ActionButton from "../../ui/ActionButton.astro";
 import { heroBadges } from "./overlit.data";
 import { overLitConfig } from "../../../../config/site";
+import { attractPhase } from "../../../../scripts/landing/overlit/board-demo";
+
+const boardSize = 5;
+const cellCount = boardSize * boardSize;
 ---
 
 <section class="overlit-hero" id="play">
@@ -38,7 +42,7 @@ import { overLitConfig } from "../../../../config/site";
       <div
         class="overlit-board"
         data-board-demo
-        data-board-size="5"
+        data-board-size={boardSize}
         data-board-state="static"
       >
         <div class="overlit-board__hud">
@@ -59,13 +63,14 @@ import { overLitConfig } from "../../../../config/site";
         </div>
 
         <div class="overlit-board__grid" data-board-grid role="group" aria-label="OverLit demo board">
-          {Array.from({ length: 25 }, (_, index) => (
-            <span class="overlit-board__cell" data-phase={index === 2 ? "critical" : index === 11 ? "warning" : index === 16 ? "lit" : "idle"} aria-hidden="true"></span>
+          {/* Same attract pattern the script paints, so nothing jumps when it takes over. */}
+          {Array.from({ length: cellCount }, (_, index) => (
+            <span class="overlit-board__cell" data-phase={attractPhase(index, cellCount)} aria-hidden="true"></span>
           ))}
         </div>
 
         <div class="overlit-board__foot">
-          <span class="overlit-board__size">5x5</span>
+          <span class="overlit-board__size">{boardSize}×{boardSize}</span>
           <ul class="overlit-board__legend">
             <li data-phase="lit">Fresh</li>
             <li data-phase="warning">Warning</li>

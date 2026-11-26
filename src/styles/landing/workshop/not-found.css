@@ -1,0 +1,137 @@
+/* Not-found page: a trail that runs out, and a list of pages that exist. */
+.workshop-lost {
+  --lost-row-pad: 1.15rem;
+  --lost-stagger: 45ms;
+}
+.workshop-lost__trail {
+  display: block;
+  width: min(15rem, 70%);
+  margin-bottom: 1.5rem;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.workshop-lost__trail-line {
+  stroke: var(--w-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 0.018 0.03;
+}
+.workshop-lost__trail-end {
+  fill: var(--w-accent);
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.workshop-lost__trail-mark {
+  stroke: var(--w-accent);
+  stroke-width: 1.5;
+}
+.workshop-lost__places {
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+.workshop-lost__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.workshop-lost__list a {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto 1.5rem;
+  align-items: baseline;
+  gap: 1rem;
+  min-height: 2.75rem;
+  padding-block: var(--lost-row-pad);
+  border-bottom: 1px solid var(--w-line);
+  transition:
+    padding-inline 0.45s var(--w-ease),
+    color 0.2s;
+}
+.workshop-lost__number,
+.workshop-lost__note {
+  color: var(--w-muted);
+  font: 0.65rem/1.7 var(--w-mono);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+.workshop-lost__label {
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.workshop-lost__arrow {
+  align-self: center;
+  color: var(--w-accent);
+  opacity: 0.35;
+  transform: translateX(-0.4rem);
+  transition:
+    opacity 0.2s,
+    transform 0.45s var(--w-ease);
+}
+.workshop-lost__list a:is(:hover, :focus-visible) {
+  padding-inline: 0.75rem;
+}
+.workshop-lost__list a:is(:hover, :focus-visible) .workshop-lost__arrow {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 48rem) {
+  .workshop-lost__list a {
+    grid-template-columns: 2rem minmax(0, 1fr) 1.5rem;
+  }
+  .workshop-lost__note {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The mask sits on the <svg> box: CSS gradients do not mask SVG children. */
+  .workshop-lost__trail {
+    animation: lost-trail-draw 1.6s var(--w-ease) both;
+    mask: linear-gradient(90deg, #000 var(--lost-reveal, 100%), transparent 0);
+  }
+  .workshop-lost__trail-end {
+    animation:
+      lost-trail-pop 0.5s var(--w-ease) 1.35s both,
+      lost-trail-pulse 2.8s ease-in-out 2s infinite;
+  }
+  .workshop-lost__trail-mark {
+    animation: lost-trail-pop 0.5s var(--w-ease) 1.6s both;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .workshop-lost__list li {
+    animation: lost-row-in 0.7s var(--w-ease) both;
+    animation-delay: calc(0.25s + var(--lost-index, 0) * var(--lost-stagger));
+  }
+}
+@property --lost-reveal {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@keyframes lost-trail-draw {
+  from {
+    --lost-reveal: 0%;
+  }
+  to {
+    --lost-reveal: 100%;
+  }
+}
+@keyframes lost-trail-pop {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+@keyframes lost-trail-pulse {
+  50% {
+    scale: 1.45;
+    opacity: 0.55;
+  }
+}
+@keyframes lost-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.9rem);
+  }
+}

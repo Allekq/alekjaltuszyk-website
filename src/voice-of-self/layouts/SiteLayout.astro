@@ -91,7 +91,7 @@ const resolvedStructuredData = [
     <meta name="description" content={description} />
     <ThemeHead light="#faf6ee" dark="#0c1019" />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type={faviconType} href={faviconHref ?? withBase(siteConfig.logoImagePath)} />
+    <link rel="icon" type={faviconType} href={faviconHref ?? siteConfig.faviconHref} />
     <link rel="apple-touch-icon" href={siteConfig.appleTouchIconHref} />
     <meta property="og:site_name" content={siteConfig.name} />
     <meta property="og:title" content={title} />
@@ -123,6 +123,7 @@ const resolvedStructuredData = [
       resolvedPageType === "content" && "is-content",
     ]}
   >
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="site-backdrop" aria-hidden="true">
       <div class="site-backdrop__orb site-backdrop__orb--gold"></div>
       <div class="site-backdrop__orb site-backdrop__orb--blue"></div>
@@ -135,7 +136,7 @@ const resolvedStructuredData = [
       </header>
     )}
 
-    <main class:list={["site-frame", resolvedPageType === "home" && "landing-page"]}>
+    <main id="main-content" class:list={["site-frame", resolvedPageType === "home" && "landing-page"]}>
       {resolvedPageType === "home" ? (
         <slot />
       ) : (
