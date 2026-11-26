@@ -36,14 +36,14 @@ export const legalSourceHistoryBase =
  */
 export const legalDocuments = {
   codeWorkroomPrivacy: {
-    version: "1.3.0",
-    effectiveDate: "2026-11-17",
+    version: "1.4.0",
+    effectiveDate: "2026-11-18",
     path: "/apps/CodeWorkroomIDE/privacy-policy/",
     sourcePath: "src/content/legal/code-workroom-privacy-policy.md",
   },
   codeWorkroomTerms: {
-    version: "1.3.0",
-    effectiveDate: "2026-11-17",
+    version: "1.4.0",
+    effectiveDate: "2026-11-18",
     path: "/apps/CodeWorkroomIDE/terms-of-use/",
     sourcePath: "src/content/legal/code-workroom-terms-of-use.md",
   },

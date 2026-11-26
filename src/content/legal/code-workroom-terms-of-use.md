@@ -1,6 +1,6 @@
 # Code Workroom IDE — Terms of Use
 
-Version 1.3.0 · Effective 17 November 2026
+Version 1.4.0 · Effective 18 November 2026
 
 ## 1. Who provides the app
 
@@ -32,7 +32,7 @@ Purchases are associated with the Apple Account used for the App Store, rather t
 
 Learning materials are for education and practice. Exercises can check answers against authored test cases; passing them is not a professional qualification or a guarantee that the code handles every possible input. Check results for your intended use.
 
-Optional on-device assistance may produce incomplete or incorrect explanations, code or commit summaries. Automatic identifier suggestions and Ask Apple Intelligence have separate settings, both off by default. After enabling Ask Apple Intelligence, you can explicitly ask about selected code or the current function or line, with limited nearby context. A proposed replacement is shown for review and changes the file only when you choose Apply edit; ordinary saving and editor undo then apply. The assistant does not execute or test the code for you. Independently inspect and test a proposal before relying on it, just as you would other source changes. These precautions do not excuse defects in the app's own safeguards or remove mandatory rights.
+Optional on-device assistance may produce incomplete or incorrect explanations, code or commit summaries. The current app enables Ask Apple Intelligence by default. You can turn it off in Editor & Completion. Earlier versions may start with Ask turned off and use a separate screen to review and apply an edit. The app keeps your existing choice if you have changed that setting. Automatic AI identifier suggestions have a separate setting and are off by default. Opening Ask shows the code for your question. The local model processes it only when you submit the question. With text selected, the source sent is the selection itself. Otherwise, Ask uses the target line and limited nearby code, which can include a short enclosing function. You can read the answer and inspect any proposed change in the card. Choosing Insert or Replace applies that change to the file, where normal saving and editor undo apply. The assistant does not execute or test the code for you. Independently inspect and test a proposal before relying on it, just as you would other source changes. These precautions do not excuse defects in the app's own safeguards or remove mandatory rights.
 
 Generating a Git commit summary is a separate action you request and does not require either of those settings. Review generated text before using or committing it. Availability depends on the device, operating system and system model availability; it is not guaranteed on every supported device. The app provides no remote AI fallback.
 
