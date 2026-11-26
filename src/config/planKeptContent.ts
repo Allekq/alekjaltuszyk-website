@@ -79,7 +79,7 @@ export const planKeptHomeFaqEntries = [
   {
     question: "Does PlanKept have a free version or a subscription?",
     answer:
-      "PlanKept does not use a subscription. New users begin with a 45-day Starter Trial, then can use Free or buy one-time Starter Lifetime or Full Lifetime unlocks. Free stays meaningful; paid unlocks expand capacity and automation.",
+      "PlanKept does not use a subscription. New users begin with a Starter Trial, then can stay on Free or buy a one-time Starter Lifetime or Full Lifetime unlock. Free stays meaningful; paid unlocks expand capacity and automation. The app shows the current details before you buy.",
   },
   {
     question: "Does PlanKept include AI?",
@@ -89,7 +89,7 @@ export const planKeptHomeFaqEntries = [
   {
     question: "Does PlanKept include analytics?",
     answer:
-      "Yes. Analytics has its own tab and helps you see follow-through, step or workout trends, and selected app-usage patterns when the relevant Health or Screen Time permissions exist. Free and Starter include one analytics module; Full Lifetime unlocks all analytics modules.",
+      "Yes. Analytics has its own tab and helps you see follow-through, step or workout trends, and selected app-usage patterns when the relevant Health or Screen Time permissions exist. Free and Starter include analytics; Full Lifetime unlocks every module.",
   },
   {
     question: "Is PlanKept an app blocker I will actually keep installed?",
