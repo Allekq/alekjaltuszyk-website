@@ -122,6 +122,15 @@
   }
 }
 
+/* Touch screens get full-height nav pills; pointer users keep the tighter bar. */
+@media (pointer: coarse) {
+.landing-nav__link {
+    align-items: center;
+    display: inline-flex;
+    min-height: var(--tap-min);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
 .js [data-reveal] {
     opacity: 1;

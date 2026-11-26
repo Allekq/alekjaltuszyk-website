@@ -13,8 +13,7 @@
   gap: var(--space-lg);
 }
 
-.waitlist-guide__eyebrow,
-.waitlist-guide__kicker {
+.waitlist-guide__eyebrow {
   color: var(--color-coral-strong);
   font-size: var(--text-label);
   font-weight: 700;
@@ -24,8 +23,7 @@
 }
 
 .waitlist-guide__title,
-.waitlist-guide__card-title,
-.waitlist-guide__detail-value {
+.waitlist-guide__card-title {
   color: var(--color-text-strong);
   font-family: var(--font-display);
   letter-spacing: var(--tracking-tight);
@@ -64,25 +62,10 @@
   font-size: var(--text-body-sm);
 }
 
-.waitlist-guide__grid {
-  align-items: start;
-  display: grid;
-  gap: var(--space-lg);
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-}
-
 .waitlist-guide__card {
   align-content: start;
   display: grid;
   gap: var(--space-md);
-}
-
-.waitlist-guide__card-head {
-  align-items: start;
-  display: flex;
-  gap: var(--space-md);
-  justify-content: space-between;
-  min-width: 0;
 }
 
 .waitlist-guide__card-title {
@@ -92,123 +75,11 @@
   text-wrap: balance;
 }
 
-.waitlist-guide__copy {
-  background: var(--color-bg-ink-soft);
-  border: 1px solid transparent;
-  border-radius: var(--radius-pill);
-  color: var(--color-bg);
-  cursor: pointer;
-  flex-shrink: 0;
-  font-size: 0.92rem;
-  font-weight: 700;
-  min-height: 2.75rem;
-  padding: 0.75rem 1rem;
-  transition:
-    transform var(--motion-standard),
-    border-color var(--motion-standard),
-    background-color var(--motion-standard);
-}
-
-.waitlist-guide__copy:hover,
-.waitlist-guide__copy:focus-visible {
-  background: var(--color-bg-ink);
-  border-color: transparent;
-  outline: none;
-  transform: translateY(-1px);
-}
-
-.waitlist-guide__detail {
-  align-content: start;
-  display: grid;
-  gap: var(--space-xs);
-  min-width: 0;
-}
-
-.waitlist-guide__detail--email {
-  container-type: inline-size;
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.waitlist-guide__detail-label {
-  color: color-mix(in srgb, var(--color-text-muted) 82%, var(--color-text-strong) 18%);
-  font-size: var(--text-caption);
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  line-height: 1.25;
-  margin: 0;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.waitlist-guide__detail-value {
-  font-size: clamp(1.3rem, 3vw, 2rem);
-  line-height: 1.08;
-  word-break: break-word;
-}
-
-.waitlist-guide__detail-value--email {
-  color: var(--color-text-strong);
-  font-family: var(--font-sans);
-  font-size: clamp(1rem, 5cqi, 1.35rem);
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-  white-space: normal;
-  word-break: normal;
-}
-
-.waitlist-guide__pill {
-  background: rgba(255, 140, 102, 0.1);
-  border: 1px solid rgba(255, 140, 102, 0.18);
-  border-radius: var(--radius-pill);
-  color: var(--color-text);
-  display: inline-flex;
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin: 0;
-  padding: 0.65rem 0.95rem;
-  /* Both axes hug the text: a stretched pill renders as an ellipse at this radius. */
-  align-self: start;
-  height: fit-content;
-  width: fit-content;
-}
-
 .waitlist-guide__list {
   display: grid;
   gap: var(--space-sm);
   line-height: 1.7;
   padding-left: 1.2rem;
-}
-
-.waitlist-guide__template {
-  background:
-    linear-gradient(180deg, rgba(20, 37, 43, 0.96), rgba(14, 28, 32, 0.94)),
-    rgba(11, 24, 28, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: var(--radius-md);
-  color: #f8f1e6;
-  font-family:
-    "SFMono-Regular",
-    "SF Mono",
-    ui-monospace,
-    "Cascadia Code",
-    "Source Code Pro",
-    Menlo,
-    monospace;
-  font-size: 0.94rem;
-  line-height: 1.75;
-  margin: 0;
-  overflow-x: auto;
-  padding: 1.25rem;
-  white-space: pre-wrap;
-}
-
-@media (max-width: 52rem) {
-  .waitlist-guide__grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 42rem) {
@@ -218,21 +89,5 @@
 
   .waitlist-guide__actions .action-button {
     width: 100%;
-  }
-
-  .waitlist-guide__card-head {
-    align-items: stretch;
-    flex-direction: column;
-    gap: var(--space-sm);
-  }
-
-  .waitlist-guide__copy {
-    width: 100%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .waitlist-guide__copy {
-    transition: none;
   }
 }

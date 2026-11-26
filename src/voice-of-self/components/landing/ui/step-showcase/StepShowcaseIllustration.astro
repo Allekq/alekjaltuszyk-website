@@ -1,5 +1,6 @@
 ---
 import type { StepItem } from "../../types";
+import ResponsivePicture from "../ResponsivePicture.astro";
 
 interface Props {
   step: StepItem;
@@ -9,14 +10,10 @@ const { step } = Astro.props as Props;
 ---
 
 <div class:list={["step-card__media", `step-card__media--${step.imageTone}`]}>
-  <img
-    class="step-card__image"
-    src={step.imageSrc}
+  <ResponsivePicture
+    className="step-card__image"
+    image={step.image}
     alt={step.imageAlt}
-    width="1024"
-    height="1536"
-    sizes="(min-width: 62rem) 18rem, (min-width: 40rem) 42vw, calc(100vw - 7rem)"
-    loading="lazy"
-    decoding="async"
+    sizes="(max-width: 29.99rem) 11.75rem, (max-width: 47.99rem) 13rem, (max-width: 61.99rem) 14.5rem, 15.25rem"
   />
 </div>

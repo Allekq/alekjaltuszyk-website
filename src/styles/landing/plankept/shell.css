@@ -1,6 +1,4 @@
-/* PlanKept legal shell, hero, pill rail, and stage styles. */
-
-/* PlanKept landing and content hub styles. */
+/* PlanKept hero, pill rail, and stage styles. */
 
 .plan-kept-hero__inner {
   align-items: center;
@@ -62,7 +60,10 @@
   padding: 0;
 }
 
-.plan-kept-hero__examples li {
+/* Static example pills: hero examples, discovery queries, content-hero examples. */
+.plan-kept-hero__examples li,
+.plan-kept-discovery__query-list span,
+.plan-kept-content-hero__examples li {
   background: color-mix(in srgb, var(--color-bg-shell) 88%, transparent);
   border: 1px solid color-mix(in srgb, var(--color-line-strong) 84%, transparent);
   border-radius: var(--radius-pill);
@@ -223,10 +224,10 @@
 .plan-kept-stage__count {
   align-items: center;
   background: linear-gradient(135deg, var(--color-coral), var(--color-mint));
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--color-button-primary-text);
   display: inline-flex;
-  font-size: 0.82rem;
+  font-size: var(--text-caption);
   font-weight: 800;
   height: 1.7rem;
   justify-content: center;
@@ -249,6 +250,7 @@
 .plan-kept-stage__card h3,
 .plan-kept-step h3,
 .plan-kept-mode-card h3,
+.plan-kept-analytics-card h3,
 .plan-kept-faq summary,
 .plan-kept-close .section-title {
   color: var(--color-text-strong);
@@ -276,9 +278,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
-}
-
-.plan-kept-stage__badges {
   margin: 0.9rem 0;
 }
 
@@ -287,7 +286,7 @@
   border: 1px solid color-mix(in srgb, var(--color-line-strong) 80%, transparent);
   border-radius: var(--radius-pill);
   color: var(--color-text);
-  font-size: 0.82rem;
+  font-size: var(--text-caption);
   font-weight: 700;
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-bg-card) 45%, transparent);
   padding: 0.55rem 0.72rem;

@@ -8,8 +8,10 @@
  *     [data-demo-back]                      undo the last answer
  *     [data-demo-restart]                   return to the root
  *     [data-demo-path]                      list the answers are appended to
- *     [data-demo-head]                      the head glyph that nods or shakes
  *     [data-demo-step]                      "answered / total" readout
+ *   [data-demo-head]                        the head glyph that nods or shakes; it
+ *                                           sits beside the player rather than in
+ *                                           it, so it is looked up in the section
  *
  * Server-rendered markup already shows the root panel and an empty path, so a
  * visitor without JavaScript still reads a real scene instead of a blank box.
@@ -48,7 +50,8 @@ const collect = (root: HTMLElement): DemoElements | null => {
 
   return {
     back: root.querySelector<HTMLButtonElement>("[data-demo-back]"),
-    head: root.querySelector<HTMLElement>("[data-demo-head]"),
+    // The head lives in the aside next to the player, not inside it.
+    head: (root.closest("section") ?? root).querySelector<HTMLElement>("[data-demo-head]"),
     panels,
     path: root.querySelector<HTMLElement>("[data-demo-path]"),
     root,
@@ -81,11 +84,15 @@ const setupDemo = (elements: DemoElements) => {
       return;
     }
 
+    // Inactive panels stay in layout (the stylesheet hides them once
+    // `data-demo-ready` is set) so the stage keeps the height of its tallest
+    // scene. `inert` keeps them out of the tab order and the accessibility tree.
     panels.forEach((panel, panelId) => {
       const isActive = panelId === id;
 
       panel.classList.toggle("is-active", isActive);
-      panel.toggleAttribute("hidden", !isActive);
+      panel.hidden = false;
+      panel.inert = !isActive;
       panel.setAttribute("aria-hidden", isActive ? "false" : "true");
     });
 
@@ -110,7 +117,40 @@ const setupDemo = (elements: DemoElements) => {
     // and never for a plain tap, which does not need it and shows a ring.
     if (hasInteracted && activatedWithoutPointer) {
       next.querySelector<HTMLElement>("[data-demo-focus]")?.focus({ preventScroll: true });
+      return;
     }
+
+    rescueFocus(next);
+  };
+
+  /*
+   * A click focuses the button it lands on (Chrome, Firefox, Android). If that
+   * button has just gone inert with its scene, or Undo has just been disabled,
+   * the browser drops focus to <body> and the next Tab starts from the top of
+   * the page. Hand it to the matching control in the new scene instead. Focus
+   * moved from a pointer-focused element does not match :focus-visible, so no
+   * ring appears.
+   */
+  const rescueFocus = (next: HTMLElement) => {
+    const active = document.activeElement;
+
+    if (!(active instanceof HTMLElement) || !root.contains(active)) {
+      return;
+    }
+
+    const stranded =
+      active.closest("[inert]") !== null || (active instanceof HTMLButtonElement && active.disabled);
+
+    if (!stranded) {
+      return;
+    }
+
+    const answer = active.dataset.demoAnswer;
+    const match = answer
+      ? next.querySelector<HTMLElement>(`[data-demo-answer="${answer}"]`)
+      : null;
+
+    (match ?? next.querySelector<HTMLElement>("button"))?.focus({ preventScroll: true });
   };
 
   const renderPath = () => {

@@ -25,6 +25,38 @@
  * before this ever runs.
  */
 
+/*
+ * A changed readout eases in rather than snapping, so the eye catches which
+ * line just moved. Web Animations keeps this off the CSS: nothing to restart
+ * with a reflow, and a repeat click mid-animation simply replaces it.
+ */
+const settleIn = (element: HTMLElement | null) => {
+  if (
+    !element ||
+    typeof element.animate !== "function" ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+
+  element.animate(
+    [
+      { opacity: 0.2, transform: "translate3d(0, 0.35em, 0)" },
+      { opacity: 1, transform: "none" },
+    ],
+    { duration: 380, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+  );
+};
+
+const writeOut = (element: HTMLElement | null, value: string, animateTarget = element) => {
+  if (!element || element.textContent === value) {
+    return;
+  }
+
+  element.textContent = value;
+  settleIn(animateTarget);
+};
+
 const selectGroup = (root: HTMLElement, group: string, button: HTMLElement) => {
   root.querySelectorAll<HTMLElement>(`[data-plan-option="${group}"]`).forEach((option) => {
     const isActive = option === button;
@@ -44,26 +76,16 @@ const setupPlan = (root: HTMLElement) => {
     selectGroup(root, "time", button);
     root.style.setProperty("--plan-spread", button.dataset.planSpread ?? "0.6");
 
-    if (reachOut) {
-      reachOut.textContent = button.dataset.planReach ?? "";
-    }
-
-    if (minutesOut) {
-      minutesOut.textContent = button.dataset.planMinutes ?? "";
-    }
+    writeOut(reachOut, button.dataset.planReach ?? "");
+    writeOut(minutesOut, button.dataset.planMinutes ?? "", minutesOut?.parentElement ?? null);
   };
 
   const applyVibe = (button: HTMLElement) => {
     selectGroup(root, "vibe", button);
     root.dataset.planVibe = button.dataset.planHue ?? "sun";
 
-    if (teaserOut) {
-      teaserOut.textContent = button.dataset.planTeaser ?? "";
-    }
-
-    if (blurbOut) {
-      blurbOut.textContent = button.dataset.planBlurb ?? "";
-    }
+    writeOut(teaserOut, button.dataset.planTeaser ?? "");
+    writeOut(blurbOut, button.dataset.planBlurb ?? "");
   };
 
   root.addEventListener("click", (event) => {
@@ -78,8 +100,6 @@ const setupPlan = (root: HTMLElement) => {
     if (!button) {
       return;
     }
-
-    root.classList.add("is-live");
 
     if (button.dataset.planOption === "time") {
       applyTime(button);

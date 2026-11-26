@@ -72,16 +72,13 @@
     display: none;
   }
 
-  .abc-page :is(.abc-hero__panel, .abc-hero__now, .abc-player, .abc-tree-scene__frame) {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-
-  .abc-wave__bar,
+  /*
+   * The hero tree is shown finished. The small loops (waveform, listening
+   * head, hands-free rings) stay on: they are transform/opacity only and are
+   * most of what makes the page feel alive on a phone.
+   */
   .abc-tree--hero .abc-tree__edge,
-  .abc-tree--hero :is(.abc-tree__node-core, .abc-tree__node-halo),
-  .abc-head--loop :is(.abc-head__pivot, .abc-head__pulse),
-  .abc-hands__ring-arc {
+  .abc-tree--hero :is(.abc-tree__node-core, .abc-tree__node-halo) {
     animation: none;
   }
 
@@ -105,10 +102,6 @@
     position: relative;
     right: auto;
     width: 100%;
-  }
-
-  .abc-player__stage {
-    min-height: clamp(19rem, 46vh, 24rem);
   }
 }
 
@@ -171,13 +164,9 @@
   }
 }
 
-/* Backdrop filters are expensive on phones; the panels read fine without. */
+/* Backdrop filters are expensive on phones; the header reads fine without. */
 @media (hover: none) and (pointer: coarse) {
-  .abc-page .app-header__bar,
-  .abc-hero__panel,
-  .abc-hero__now,
-  .abc-player,
-  .abc-tree-scene__frame {
+  .abc-page .app-header__bar {
     backdrop-filter: none;
   }
 }

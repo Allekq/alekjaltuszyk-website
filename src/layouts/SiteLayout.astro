@@ -36,6 +36,10 @@ interface Props {
   socialImageHeight?: number;
   socialImageType?: string;
   siteName?: string;
+  /** Opts a page outside `/` and `/apps/` into the homepage's workshop shell. */
+  workshopShell?: boolean;
+  /** For pages with no address of their own, such as the 404 page. */
+  noCanonical?: boolean;
 }
 
 const {
@@ -54,6 +58,8 @@ const {
   socialImageHeight,
   socialImageType,
   siteName,
+  workshopShell = false,
+  noCanonical = false,
 } = Astro.props as Props;
 const pageTitle = Astro.props.title ?? frontmatter?.title ?? siteConfig.homeTitle;
 const description =
@@ -69,7 +75,8 @@ const canonicalUrl = canonicalHref
   : new URL(normalizedPathname, Astro.site ?? Astro.url).toString();
 const homeHref = withBase("/");
 const isHomePage = normalizedPathname === basePath;
-const isWorkshopPage = isHomePage || normalizedPathname === withBase("/apps/");
+const isWorkshopPage =
+  isHomePage || workshopShell || normalizedPathname === withBase("/apps/");
 const isLandingPage = isHomePage || pageType === "landing";
 const resolvedPageType = isLandingPage ? "landing" : pageType === "auto" ? "legal" : pageType;
 const title =
@@ -79,11 +86,11 @@ const title =
 const personId = `${siteConfig.origin}#person`;
 const websiteId = `${siteConfig.origin}#website`;
 const isPlanKept =
-  normalizedPathname.startsWith("/apps/PlanKept/") ||
-  normalizedPathname.startsWith("/PlanKept/");
-const isOverLit = normalizedPathname.startsWith("/apps/OverLit/");
-const isTakeMeSomewhere = normalizedPathname.startsWith("/apps/TakeMeSomewhere/");
-const isAudioBookChoices = normalizedPathname.startsWith("/apps/AudioBookChoices/");
+  normalizedPathname.startsWith(withBase("/apps/PlanKept/")) ||
+  normalizedPathname.startsWith(withBase("/PlanKept/"));
+const isOverLit = normalizedPathname.startsWith(withBase("/apps/OverLit/"));
+const isTakeMeSomewhere = normalizedPathname.startsWith(withBase("/apps/TakeMeSomewhere/"));
+const isAudioBookChoices = normalizedPathname.startsWith(withBase("/apps/AudioBookChoices/"));
 
 const appDefault = normalizedPathname.startsWith(withBase("/apps/CodeWorkroomIDE/"))
   ? codeWorkroomConfig
@@ -157,7 +164,7 @@ const resolvedStructuredData = [
     <meta name="author" content={siteConfig.legalName} />
     <meta name="creator" content={siteConfig.identity.preferredName} />
     <ThemeHead light={isWorkshopPage ? "#f5f3ed" : "#eefbfd"} dark={isWorkshopPage ? "#181c19" : "#071016"} />
-    <link rel="canonical" href={canonicalUrl} />
+    {!noCanonical && <link rel="canonical" href={canonicalUrl} />}
     <link rel="author" href={homeHref} />
     <link rel="icon" type={resolvedFaviconType} href={resolvedFaviconHref} />
     {resolvedAppleTouchIconHref && <link rel="apple-touch-icon" href={resolvedAppleTouchIconHref} />}
@@ -165,7 +172,7 @@ const resolvedStructuredData = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={isLandingPage ? "website" : "article"} />
-    <meta property="og:url" content={canonicalUrl} />
+    {!noCanonical && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:image" content={resolvedSocialImageUrl} />
     {resolvedSocialImageWidth && <meta property="og:image:width" content={String(resolvedSocialImageWidth)} />}
     {resolvedSocialImageHeight && <meta property="og:image:height" content={String(resolvedSocialImageHeight)} />}
@@ -230,6 +237,8 @@ const resolvedStructuredData = [
       resolvedPageType === "content" && "is-content",
     ]}
   >
+    {/* Workshop pages carry their own, more specific skip link. */}
+    {!isWorkshopPage && <a class="skip-link" href="#main-content">Skip to content</a>}
     <div class="site-backdrop" aria-hidden="true">
       <div class="site-backdrop__wash"></div>
       <div class="site-backdrop__orb site-backdrop__orb--coral"></div>
@@ -245,7 +254,7 @@ const resolvedStructuredData = [
       </header>
     )}
 
-    <main class:list={["site-frame", resolvedPageType === "landing" && "landing-page"]}>
+    <main id="main-content" class:list={["site-frame", resolvedPageType === "landing" && "landing-page"]}>
       {resolvedPageType === "landing" ? (
         <slot />
       ) : (

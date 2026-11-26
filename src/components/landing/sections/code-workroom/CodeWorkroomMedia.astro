@@ -2,15 +2,26 @@
 import { codeWorkroomMedia } from "../../../../config/codeWorkroomMedia";
 import { withBase } from "../../../../lib/paths";
 const groups = ["iPad", "iPhone"] as const;
+/* Resized WebP siblings live next to each original capture (name-<width>.webp).
+   The original PNG stays the full-size link target and the no-WebP fallback. */
+const variants = {
+  iPad: { widths: [640, 1024, 1536], sizes: "(max-width: 700px) 92vw, (max-width: 1440px) 45vw, 624px" },
+  iPhone: { widths: [400, 800], sizes: "(max-width: 480px) 18rem, 20rem" },
+} as const;
+const srcset = (src: string, widths: readonly number[]) =>
+  widths.map((width) => `${withBase(src.replace(/\.png$/, `-${width}.webp`))} ${width}w`).join(", ");
 ---
 {codeWorkroomMedia.screenshots.length > 0 && <section id="screenshots" class="cw-container cw-media" aria-labelledby="cw-media-title">
-  <p class="cw-eyebrow">Inside the workspace</p>
-  <h2 id="cw-media-title">A look inside the editor.</h2>
-  <p class="cw-media-intro">Real app captures on iPad and iPhone. Open any image for a closer look.</p>
+  <p class="cw-eyebrow" data-rise>Inside the workspace</p>
+  <h2 id="cw-media-title" data-rise style="--rise-index:1">A look inside the editor.</h2>
+  <p class="cw-media-intro" data-rise style="--rise-index:2">Real app captures on iPad and iPhone. Open any image for a closer look.</p>
   {groups.map((device) => <div class:list={["cw-gallery-group", { "cw-gallery-group--phone": device === "iPhone" }]}>
     <h3>{device}</h3>
-    <div class="cw-gallery">{codeWorkroomMedia.screenshots.filter((shot) => shot.device === device).map((shot) => <figure>
-      <a href={withBase(shot.src)} aria-label={`Open full screenshot: ${shot.caption}`}><img src={withBase(shot.src)} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" /></a>
+    <div class="cw-gallery">{codeWorkroomMedia.screenshots.filter((shot) => shot.device === device).map((shot, index) => <figure data-rise style={`--rise-index:${index % 2}`}>
+      <a href={withBase(shot.src)} aria-label={`Open full screenshot: ${shot.caption}`}><picture>
+        <source type="image/webp" srcset={srcset(shot.src, variants[device].widths)} sizes={variants[device].sizes} />
+        <img src={withBase(shot.src)} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
+      </picture></a>
       <figcaption>{shot.caption}</figcaption>
     </figure>)}</div>
   </div>)}

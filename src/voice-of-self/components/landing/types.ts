@@ -1,3 +1,5 @@
+import type { ResponsiveImage } from "../../lib/responsive-images";
+
 export type IconName =
   | "mic"
   | "wave"
@@ -24,7 +26,7 @@ export interface FeatureItem {
 export interface StepItem {
   title: string;
   description: string;
-  imageSrc: string;
+  image: ResponsiveImage;
   imageAlt: string;
   imageTone: "gold" | "blue" | "coral";
 }

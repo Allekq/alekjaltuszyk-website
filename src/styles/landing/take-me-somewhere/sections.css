@@ -60,12 +60,24 @@
     transform var(--motion-standard);
 }
 
-.tms-plan__option:hover,
 .tms-plan__option:focus-visible {
   border-color: color-mix(in srgb, var(--tms-sun) 46%, transparent);
   color: var(--app-ink);
-  outline: none;
-  transform: translateY(-2px);
+  outline: 2px solid color-mix(in srgb, var(--tms-sun) 70%, transparent);
+  outline-offset: 2px;
+}
+
+/* Hover lift only where hover exists; on touch it would stick after a tap. */
+@media (hover: hover) {
+  .tms-plan__option:hover {
+    border-color: color-mix(in srgb, var(--tms-sun) 46%, transparent);
+    color: var(--app-ink);
+    transform: translateY(-2px);
+  }
+}
+
+.tms-plan__option:active {
+  transform: scale(0.97);
 }
 
 .tms-plan__option.is-selected {
@@ -132,6 +144,9 @@
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--tms-sun) 22%, transparent);
   grid-area: 1 / 1;
   height: 0.7rem;
+  transition:
+    background-color var(--motion-standard),
+    box-shadow var(--motion-standard);
   width: 0.7rem;
 }
 
@@ -184,6 +199,9 @@
   color: var(--app-ink-soft);
   font-size: 0.98rem;
   line-height: 1.7;
+  /* Blurbs run one or two lines; reserving two stops the card (and the page
+     below it) jumping when a vibe with a longer blurb is picked. */
+  min-height: 2lh;
 }
 
 .tms-plan__cta-note {
@@ -613,7 +631,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tms-plan__option,
-  .tms-plan__reach-ring {
+  .tms-plan__reach-ring,
+  .tms-plan__reach-pin {
     transition: none;
   }
 }

@@ -53,7 +53,9 @@ export function worldStory(element: HTMLElement) {
           step.classList.toggle("is-current", index === phase);
         });
       }
-      cue.textContent = p >= 0.98 ? "Keep exploring" : "Scroll to build";
+      // Runs every rendered frame: write only on change to avoid a relayout.
+      const hint = p >= 0.98 ? "Keep exploring" : "Scroll to build";
+      if (cue.textContent !== hint) cue.textContent = hint;
     },
     fallback() {
       enhance(false);

@@ -29,7 +29,15 @@ interface TiltState {
 
 const MAX_ROTATION = 7.5;
 const MAX_LIFT = 10;
-const EASE = 0.16;
+/*
+ * How quickly a surface closes on its target, per second. Written as a rate
+ * rather than a per-frame fraction so a 120Hz display eases over the same time
+ * as a 60Hz one instead of twice as fast. 10.5 matches the old 0.16-per-frame
+ * feel at 60Hz.
+ */
+const EASE_RATE = 10.5;
+/** A tab coming back from the background should not jump a whole second. */
+const MAX_FRAME_SECONDS = 1 / 20;
 
 const aimAt = (state: TiltState, clientX: number, clientY: number, strength: number) => {
   const rect = state.element.getBoundingClientRect();
@@ -49,12 +57,12 @@ const rest = (state: TiltState) => {
   state.targetStrength = 0;
 };
 
-const draw = (state: TiltState) => {
-  state.currentX = lerp(state.currentX, state.targetX, EASE);
-  state.currentY = lerp(state.currentY, state.targetY, EASE);
-  state.currentGlowX = lerp(state.currentGlowX, state.targetGlowX, EASE);
-  state.currentGlowY = lerp(state.currentGlowY, state.targetGlowY, EASE);
-  state.currentStrength = lerp(state.currentStrength, state.targetStrength, EASE);
+const draw = (state: TiltState, ease: number) => {
+  state.currentX = lerp(state.currentX, state.targetX, ease);
+  state.currentY = lerp(state.currentY, state.targetY, ease);
+  state.currentGlowX = lerp(state.currentGlowX, state.targetGlowX, ease);
+  state.currentGlowY = lerp(state.currentGlowY, state.targetGlowY, ease);
+  state.currentStrength = lerp(state.currentStrength, state.targetStrength, ease);
 
   const active = state.currentStrength * state.strength;
 
@@ -106,18 +114,30 @@ export const setupPointerTilt = () => {
   }));
 
   let frameId = 0;
+  let lastFrame = 0;
 
-  const render = () => {
+  const render = (now: number) => {
+    const elapsed = lastFrame === 0 ? 1 / 60 : (now - lastFrame) / 1000;
+    const ease = 1 - Math.exp(-EASE_RATE * Math.min(elapsed, MAX_FRAME_SECONDS));
     let keepGoing = false;
 
     states.forEach((state) => {
-      draw(state);
+      // A surface already at rest has nothing to redraw.
+      if (isSettled(state)) {
+        return;
+      }
 
-      if (!isSettled(state)) {
+      draw(state, ease);
+
+      if (isSettled(state)) {
+        // Land exactly on the target so a rested surface holds no leftover tilt.
+        draw(state, 1);
+      } else {
         keepGoing = true;
       }
     });
 
+    lastFrame = keepGoing ? now : 0;
     frameId = keepGoing ? window.requestAnimationFrame(render) : 0;
   };
 

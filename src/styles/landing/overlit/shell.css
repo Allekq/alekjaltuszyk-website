@@ -315,6 +315,14 @@ body:has(.overlit-page) > .theme-picker {
   display: none;
 }
 
+/* With script and motion the board is about to become playable, so the start
+   overlay is there from first paint instead of popping in over the cells. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .overlit-board[data-board-state="static"] .overlit-board__overlay {
+    display: grid;
+  }
+}
+
 .overlit-board__overlay {
   align-content: center;
   background: light-dark(var(--app-surface-light), rgb(7 10 17 / 94%));
@@ -326,6 +334,8 @@ body:has(.overlit-page) > .theme-picker {
   padding: clamp(1rem, 3vw, 1.8rem);
   position: absolute;
   text-align: center;
+  /* Showing is instant for visibility, so the script can focus the button in
+     the same task that pauses or ends a run. */
   transition: opacity var(--motion-standard);
   z-index: 2;
 }
@@ -333,6 +343,10 @@ body:has(.overlit-page) > .theme-picker {
 .overlit-board[data-board-state="playing"] .overlit-board__overlay {
   opacity: 0;
   pointer-events: none;
+  /* Hiding lets visibility ride along, so the overlay fades out instead of vanishing. */
+  transition:
+    opacity var(--motion-standard),
+    visibility var(--motion-standard);
   visibility: hidden;
 }
 
@@ -371,6 +385,11 @@ body:has(.overlit-page) > .theme-picker {
   box-shadow: 0 16px 34px rgb(70 213 241 / 28%);
   outline: none;
   transform: translateY(-2px);
+}
+
+.overlit-board__start:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
 .overlit-hero__stage {

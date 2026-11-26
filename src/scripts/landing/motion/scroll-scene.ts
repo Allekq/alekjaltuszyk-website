@@ -127,14 +127,16 @@ export const setupScrollScenes = () => {
   const render = () => {
     const viewportHeight = Math.max(window.innerHeight, 1);
 
-    scenes.forEach((scene) => {
-      const progress =
-        scene.mode === "pin"
-          ? getPinProgress(scene, viewportHeight)
-          : getThroughProgress(scene, viewportHeight);
+    // Measure every scene first, then write. A scene's writes dirty style, so
+    // measuring the next one straight afterwards would force a recalculation
+    // per scene, per frame.
+    const progress = scenes.map((scene) =>
+      scene.mode === "pin"
+        ? getPinProgress(scene, viewportHeight)
+        : getThroughProgress(scene, viewportHeight),
+    );
 
-      applyScene(scene, clamp(progress, 0, 1));
-    });
+    scenes.forEach((scene, index) => applyScene(scene, clamp(progress[index], 0, 1)));
   };
 
   const requestRender = createFrameScheduler(render);

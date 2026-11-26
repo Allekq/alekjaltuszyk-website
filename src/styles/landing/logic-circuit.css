@@ -29,17 +29,20 @@
   background-image: radial-gradient(var(--logic-line) 1px, transparent 1px);
   background-size: 20px 20px;
 }
-.logic-circuit__wires { stroke: var(--logic-muted); stroke-width: 3; stroke-linejoin: round; }
-.logic-circuit__wires [data-high="true"] { stroke: var(--logic-teal); }
+.logic-circuit__wires, .logic-circuit__signals { stroke-width: 3; stroke-linejoin: round; }
+.logic-circuit__wires { stroke: var(--logic-muted); }
+/* A wire going high draws teal from its source; going low drains back. `--logic-stage` is set by the script. */
+.logic-circuit__signals { stroke: var(--logic-teal); }
+.logic-circuit__signals path { stroke-dasharray: 1; stroke-dashoffset: 1; /* Linear, so the signal crosses each wire at a steady pace and one stage hands straight on to the next. */ transition: stroke-dashoffset var(--logic-stage, 0ms) linear; }
+.logic-circuit__signals [data-high="true"] { stroke-dashoffset: 0; }
 .logic-circuit__gate { fill: var(--logic-panel); stroke: var(--logic-ink); stroke-width: 2.5; stroke-linejoin: round; }
 .logic-circuit__pins { fill: var(--logic-muted); stroke: var(--logic-paper); stroke-width: 4; }
-.logic-circuit__pins [data-high="true"] { fill: var(--logic-teal); }
+.logic-circuit__pins circle { transition: fill var(--motion-quick); }.logic-circuit__pins [data-high="true"] { fill: var(--logic-teal); }
 .logic-circuit__values { fill: var(--logic-paper); font-size: 17px; font-weight: 600; }
 .logic-circuit__labels { fill: var(--logic-muted); font-size: 11px; letter-spacing: 1px; }
-.logic-circuit__junctions { fill: var(--logic-teal); }
 .logic-circuit__scope { display: flex; align-items: center; gap: 1rem; border-block: 1px solid var(--logic-line); padding: 1rem 1.5rem; font-size: 0.6rem; }
 .logic-circuit__scope output { margin-left: auto; color: var(--logic-ink); font-size: 0.75rem; }
-.logic-circuit__caption { color: var(--logic-muted); font-size: 0.5rem; }
+.logic-circuit__caption { color: var(--logic-muted); font-size: 0.58rem; }
 .logic-circuit--compact { width: 70%; transform: perspective(900px) rotateX(18deg) rotateY(-12deg) rotateZ(-7deg) translateY(calc((1 - var(--logic-progress)) * 12px)); }
 .logic-circuit--compact .logic-circuit__toolbar { padding: 0.7rem 0.8rem; font-size: 0.4rem; }
 .logic-circuit--compact .logic-circuit__caption { padding: 0.6rem 0.8rem; font-size: 0.32rem; }
@@ -61,10 +64,12 @@
 }
 .logic-circuit__toggle--a { top: 30%; }
 .logic-circuit__toggle--b { top: 70%; }
-.logic-circuit__toggle:hover, .logic-circuit__toggle:focus-visible { outline: 2px solid var(--logic-ink); outline-offset: 3px; }
+.logic-circuit__toggle:focus-visible { outline: 2px solid var(--logic-ink); outline-offset: 3px; }
+@media (hover: hover) { .logic-circuit__toggle:hover { outline: 2px solid var(--logic-ink); outline-offset: 3px; } }
 .logic-circuit__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .logic-circuit .logic-circuit__hint { margin: 0; padding: 0 1.5rem 1rem; font: 0.75rem/1.6 var(--font-sans); color: var(--logic-muted); }
 .logic-circuit--compact .logic-circuit__scope output { font-size: 0.5rem; }
 @media (prefers-reduced-motion: reduce) {
   .logic-circuit, .project-object > .logic-circuit { transform: none; transition: none; }
+  .logic-circuit__signals path, .logic-circuit__pins circle { transition: none; }
 }

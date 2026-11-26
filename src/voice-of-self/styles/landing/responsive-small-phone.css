@@ -1,0 +1,179 @@
+@media (max-width: 29.99rem) {
+  .landing-header__bar {
+    border-radius: calc(var(--radius-xl) - 0.05rem);
+    padding: 0.72rem;
+  }
+
+  .landing-brand {
+    font-size: clamp(1.02rem, 5.8vw, 1.08rem);
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  .landing-header__mobile-nav .nav-pill {
+    font-size: 0.72rem;
+    padding: 0.46rem 0.26rem;
+  }
+
+  .hero-section .landing-section__inner {
+    padding: 1.25rem;
+  }
+
+  .hero-section__grid {
+    gap: 1.5rem;
+  }
+
+  .hero-section__eyebrow {
+    font-size: 0.68rem;
+    gap: 0.45rem;
+    margin-bottom: 1.1rem;
+    padding: 0.46rem 0.72rem;
+  }
+
+  .hero-section__title {
+    font-size: clamp(2.35rem, 14.2vw, 3.2rem);
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+    max-width: 9.4ch;
+  }
+
+  .hero-section__body {
+    font-size: 1rem;
+    line-height: 1.68;
+    margin-bottom: var(--space-lg);
+  }
+
+  .reflection-story-visual {
+    width: min(100%, 19.4rem);
+  }
+
+  .why-mobile-copy {
+    padding: 1.2rem;
+  }
+
+  .why-showcase__body {
+    font-size: 1rem;
+  }
+
+  .why-mobile-stage .why-showcase__visual {
+    min-height: calc(
+      var(--why-mobile-panel-height, 22rem) + var(--why-mobile-track-span, 15rem)
+    );
+  }
+
+  .why-mobile-stage .why-showcase__scroll-cue-field {
+    --why-scroll-cue-width: 4.05rem;
+    background-size: var(--why-scroll-cue-width) 2.55rem;
+    width: calc(var(--why-scroll-cue-width) + 0.25rem);
+  }
+
+  .why-growth-stage {
+    gap: 0.74rem;
+    min-height: 22rem;
+    padding: 0.8rem 0.8rem 0.84rem;
+  }
+
+  .why-growth-stage__deck {
+    min-height: 13.8rem;
+  }
+
+  .why-growth-stage__stress-image {
+    height: calc(100% + 0.78rem);
+  }
+
+  .why-relic-card {
+    gap: 0.42rem;
+    padding: 0.62rem 0.64rem 0.68rem;
+  }
+
+  .why-relic-card__growth {
+    font-size: 0.71rem;
+    line-height: 1.34;
+  }
+
+  .why-growth-stage__metrics {
+    gap: 0.38rem;
+  }
+
+  .why-growth-stage__metric-note {
+    font-size: 0.54rem;
+  }
+
+  .why-growth-stage__metric {
+    gap: 0.28rem;
+    min-height: 4.6rem;
+    padding: 0.54rem 0.46rem;
+  }
+
+  .why-growth-stage__metric-label {
+    font-size: 0.48rem;
+    letter-spacing: 0.09em;
+  }
+
+  .why-growth-stage__metric-value {
+    font-size: 1.1rem;
+  }
+
+  .why-growth-stage__signal-bars,
+  .why-growth-stage__prepared-bars {
+    gap: 0.18rem;
+    height: 1.42rem;
+  }
+
+  .steps-mobile {
+    gap: var(--space-lg);
+  }
+
+  .steps-mobile__track {
+    left: 1.25rem;
+  }
+
+  .steps-mobile__list {
+    gap: var(--space-lg);
+  }
+
+  .step-card--mobile {
+    gap: 0.82rem;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+
+  .step-card--mobile .step-card__node {
+    font-size: 0.9rem;
+    height: 2.5rem;
+    width: 2.5rem;
+  }
+
+  .step-card--mobile .step-card__media {
+    border-radius: 1.2rem;
+    width: min(100%, 11.75rem);
+  }
+
+  .step-card--mobile .step-card__title {
+    font-size: 1.02rem;
+  }
+
+  .step-card--mobile .step-card__body {
+    font-size: 0.95rem;
+    line-height: 1.62;
+  }
+
+  .floating-feature-card {
+    --floating-card-range-x: 0.15rem;
+    --floating-card-range-y: 0.3rem;
+    --floating-card-tilt: 0.6deg;
+    max-width: 7rem;
+  }
+
+  .floating-feature-card__inner {
+    padding: 0.48rem 0.54rem;
+  }
+
+  .floating-feature-card__title {
+    font-size: 0.58rem;
+  }
+
+  .floating-feature-card__subtitle {
+    font-size: 0.5rem;
+    line-height: 1.28;
+  }
+}

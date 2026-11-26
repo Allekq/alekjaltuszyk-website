@@ -30,6 +30,9 @@
   --radius-pill: 999px;
   --radius-device: 2.75rem;
 
+  /* Minimum touch-target size (WCAG 2.5.5 / Apple HIG 44pt); shared components read it too. */
+  --tap-min: 2.75rem;
+
   --border-thin: 1px;
   --border-strong: 1.5px;
 
@@ -48,6 +51,11 @@
   --color-text-strong: light-dark(#25231f, #fff9f0);
   --color-text-muted: light-dark(#625d53, rgba(245, 239, 230, 0.72));
   --color-text-dim: light-dark(#6c665c, rgba(245, 239, 230, 0.68));
+
+  /* Raw channels for translucent tints, used as rgb(var(--rgb-accent) / 0.2). */
+  --rgb-accent: 214 180 122;
+  --rgb-blue: 142 207 243;
+  --rgb-cream: 245 239 230;
 
   --color-accent: light-dark(#866029, #d6b47a);
   --color-accent-strong: light-dark(#79531c, #f0d8a9);
@@ -92,4 +100,25 @@
   --z-header: 20;
   --z-floating: 12;
   --z-backdrop: -1;
+
+  /*
+   * Bridge for shared components. Root-site components rendered inside the
+   * Voice of Self layout (the support guide, shared buttons and footer in
+   * src/styles/landing/shared/) read the root token names below. Map them onto
+   * the Voice of Self palette here; Voice of Self's own styles do not read these
+   * names, so they only affect those shared components. src/styles/legal.css
+   * also reads --color-line, --color-coral and --color-bg-shell, with fallbacks
+   * equal to the aliases below, so legal pages render exactly as before.
+   */
+  --font-display: var(--font-serif);
+  --color-coral: var(--color-accent);
+  --color-coral-strong: var(--color-accent);
+  --color-mint: var(--color-action-fill-end);
+  --color-button-primary-text: #17120d;
+  --color-bg-ink: var(--color-text-strong);
+  --color-bg-ink-soft: color-mix(in srgb, var(--color-text-strong) 84%, transparent);
+  --color-bg-shell: var(--color-bg-card);
+  --color-line: var(--color-divider);
+  --color-line-strong: var(--color-accent-border-strong);
+  --color-text-soft: var(--color-text-dim);
 }

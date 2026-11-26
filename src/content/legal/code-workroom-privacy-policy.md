@@ -1,6 +1,6 @@
 # Code Workroom IDE — Privacy Policy
 
-Version 1.3.0 · Effective 17 November 2026
+Version 1.4.0 · Effective 18 November 2026
 
 ## 1. Operator and scope
 
@@ -34,9 +34,11 @@ The app includes no advertising SDK, cross-app tracking or developer-operated us
 
 On supported devices, optional system-model assistance processes the supplied context on the device. Automatic identifier suggestions are off by default and can be enabled or disabled in Editor & Completion. They use the language, typed identifier prefix and a bounded excerpt of code around the cursor.
 
-Ask Apple Intelligence is a separate setting in Editor & Completion and is also off by default. Enabling it lets you capture code and send a question explicitly with Ask. The request contains your question, the language, the selected code or, when there is no selection, an eligible enclosing function or current line, and a bounded excerpt of nearby code. An enclosing function name may also be included. Opening the panel or capturing a selection does not itself send a question to the model. The model can return an explanation and a proposed replacement; it has no tools to execute code or apply an edit. To change a file, you must open Review proposed edit and choose Apply edit. The app checks that the captured source is still current and that editing is allowed.
+In the current app, Ask Apple Intelligence is on by default. You can turn it off separately in Editor & Completion, and the app keeps any previously saved choice. Opening the inline Ask card captures the code locally. You can inspect the included source before submitting your question. When you choose Ask, the app passes the question, the language and the captured code to the on-device model. If you selected text, only those selected characters are included as source. Otherwise, the app includes the target line and a bounded excerpt around it, which can include a short enclosing function. If the model suggests an edit, a separate on-device check receives only your submitted question to determine whether you asked for a change. You can inspect a proposed insertion or replacement, including the code it affects. Only choosing Insert or Replace changes the file. The app checks that the captured source is still current and editing is allowed.
 
-The app keeps the current question, captured context, answer and proposed edit in workspace memory, rather than saving a chat transcript. This state can remain while the workspace is open and is replaced or cleared as you ask, recapture or reset the workspace. Disabling Ask Apple Intelligence clears its question, context, answer and review state. Applying a proposal makes it ordinary project or exercise source: normal saving, undo, source-history, recovery, export and backup behavior then applies. Disabling assistance does not erase edits you already applied or copies of those files.
+The card keeps the current question, captured context, answer and any proposed edit in workspace memory. The app does not save a chat transcript. Closing the card or disabling Ask clears this state. Applying a proposal makes it ordinary project or exercise source. Normal saving, undo, source history, recovery, export and backup behavior then applies. Turning off assistance leaves applied edits and existing copies of those files intact.
+
+Earlier versions may start with Ask turned off and use a separate review screen. Their Ask panel can include nearby code with a selection, use an enclosing function when no text is selected, and retain the last question and answer in workspace memory after you leave the panel.
 
 Separately, choosing Generate in the Git commit composer asks the local model to suggest a commit summary from a bounded excerpt of the selected or staged changes and file paths. This action does not require either the automatic-suggestions setting or Ask Apple Intelligence to be enabled. Review generated text before using it. Each model request uses a new local session without a retained model conversation or model tools. The app has no remote AI fallback and does not upload this context to a developer-operated AI service. System model downloads and Apple's platform services are governed by Apple's settings and policies.
 

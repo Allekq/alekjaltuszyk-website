@@ -169,4 +169,6 @@ export const groundTruth = [
   },
 ] as const;
 
-export const heroChips = ["Live on the App Store", "iPhone", "Walking-first", "No account"] as const;
+/* Availability lives in the hero status pill, which reads the app directory;
+   repeating it here would be a second, hand-typed copy of the same claim. */
+export const heroChips = ["iPhone", "Walking-first", "No account"] as const;

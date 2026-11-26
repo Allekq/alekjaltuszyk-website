@@ -1,0 +1,200 @@
+.landing-header {
+  --header-scroll-progress: 0;
+  /* How far the bar rises once scrolled. It used to be a padding change, which
+     reflowed the whole page while the header shrank; transform does not. */
+  --header-scroll-lift: calc(var(--header-scroll-progress) * -0.46rem);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  padding: var(--space-md) 0 var(--space-lg);
+}
+
+.landing-header__bar {
+  backdrop-filter: blur(18px);
+  background: light-dark(var(--color-surface-light), rgba(10, 16, 27, 0.72));
+  border: 1px solid rgb(var(--rgb-cream) / 0.08);
+  border-radius: calc(var(--radius-pill) + 0.25rem);
+  box-shadow: 0 16px 32px light-dark(rgb(25 30 25 / 0.05), rgba(0, 0, 0, 0.18));
+  transform:
+    translateY(var(--header-scroll-lift))
+    scale(calc(1 - (var(--header-scroll-progress) * 0.014)));
+  transform-origin: top center;
+  transition:
+    background-color var(--motion-standard),
+    border-color var(--motion-standard),
+    box-shadow var(--motion-standard),
+    transform var(--motion-standard),
+    backdrop-filter var(--motion-standard);
+  align-items: center;
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: auto 1fr auto;
+  padding: calc(0.55rem - (0.08rem * var(--header-scroll-progress)));
+}
+
+.landing-header__mobile-nav {
+  display: none;
+  grid-column: 1 / -1;
+  padding-top: 0.2rem;
+  width: 100%;
+}
+
+.landing-header.is-scrolled .landing-header__bar {
+  backdrop-filter: blur(24px);
+  background: light-dark(var(--color-surface-light), rgba(8, 14, 24, 0.88));
+  border-color: rgb(var(--rgb-accent) / 0.18);
+  box-shadow:
+    0 18px 42px light-dark(rgb(25 30 25 / 0.062), rgba(0, 0, 0, 0.22)),
+    0 0 0 1px rgb(var(--rgb-accent) / 0.05);
+}
+
+.landing-brand {
+  align-items: center;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-strong));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-flex;
+  font-family: var(--font-serif);
+  font-size: clamp(1.08rem, 2.1vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  max-width: 100%;
+  padding-inline: var(--space-sm);
+  transition:
+    filter var(--motion-standard),
+    opacity var(--motion-standard),
+    transform var(--motion-standard);
+  transform:
+    translateY(calc(var(--header-scroll-progress) * -1px))
+    scale(calc(1 - (var(--header-scroll-progress) * 0.01)));
+  white-space: nowrap;
+}
+
+.landing-brand:hover,
+.landing-brand:focus-visible {
+  filter: drop-shadow(0 10px 18px rgb(var(--rgb-accent) / 0.18));
+  opacity: 1;
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.landing-brand:focus-visible,
+.nav-pill:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.landing-header__desktop-nav {
+  justify-self: center;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.landing-header__cta {
+  min-width: 10.75rem;
+  transform:
+    translateY(calc(var(--header-scroll-progress) * -1px))
+    scale(calc(1 - (var(--header-scroll-progress) * 0.016)));
+  transition: transform var(--motion-standard);
+}
+
+.nav-pills {
+  align-items: center;
+  display: flex;
+  gap: 0.18rem;
+  overflow-x: auto;
+  padding: 0.18rem;
+  position: relative;
+  scrollbar-width: none;
+}
+
+.nav-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-pills__highlight {
+  background: rgb(var(--rgb-accent) / 0.08);
+  border-radius: var(--radius-pill);
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--rgb-accent) / 0.08),
+    0 10px 22px light-dark(rgb(25 30 25 / 0.039), rgba(0, 0, 0, 0.14));
+  height: calc(100% - 0.36rem);
+  left: 0;
+  position: absolute;
+  top: 0.18rem;
+  transform: translateX(0);
+  transition: none;
+  width: 0;
+  z-index: 0;
+}
+
+.nav-pills.is-nav-ready .nav-pills__highlight {
+  transition:
+    transform var(--motion-standard),
+    width var(--motion-standard);
+}
+
+.nav-pill {
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  min-height: 2.4rem;
+  padding: 0.62rem 1rem;
+  position: relative;
+  transition:
+    color var(--motion-standard),
+    transform var(--motion-standard),
+    text-shadow var(--motion-standard);
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.nav-pill:hover {
+  color: var(--color-accent-strong);
+  text-shadow: 0 0 18px rgb(var(--rgb-accent) / 0.18);
+  transform: translateY(-1px);
+}
+
+.nav-pill:focus-visible {
+  color: var(--color-accent-strong);
+  outline: none;
+  text-shadow: 0 0 18px rgb(var(--rgb-accent) / 0.18);
+  transform: translateY(-1px);
+}
+
+.nav-pill.is-active {
+  color: var(--color-accent-strong);
+}
+
+.nav-pill__glow {
+  background: var(--color-accent);
+  border-radius: 999px 999px 0 0;
+  height: 0.2rem;
+  left: 50%;
+  opacity: 0;
+  position: absolute;
+  top: -0.08rem;
+  transform: translateX(-50%);
+  transition: opacity var(--motion-standard);
+  width: 2rem;
+}
+
+.nav-pill__glow::before {
+  background: rgb(var(--rgb-accent) / 0.22);
+  border-radius: 50%;
+  content: "";
+  filter: blur(7px);
+  height: 0.95rem;
+  left: 50%;
+  position: absolute;
+  top: -0.35rem;
+  transform: translateX(-50%);
+  width: 3rem;
+}
+
+.nav-pill.is-active .nav-pill__glow {
+  opacity: 1;
+}

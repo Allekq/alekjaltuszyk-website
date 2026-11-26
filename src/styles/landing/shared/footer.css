@@ -4,6 +4,12 @@
   padding: var(--space-xl) 0 var(--space-sm);
 }
 
+/* Pages such as /legal/ render the footer inside a document that underlines
+   its links; the footer keeps its own undecorated link style there. */
+.site-footer a[href] {
+  text-decoration: none;
+}
+
 .site-footer__inner {
   display: grid;
   gap: var(--space-md);
@@ -21,13 +27,19 @@
 .site-footer__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem 1.1rem;
+  gap: 0 1.1rem;
   justify-content: center;
 }
 
 .site-footer__links a {
+  align-items: center;
   color: var(--color-text-muted);
+  display: inline-flex;
   font-size: 0.94rem;
+  /* A comfortable touch target; the row gap shrinks to keep the same rhythm.
+     The fallback matches tokens.css for pages under the Voice of Self layout,
+     whose own token file does not define --tap-min. */
+  min-height: var(--tap-min, 2.75rem);
   transition: color var(--motion-standard);
 }
 
@@ -53,7 +65,7 @@
   display: inline-flex;
   font-size: 0.9rem;
   font-weight: 700;
-  min-height: 2.55rem;
+  min-height: var(--tap-min);
   padding: 0.72rem 1rem;
   transition:
     border-color var(--motion-standard),

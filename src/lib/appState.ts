@@ -110,7 +110,6 @@ export const releasedAppNames = toNames(releasedApps);
 export const unreleasedAppNames = toNames(unreleasedApps);
 
 export const appNameList = formatNameList(appNames);
-export const releasedAppNameList = formatNameList(releasedAppNames);
 export const unreleasedAppNameList = formatNameList(unreleasedAppNames);
 
 /**
@@ -146,8 +145,6 @@ export const platformAppNoun = everyAppIsIOSOnly
   ? `iPhone ${appNoun}`
   : `mobile ${appNoun}`;
 
-/** "Five apps" / "One app". */
-export const appCountPhrase = `${appCountWord} ${appNoun}`;
 /** "Five mobile apps" / "One iPhone app". */
 export const platformAppCountPhrase = `${appCountWord} ${platformAppNoun}`;
 

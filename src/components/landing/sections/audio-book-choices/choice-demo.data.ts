@@ -25,7 +25,6 @@ export interface DemoChoiceNode {
 }
 
 export interface DemoEndingNode {
-  emote: string;
   id: string;
   kind: DemoEndingKind;
   line: string;
@@ -99,56 +98,48 @@ export const demoEndingNodes: readonly DemoEndingNode[] = [
   {
     id: "e1",
     kind: "win",
-    emote: "☀",
     title: "Out through the noise",
     line: "You walk past him and out through the delivery bay, and by the time the steam clears there is nobody to describe. He never did look up.",
   },
   {
     id: "e2",
     kind: "neutral",
-    emote: "◐",
     title: "A name for a name",
     line: "He wants one thing, and it is not money. You give it to him. You get out. Someone else does not, and you will carry that.",
   },
   {
     id: "e3",
     kind: "death",
-    emote: "✕",
     title: "The draught",
     line: "The grille comes away easier than it should have. So does the floor behind it. The last thing you hear is your torch, falling for a long time.",
   },
   {
     id: "e4",
     kind: "neutral",
-    emote: "◐",
     title: "Back in the bunk",
     line: "You climb back up and are in your bed before the count. Nothing happened. Nothing will. That is the whole of it.",
   },
   {
     id: "e5",
     kind: "win",
-    emote: "☀",
     title: "Six words",
     line: "The gate is open at the time he said, held by a man who does not meet your eye. You never find out what it cost him.",
   },
   {
     id: "e6",
     kind: "death",
-    emote: "✕",
     title: "Handed in",
     line: "They thank you for the note. They move you somewhere quieter for your own protection. It is very quiet indeed.",
   },
   {
     id: "e7",
     kind: "win",
-    emote: "☀",
     title: "The long way out",
     line: "You answer, carefully, and keep answering for two months. When you finally walk out it is through the front, with paperwork, and it is somehow better.",
   },
   {
     id: "e8",
     kind: "neutral",
-    emote: "◐",
     title: "Nothing said",
     line: "You say nothing, and the gate closes, and the guard stops speaking to you. Years later you will still be deciding whether that was wisdom.",
   },

@@ -109,6 +109,11 @@
   color: var(--w-ink);
 }
 .asset-proof__review figcaption a {
+  /* Small type, full-size touch target: the padding grows the hit area and
+     the matching negative margin keeps the caption's rhythm. */
+  --reach: calc((var(--tap-min) - 1.7em) / 2);
+  padding-block: var(--reach);
+  margin-block: calc(var(--reach) * -1);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }

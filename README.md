@@ -1,18 +1,16 @@
 # Alek Jałtuszyk Website
 
-Personal site, app directory, app-specific support/legal pages, and public web
-surfaces for PlanKept, Voice of Self, OverLit, and Take Me Somewhere.
+Personal site, app directory, and the public web surface — landing, support and
+legal pages — for each app listed in `src/config/routes.ts` (`appDirectory`).
 
 ## What lives here
 
-- personal homepage
-- `/apps` directory
-- `/apps/PlanKept` page
-- `/apps/VoiceOfSelf` page, support, privacy policy, terms, and legal manifest
-- `/apps/OverLit` page, support, privacy policy, and terms of use
-- `/apps/TakeMeSomewhere` page, support, privacy policy, terms, and legal manifest
+- personal homepage (`/`) and the `/apps` directory
+- one mini-site per app under `/apps/<App>/`, with its support page, privacy
+  policy, terms and, where the app reads one, a legal manifest
 - general website support, privacy policy, terms, and legal hub
 - temporary root `legal-manifest.json` compatibility surface for PlanKept app migration
+- a `404` page, and the discovery files (`sitemap.xml`, `robots.txt`, `llms.txt`)
 - GitHub Pages deployment on `main`
 
 ## Canonical repos
@@ -37,6 +35,8 @@ npm run build
 ## Deployment
 
 GitHub Pages deploys from `.github/workflows/deploy.yml` on pushes to `main`.
+Run `npm run check` and `npm run build` before shipping; see `LOCAL_PREVIEW.md`
+for previewing locally.
 
 The workflow currently defaults to:
 

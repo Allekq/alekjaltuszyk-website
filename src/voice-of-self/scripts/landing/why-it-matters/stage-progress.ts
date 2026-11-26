@@ -1,29 +1,16 @@
 import {
-  whyItMattersAnxietyLabels,
-  whyItMattersPreparedLabels,
-  whyItMattersRelics,
-  whyItMattersSolvedGoal,
-} from "../../../components/landing/sections/why-it-matters/why-it-matters.data";
-import {
   createCoarseViewportResizeGuard,
   getStableViewportHeight,
 } from "../shared/stable-viewport";
-
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
-
-const normalize = (value: number, start: number, end: number) =>
-  clamp((value - start) / Math.max(end - start, 0.001), 0, 1);
-
-type WhyNativeAnimation = Animation & {
-  rangeEnd?: string;
-  rangeStart?: string;
-  timeline?: unknown;
-};
-
-type WhyTimelineInsets = {
-  bottomInset: number;
-  topInset: number;
-};
+import {
+  clamp,
+  createStyleWriter,
+  queryStageElements,
+  renderStage,
+  type StageElements,
+  type StyleWriter,
+} from "./stage-render";
+import { setupStageSlider } from "./stage-slider";
 
 type WhyScrollRange = {
   startScrollY: number;
@@ -32,254 +19,175 @@ type WhyScrollRange = {
 
 type WhyStageContext = {
   root: HTMLElement;
-  stage: HTMLElement;
   stageFrame: HTMLElement;
   visualTrack: HTMLElement;
-  nativeAnimations: WhyNativeAnimation[];
+  copy: HTMLElement | null;
+  elements: StageElements;
+  /** Near the viewport (IntersectionObserver); only active stages track scroll. */
+  isNearViewport: boolean;
 };
 
-const getViewTimelineCtor = () =>
-  (window as Window & { ViewTimeline?: new (options?: Record<string, unknown>) => unknown }).ViewTimeline;
+const phoneQuery = window.matchMedia("(max-width: 47.99rem)");
+// Matches the CSS breakpoint where .why-showcase stacks into one column.
+const stackedQuery = window.matchMedia("(min-width: 48rem) and (max-width: 67.99rem)");
 
-const supportsNativeWhyTimelines = () =>
-  false;
+const isRendered = (element: HTMLElement) => element.getClientRects().length > 0;
 
-const isVisibleRoot = (element: HTMLElement) => {
-  const styles = window.getComputedStyle(element);
-
-  if (styles.display === "none" || styles.visibility === "hidden") {
-    return false;
-  }
-
-  const rect = element.getBoundingClientRect();
-  return rect.width > 0 && rect.height > 0;
+const getHeaderSafeInset = () => {
+  const headerRect = document.querySelector<HTMLElement>("[data-landing-header]")?.getBoundingClientRect();
+  return headerRect ? Math.max(headerRect.bottom, 0) : 0;
 };
 
-const getRelicSpan = (index: number) => {
-  const current = whyItMattersRelics[index];
-  const next = whyItMattersRelics[index + 1];
-
-  if (!current) {
-    return 0.18;
-  }
-
-  const span = next ? next.revealAt - current.revealAt : 1 - current.revealAt;
-  return Math.max(span, 0.16);
-};
-
-const getDesktopInsets = (viewportHeight: number): WhyTimelineInsets => ({
+const getDesktopInsets = (viewportHeight: number) => ({
   bottomInset: clamp(viewportHeight * 0.08, 28, 56),
   topInset: clamp(viewportHeight * 0.11, 48, 88),
 });
 
-const getHeaderSafeInset = () => {
-  const headerRect = document.querySelector<HTMLElement>("[data-landing-header]")?.getBoundingClientRect();
+const getMobileStickyTop = (viewportHeight: number) =>
+  Math.max(getHeaderSafeInset(), clamp(viewportHeight * 0.045, 14, 44));
 
-  if (!headerRect) {
-    return 0;
-  }
+/**
+ * Sizes the scroll track the stage travels along. Reads first, then writes only
+ * when a value changed, so steady-state scrolling never forces a layout here.
+ */
+const syncTrackLayout = (context: WhyStageContext, setStyle: StyleWriter) => {
+  const { visualTrack, stageFrame, copy } = context;
+  const viewportHeight = getStableViewportHeight();
+  const frameHeight = stageFrame.getBoundingClientRect().height;
 
-  return Math.max(headerRect.bottom, 0);
-};
+  if (phoneQuery.matches) {
+    const stickyTop = getMobileStickyTop(viewportHeight);
+    const trackSpan = clamp(viewportHeight * 0.96, 320, 560);
 
-const getMobileInsets = (viewportHeight: number): WhyTimelineInsets => ({
-  bottomInset: clamp(viewportHeight * 0.2, 96, 176),
-  topInset: clamp(
-    Math.max(
-      getHeaderSafeInset(),
-      viewportHeight * 0.18,
-    ),
-    112,
-    240,
-  ),
-});
-
-const syncDesktopTrackLayout = (root: HTMLElement, visualTrack: HTMLElement, stageFrame: HTMLElement) => {
-  const isPhoneViewport = window.matchMedia("(max-width: 47.99rem)").matches;
-
-  if (isPhoneViewport) {
-    visualTrack.style.removeProperty("--why-desktop-track-min-height");
+    setStyle(visualTrack, "--why-desktop-track-min-height", null);
+    setStyle(stageFrame, "--why-mobile-sticky-top", `${stickyTop.toFixed(2)}px`);
+    setStyle(visualTrack, "--why-mobile-panel-height", `${frameHeight.toFixed(2)}px`);
+    setStyle(visualTrack, "--why-mobile-track-span", `${trackSpan.toFixed(2)}px`);
     return;
   }
 
-  const viewportHeight = getStableViewportHeight();
-  const copyHeight = root.querySelector<HTMLElement>(".why-showcase__copy")?.getBoundingClientRect().height ?? 0;
-  const frameHeight = stageFrame.getBoundingClientRect().height;
+  const copyHeight = copy?.getBoundingClientRect().height ?? 0;
   const desktopTrackSpan = clamp(viewportHeight * 0.18, 112, 220);
   const trackHeight = Math.max(copyHeight, frameHeight + desktopTrackSpan);
 
-  visualTrack.style.setProperty("--why-desktop-track-min-height", `${trackHeight.toFixed(2)}px`);
+  setStyle(visualTrack, "--why-desktop-track-min-height", `${trackHeight.toFixed(2)}px`);
+  setStyle(stageFrame, "--why-mobile-sticky-top", null);
+  setStyle(visualTrack, "--why-mobile-panel-height", null);
+  setStyle(visualTrack, "--why-mobile-track-span", null);
 };
 
-const updateRelicCards = (stage: HTMLElement, progress: number) => {
-  const cards = Array.from(stage.querySelectorAll<HTMLElement>("[data-why-relic]"));
+const getDesktopScrollRange = ({ root, stageFrame }: WhyStageContext): WhyScrollRange => {
+  const rect = root.getBoundingClientRect();
+  const absoluteTop = rect.top + window.scrollY;
+  const viewportHeight = getStableViewportHeight();
+  const { topInset, bottomInset } = getDesktopInsets(viewportHeight);
+  const baselineEndTop = viewportHeight - bottomInset - rect.height;
+  const baselineTravel = Math.max(topInset - baselineEndTop, viewportHeight * 0.58);
+  const baselineFullProgressTop = topInset - baselineTravel;
+  const frameHeight = stageFrame.getBoundingClientRect().height;
+  const rootPaddingTop = Number.parseFloat(window.getComputedStyle(root).paddingTop) || 0;
+  const startDelay = clamp(viewportHeight * 0.012, 8, 14);
+  const startRootTop = viewportHeight - frameHeight - startDelay - rootPaddingTop;
 
-  cards.forEach((card, index) => {
-    const relic = whyItMattersRelics[index];
-
-    if (!relic) {
-      return;
-    }
-
-    const revealAt = relic.revealAt;
-    const span = getRelicSpan(index);
-    const title = normalize(progress, revealAt + span * 0.1, revealAt + span * 0.28);
-    const softenAt = (whyItMattersRelics[index + 2]?.revealAt ?? 1.1) + 0.06;
-    const pop = normalize(progress, revealAt - span * 0.12, revealAt + span * 0.16);
-    const growth = normalize(progress, revealAt + span * 0.22, revealAt + span * 0.58);
-    const retire = normalize(progress, softenAt, softenAt + 0.18);
-    const opacity = pop === 0 ? 0 : clamp(0.24 + pop * 0.76 - retire * 0.32, 0, 1);
-
-    card.style.setProperty("--relic-pop", pop.toFixed(3));
-    card.style.setProperty("--relic-title", title.toFixed(3));
-    card.style.setProperty("--relic-growth", growth.toFixed(3));
-    card.style.setProperty("--relic-retire", retire.toFixed(3));
-    card.style.setProperty("--relic-opacity", opacity.toFixed(3));
-  });
+  return {
+    startScrollY: absoluteTop - startRootTop,
+    travel: Math.max(startRootTop - baselineFullProgressTop, 1),
+  };
 };
 
-const getSolvedProgress = (progress: number) =>
-  whyItMattersRelics.reduce((total, relic, index) => {
-    const span = getRelicSpan(index);
+const getMobileScrollRange = ({ visualTrack, stageFrame }: WhyStageContext): WhyScrollRange => {
+  const rect = visualTrack.getBoundingClientRect();
+  const frameHeight = stageFrame.getBoundingClientRect().height;
+  const stickyTop = getMobileStickyTop(getStableViewportHeight());
 
-    return total + normalize(progress, relic.revealAt + span * 0.08, relic.revealAt + span * 0.74);
-  }, 0);
-
-const animateMetricValueChange = (element: HTMLElement) => {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return;
-  }
-
-  element.getAnimations().forEach((animation) => animation.cancel());
-  element.animate(
-    [
-      { opacity: 0.38, transform: "translate3d(0, 0.32rem, 0) scale(0.92)" },
-      { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
-    ],
-    {
-      duration: 340,
-      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-    },
-  );
+  return {
+    startScrollY: rect.top + window.scrollY - stickyTop,
+    travel: Math.max(rect.height - frameHeight, 1),
+  };
 };
 
-const updateStageMetrics = (stage: HTMLElement, progress: number) => {
-  const solvedCount = whyItMattersRelics.filter((relic, index) => {
-    const span = getRelicSpan(index);
-    return progress >= relic.revealAt + span * 0.6;
-  }).length;
-  const solvedProgress = clamp(getSolvedProgress(progress), 0, whyItMattersSolvedGoal);
-  const anxietyLevel = clamp(whyItMattersSolvedGoal - solvedProgress, 0.12, whyItMattersSolvedGoal);
-  const preparedLevel = clamp(solvedProgress, 0, whyItMattersSolvedGoal);
-  const anxietyIndex = clamp(
-    Math.round((solvedProgress / Math.max(whyItMattersSolvedGoal, 1)) * (whyItMattersAnxietyLabels.length - 1)),
-    0,
-    whyItMattersAnxietyLabels.length - 1,
-  );
-  const preparedIndex = clamp(
-    Math.round((preparedLevel / Math.max(whyItMattersSolvedGoal, 1)) * (whyItMattersPreparedLabels.length - 1)),
-    0,
-    whyItMattersPreparedLabels.length - 1,
-  );
-
-  const solvedCountElement = stage.querySelector<HTMLElement>("[data-why-solved-count]");
-  const anxietyLabelElement = stage.querySelector<HTMLElement>("[data-why-anxiety-label]");
-  const preparedLabelElement = stage.querySelector<HTMLElement>("[data-why-prepared-label]");
-  const anxietyBarElements = Array.from(stage.querySelectorAll<HTMLElement>("[data-why-anxiety-bar]"));
-  const preparedBarElements = Array.from(stage.querySelectorAll<HTMLElement>("[data-why-prepared-bar]"));
-
-  if (solvedCountElement) {
-    const nextCount = String(solvedCount);
-
-    if (solvedCountElement.textContent !== nextCount) {
-      solvedCountElement.textContent = nextCount;
-      animateMetricValueChange(solvedCountElement);
-    }
-  }
-
-  if (anxietyLabelElement) {
-    anxietyLabelElement.textContent = whyItMattersAnxietyLabels[anxietyIndex];
-  }
-
-  if (preparedLabelElement) {
-    preparedLabelElement.textContent = whyItMattersPreparedLabels[preparedIndex];
-  }
-
-  anxietyBarElements.forEach((bar, index) => {
-    const signalStrength = clamp(anxietyLevel - index, 0, 1);
-    const isActive = signalStrength > 0.03;
-
-    bar.classList.toggle("is-active", isActive);
-    bar.style.setProperty("--signal-active", signalStrength.toFixed(3));
-  });
-
-  preparedBarElements.forEach((bar, index) => {
-    const preparedStrength = clamp(preparedLevel - index, 0, 1);
-    const isActive = preparedStrength > 0.03;
-
-    bar.classList.toggle("is-active", isActive);
-    bar.style.setProperty("--prepared-active", preparedStrength.toFixed(3));
-  });
-};
-
-const getPanelTravel = (visualTrack: HTMLElement, stageFrame: HTMLElement) => {
+const getPanelTravel = ({ visualTrack, stageFrame }: WhyStageContext) => {
   const visualHeight = visualTrack.getBoundingClientRect().height;
   const frameHeight = stageFrame.getBoundingClientRect().height;
-  const isPhoneViewport = window.matchMedia("(max-width: 47.99rem)").matches;
-  const frameTop = Number.parseFloat(window.getComputedStyle(stageFrame).top) || 0;
-  return isPhoneViewport
-    ? Math.max(visualHeight - frameHeight - frameTop, 0)
-    : Math.max(visualHeight - frameHeight, 0);
-};
 
-const updateStageFrame = (visualTrack: HTMLElement, stageFrame: HTMLElement, progress: number) => {
-  const travel = getPanelTravel(visualTrack, stageFrame);
-
-  stageFrame.style.setProperty("--why-panel-travel", `${travel.toFixed(2)}px`);
-  stageFrame.style.setProperty("--why-panel-progress", progress.toFixed(3));
-};
-
-const getSolvedCount = (progress: number) =>
-  whyItMattersRelics.filter((relic, index) => {
-    const span = getRelicSpan(index);
-    return progress >= relic.revealAt + span * 0.6;
-  }).length;
-
-const updateScrollSlider = (stage: HTMLElement, progress: number) => {
-  const slider = stage.querySelector<HTMLElement>("[data-why-scroll-slider]");
-
-  if (!slider || slider.getAttribute("role") !== "slider") {
-    return;
+  if (!phoneQuery.matches) {
+    return Math.max(visualHeight - frameHeight, 0);
   }
 
-  slider.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
-  slider.setAttribute("aria-valuetext", `${getSolvedCount(progress)} of ${whyItMattersSolvedGoal} worries resolved`);
+  const frameTop = Number.parseFloat(window.getComputedStyle(stageFrame).top) || 0;
+  return Math.max(visualHeight - frameHeight - frameTop, 0);
 };
 
-const applyStageProgress = (
-  stage: HTMLElement,
-  stageFrame: HTMLElement,
-  visualTrack: HTMLElement,
-  progress: number,
-) => {
-  stage.style.setProperty("--why-progress", progress.toFixed(3));
-  stage.classList.toggle("is-stage-active", progress > 0.04);
+/**
+ * Tablet band (48rem–67.99rem): the stage sits above the copy instead of beside
+ * it, so the side-by-side range would finish the story after the stage has
+ * scrolled under the header. Play it between "stage fully in view at the
+ * bottom" and "stage top just below the header" instead.
+ *
+ * Positions are the frame's top edge in the viewport. The frame also drifts
+ * down by `panelTravel` while progress runs 0 → 1, so the scroll distance is
+ * the on-screen distance plus that drift.
+ */
+const getStackedScrollRange = (context: WhyStageContext): WhyScrollRange => {
+  const { visualTrack, stageFrame } = context;
+  const viewportHeight = getStableViewportHeight();
+  const trackTop = visualTrack.getBoundingClientRect().top + window.scrollY;
+  const frameHeight = stageFrame.getBoundingClientRect().height;
+  const panelTravel = getPanelTravel(context);
+  const edgeGap = clamp(viewportHeight * 0.012, 8, 14);
+  const fullyVisibleFrom = viewportHeight - frameHeight - edgeGap;
+  const fullyVisibleTo = getHeaderSafeInset() + edgeGap;
+  const minTravel = viewportHeight * 0.35;
+  // Finish where the whole stage is on screen (or as close as the viewport
+  // allows), so the final state is never cut off by the header or the fold.
+  const endTop = fullyVisibleFrom >= fullyVisibleTo
+    ? fullyVisibleTo
+    : (fullyVisibleFrom + fullyVisibleTo) / 2;
+  // On short viewports the stage cannot stay fully visible for long; start
+  // earlier, with its lower edge still below the fold, rather than rushing.
+  const startTop = Math.max(fullyVisibleFrom, endTop + minTravel - panelTravel);
 
-  updateStageFrame(visualTrack, stageFrame, progress);
-  updateRelicCards(stage, progress);
-  updateStageMetrics(stage, progress);
-  updateScrollSlider(stage, progress);
+  return {
+    startScrollY: trackTop - startTop,
+    travel: Math.max(startTop - endTop + panelTravel, 1),
+  };
 };
 
-const getClampedWindowScrollTarget = (target: number) => {
-  const documentHeight = Math.max(
-    document.documentElement.scrollHeight,
-    document.body?.scrollHeight ?? 0,
+const getScrollRange = (context: WhyStageContext) => {
+  if (phoneQuery.matches) {
+    return getMobileScrollRange(context);
+  }
+
+  return stackedQuery.matches ? getStackedScrollRange(context) : getDesktopScrollRange(context);
+};
+
+const getProgressForScroll = (range: WhyScrollRange, scrollY: number) =>
+  clamp((scrollY - range.startScrollY) / Math.max(range.travel, 1), 0, 1);
+
+/**
+ * One frame for one stage: every measurement happens before any style write,
+ * so the browser lays out at most once per frame instead of once per helper.
+ * Returns true when text inside the stage changed and geometry should be
+ * re-measured on the next frame.
+ */
+const updateContext = (context: WhyStageContext, setStyle: StyleWriter, progressOverride?: number) => {
+  syncTrackLayout(context, setStyle);
+
+  const range = getScrollRange(context);
+  const travel = getPanelTravel(context);
+  const progress = progressOverride ?? getProgressForScroll(range, window.scrollY);
+
+  setStyle(context.stageFrame, "--why-panel-travel", `${travel.toFixed(2)}px`);
+  setStyle(context.stageFrame, "--why-panel-progress", progress.toFixed(3));
+
+  return renderStage(context.elements, progress, setStyle);
+};
+
+const getMaxWindowScroll = () =>
+  Math.max(
+    Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight ?? 0) - window.innerHeight,
+    0,
   );
-  const maxScroll = Math.max(documentHeight - window.innerHeight, 0);
-
-  return clamp(target, 0, maxScroll);
-};
 
 const scrollWindowInstant = (target: number) => {
   const rootStyle = document.documentElement.style;
@@ -294,10 +202,7 @@ const scrollWindowInstant = (target: number) => {
       bodyStyle.scrollBehavior = "auto";
     }
 
-    window.scrollTo({
-      behavior: "auto",
-      top: target,
-    });
+    window.scrollTo({ behavior: "auto", top: target });
   } finally {
     rootStyle.scrollBehavior = previousRootScrollBehavior;
 
@@ -307,285 +212,8 @@ const scrollWindowInstant = (target: number) => {
   }
 };
 
-const getDesktopScrollRange = (root: HTMLElement, stageFrame: HTMLElement): WhyScrollRange => {
-  const rect = root.getBoundingClientRect();
-  const absoluteTop = rect.top + window.scrollY;
-  const viewportHeight = getStableViewportHeight();
-  const { topInset, bottomInset } = getDesktopInsets(viewportHeight);
-  const baselineEndTop = viewportHeight - bottomInset - rect.height;
-  const baselineTravel = Math.max(topInset - baselineEndTop, viewportHeight * 0.58);
-  const baselineFullProgressTop = topInset - baselineTravel;
-  const frameHeight = stageFrame.getBoundingClientRect().height;
-  const rootPaddingTop = Number.parseFloat(window.getComputedStyle(root).paddingTop) || 0;
-  const startDelay = clamp(viewportHeight * 0.012, 8, 14);
-  const startRootTop = viewportHeight - frameHeight - startDelay - rootPaddingTop;
-  const travel = Math.max(startRootTop - baselineFullProgressTop, 1);
-
-  return {
-    startScrollY: absoluteTop - startRootTop,
-    travel,
-  };
-};
-
-const getMobileStickyTop = (viewportHeight: number) =>
-  Math.max(getHeaderSafeInset(), clamp(viewportHeight * 0.045, 14, 44));
-
-const syncMobileStickyLayout = (visualTrack: HTMLElement, stageFrame: HTMLElement) => {
-  const isPhoneViewport = window.matchMedia("(max-width: 47.99rem)").matches;
-
-  if (!isPhoneViewport) {
-    stageFrame.style.removeProperty("--why-mobile-sticky-top");
-    visualTrack.style.removeProperty("--why-mobile-panel-height");
-    visualTrack.style.removeProperty("--why-mobile-track-span");
-    return;
-  }
-
-  const viewportHeight = getStableViewportHeight();
-  const frameHeight = stageFrame.getBoundingClientRect().height;
-  const stickyTop = getMobileStickyTop(viewportHeight);
-  const trackSpan = clamp(viewportHeight * 0.96, 320, 560);
-
-  stageFrame.style.setProperty("--why-mobile-sticky-top", `${stickyTop.toFixed(2)}px`);
-  visualTrack.style.setProperty("--why-mobile-panel-height", `${frameHeight.toFixed(2)}px`);
-  visualTrack.style.setProperty("--why-mobile-track-span", `${trackSpan.toFixed(2)}px`);
-};
-
-const getMobileScrollRange = (visualTrack: HTMLElement, stageFrame: HTMLElement): WhyScrollRange => {
-  const rect = visualTrack.getBoundingClientRect();
-  const absoluteTop = rect.top + window.scrollY;
-  const viewportHeight = getStableViewportHeight();
-  const frameHeight = stageFrame.getBoundingClientRect().height;
-  const stickyTop = getMobileStickyTop(viewportHeight);
-  const travel = Math.max(rect.height - frameHeight, 1);
-
-  return {
-    startScrollY: absoluteTop - stickyTop,
-    travel,
-  };
-};
-
-const getStageScrollRange = (root: HTMLElement, visualTrack: HTMLElement, stageFrame: HTMLElement) =>
-  window.matchMedia("(max-width: 47.99rem)").matches
-    ? getMobileScrollRange(visualTrack, stageFrame)
-    : getDesktopScrollRange(root, stageFrame);
-
-const getCurrentProgress = (context: WhyStageContext) => {
-  const range = getStageScrollRange(context.root, context.visualTrack, context.stageFrame);
-  return clamp((window.scrollY - range.startScrollY) / Math.max(range.travel, 1), 0, 1);
-};
-
-const scrollStageToProgress = (context: WhyStageContext, progress: number) => {
-  syncDesktopTrackLayout(context.root, context.visualTrack, context.stageFrame);
-  syncMobileStickyLayout(context.visualTrack, context.stageFrame);
-
-  const clampedProgress = clamp(progress, 0, 1);
-  const range = getStageScrollRange(context.root, context.visualTrack, context.stageFrame);
-  const target = getClampedWindowScrollTarget(range.startScrollY + clampedProgress * range.travel);
-  const appliedProgress = clamp((target - range.startScrollY) / Math.max(range.travel, 1), 0, 1);
-
-  scrollWindowInstant(target);
-
-  return appliedProgress;
-};
-
-const setupScrollSlider = (context: WhyStageContext) => {
-  const slider = context.stage.querySelector<HTMLElement>("[data-why-scroll-slider]");
-
-  if (!slider || slider.dataset.whyScrollEnhanced === "true") {
-    return;
-  }
-
-  context.stage.removeAttribute("aria-hidden");
-  slider.dataset.whyScrollEnhanced = "true";
-  slider.setAttribute("role", "slider");
-  slider.setAttribute("tabindex", "0");
-  slider.setAttribute("aria-label", "Relic timeline. Drag to scroll through this story.");
-  slider.setAttribute("aria-orientation", "horizontal");
-  slider.setAttribute("aria-valuemin", "0");
-  slider.setAttribute("aria-valuemax", "100");
-  updateScrollSlider(context.stage, getCurrentProgress(context));
-
-  let activePointerId: number | null = null;
-
-  const getProgressFromClientX = (clientX: number) => {
-    const rect = slider.getBoundingClientRect();
-    return clamp((clientX - rect.left) / Math.max(rect.width, 1), 0, 1);
-  };
-
-  const commitProgress = (nextProgress: number) => {
-    const appliedProgress = scrollStageToProgress(context, nextProgress);
-    applyStageProgress(context.stage, context.stageFrame, context.visualTrack, appliedProgress);
-  };
-
-  const releasePointer = (pointerId?: number) => {
-    if (pointerId !== undefined && activePointerId !== pointerId) {
-      return;
-    }
-
-    if (activePointerId !== null && slider.hasPointerCapture(activePointerId)) {
-      slider.releasePointerCapture(activePointerId);
-    }
-
-    activePointerId = null;
-    slider.classList.remove("is-dragging");
-  };
-
-  slider.addEventListener("pointerdown", (event) => {
-    if (event.pointerType === "mouse" && event.button !== 0) {
-      return;
-    }
-
-    activePointerId = event.pointerId;
-    slider.classList.add("is-dragging");
-    slider.setPointerCapture(event.pointerId);
-    event.preventDefault();
-    commitProgress(getProgressFromClientX(event.clientX));
-  });
-
-  slider.addEventListener("pointermove", (event) => {
-    if (activePointerId !== event.pointerId) {
-      return;
-    }
-
-    event.preventDefault();
-    commitProgress(getProgressFromClientX(event.clientX));
-  });
-
-  slider.addEventListener("pointerup", (event) => {
-    releasePointer(event.pointerId);
-  });
-
-  slider.addEventListener("pointercancel", (event) => {
-    releasePointer(event.pointerId);
-  });
-
-  slider.addEventListener("lostpointercapture", () => {
-    releasePointer();
-  });
-
-  slider.addEventListener("keydown", (event) => {
-    const step = event.shiftKey ? 0.16 : 0.08;
-    const currentProgress = getCurrentProgress(context);
-
-    let nextProgress: number | null = null;
-
-    switch (event.key) {
-      case "ArrowLeft":
-      case "ArrowDown":
-        nextProgress = currentProgress - step;
-        break;
-      case "ArrowRight":
-      case "ArrowUp":
-        nextProgress = currentProgress + step;
-        break;
-      case "PageDown":
-        nextProgress = currentProgress + 0.2;
-        break;
-      case "PageUp":
-        nextProgress = currentProgress - 0.2;
-        break;
-      case "Home":
-        nextProgress = 0;
-        break;
-      case "End":
-        nextProgress = 1;
-        break;
-      default:
-        break;
-    }
-
-    if (nextProgress === null) {
-      return;
-    }
-
-    event.preventDefault();
-    commitProgress(nextProgress);
-  });
-};
-
-const updateStageProgress = (
-  root: HTMLElement,
-  stage: HTMLElement,
-  stageFrame: HTMLElement,
-  visualTrack: HTMLElement,
-) => {
-  const isPhoneViewport = window.matchMedia("(max-width: 47.99rem)").matches;
-  syncDesktopTrackLayout(root, visualTrack, stageFrame);
-  syncMobileStickyLayout(visualTrack, stageFrame);
-
-  const range = isPhoneViewport
-    ? getMobileScrollRange(visualTrack, stageFrame)
-    : getDesktopScrollRange(root, stageFrame);
-  const progress = clamp((window.scrollY - range.startScrollY) / Math.max(range.travel, 1), 0, 1);
-
-  applyStageProgress(stage, stageFrame, visualTrack, progress);
-};
-
-const clearNativeStageAnimations = (context: WhyStageContext) => {
-  context.nativeAnimations.forEach((animation) => animation.cancel());
-  context.nativeAnimations = [];
-};
-
-const setupNativeStageAnimations = (context: WhyStageContext) => {
-  clearNativeStageAnimations(context);
-
-  if (!supportsNativeWhyTimelines()) {
-    return;
-  }
-
-  const viewportHeight = getStableViewportHeight();
-  const isPhoneViewport = window.matchMedia("(max-width: 47.99rem)").matches;
-
-  if (isPhoneViewport) {
-    return;
-  }
-
-  syncDesktopTrackLayout(context.root, context.visualTrack, context.stageFrame);
-
-  const subject = isPhoneViewport ? context.visualTrack : context.root;
-  const { topInset, bottomInset } = isPhoneViewport
-    ? getMobileInsets(viewportHeight)
-    : getDesktopInsets(viewportHeight);
-  const ViewTimelineCtor = getViewTimelineCtor();
-
-  if (!ViewTimelineCtor) {
-    return;
-  }
-
-  const timeline = new ViewTimelineCtor({
-    axis: "block",
-    inset: `${topInset}px ${bottomInset}px`,
-    subject,
-  });
-
-  const animateWithTimeline = (
-    element: Element,
-    keyframes: Keyframe[] | PropertyIndexedKeyframes,
-    rangeStart = "contain 0%",
-    rangeEnd = "contain 100%",
-  ) => {
-    const animation = element.animate(keyframes, {
-      fill: "both",
-      easing: "linear",
-      rangeEnd,
-      rangeStart,
-      timeline,
-    } as KeyframeAnimationOptions & { rangeEnd: string; rangeStart: string; timeline: unknown }) as WhyNativeAnimation;
-
-    context.nativeAnimations.push(animation);
-  };
-
-  animateWithTimeline(context.stageFrame, [
-    { transform: "translate3d(0, 0, 0)" },
-    { transform: `translate3d(0, ${getPanelTravel(context.visualTrack, context.stageFrame).toFixed(2)}px, 0)` },
-  ]);
-
-};
-
 export const setupWhyItMattersStage = () => {
-  const roots = Array.from(document.querySelectorAll<HTMLElement>("[data-why-progress-root]"));
-
-  const stageContexts = roots
+  const contexts = Array.from(document.querySelectorAll<HTMLElement>("[data-why-progress-root]"))
     .map<WhyStageContext | null>((root) => {
       const stage = root.querySelector<HTMLElement>("[data-why-stage]");
       const stageFrame = root.querySelector<HTMLElement>("[data-why-stage-frame]");
@@ -597,80 +225,102 @@ export const setupWhyItMattersStage = () => {
 
       return {
         root,
-        stage,
         stageFrame,
         visualTrack,
-        nativeAnimations: [] as WhyNativeAnimation[],
+        copy: root.querySelector<HTMLElement>(".why-showcase__copy"),
+        elements: queryStageElements(stage),
+        isNearViewport: true,
       };
     })
     .filter((context): context is WhyStageContext => context !== null);
 
-  if (!stageContexts.length) {
+  if (!contexts.length) {
     return;
   }
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const setStyle = createStyleWriter();
   const ignoreResize = createCoarseViewportResizeGuard();
-
   let frameId = 0;
+  let syncEveryStage = true;
 
   const render = () => {
     frameId = 0;
+    const includeDistant = syncEveryStage;
+    syncEveryStage = false;
+    let needsFollowUp = false;
 
-    stageContexts.forEach(({ root, stage, stageFrame, visualTrack }) => {
-      if (!isVisibleRoot(root)) {
+    contexts.forEach((context) => {
+      if (!(includeDistant || context.isNearViewport) || !isRendered(context.root)) {
         return;
       }
 
-      updateStageProgress(root, stage, stageFrame, visualTrack);
+      needsFollowUp = updateContext(context, setStyle) || needsFollowUp;
     });
-  };
 
-  const requestRender = () => {
-    if (frameId !== 0) {
-      return;
+    if (needsFollowUp) {
+      requestRender();
     }
-
-    frameId = window.requestAnimationFrame(render);
   };
 
-  stageContexts.forEach((context) => {
-    setupScrollSlider(context);
-  });
+  function requestRender(syncAll = false) {
+    syncEveryStage ||= syncAll;
 
-  if (!reducedMotion) {
-    stageContexts.forEach((context) => {
-      if (!isVisibleRoot(context.root)) {
-        return;
-      }
-
-      setupNativeStageAnimations(context);
-    });
+    if (frameId === 0) {
+      frameId = window.requestAnimationFrame(render);
+    }
   }
 
-  requestRender();
+  contexts.forEach((context) => {
+    const { slider, stage } = context.elements;
 
-  window.addEventListener("scroll", requestRender, { passive: true });
-  const handleResize = () => {
-    stageContexts.forEach((context) => {
-      if (!isVisibleRoot(context.root)) {
-        clearNativeStageAnimations(context);
-        return;
-      }
-
-      if (!reducedMotion) {
-        setupNativeStageAnimations(context);
-      }
-    });
-
-    requestRender();
-  };
-
-  window.addEventListener("resize", () => {
-    if (ignoreResize()) {
+    if (!slider) {
       return;
     }
 
-    handleResize();
+    setupStageSlider({
+      slider,
+      stage,
+      getProgress: () => getProgressForScroll(getScrollRange(context), window.scrollY),
+      commitProgress: (progress) => {
+        syncTrackLayout(context, setStyle);
+        const range = getScrollRange(context);
+        const target = clamp(range.startScrollY + clamp(progress, 0, 1) * range.travel, 0, getMaxWindowScroll());
+
+        scrollWindowInstant(target);
+        updateContext(context, setStyle, getProgressForScroll(range, target));
+      },
+    });
   });
+
+  // Stages far from the viewport (or hidden by the other breakpoint) skip the
+  // per-scroll work entirely; they are re-synced as they approach.
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const context = contexts.find(({ root }) => root === entry.target);
+
+          if (context) {
+            context.isNearViewport = entry.isIntersecting;
+          }
+        });
+
+        requestRender();
+      },
+      { rootMargin: "100% 0px" },
+    );
+
+    contexts.forEach(({ root }) => observer.observe(root));
+  }
+
+  requestRender(true);
+
+  window.addEventListener("scroll", () => requestRender(), { passive: true });
+  window.addEventListener("resize", () => {
+    if (!ignoreResize()) {
+      requestRender(true);
+    }
+  });
+  window.addEventListener("load", () => requestRender(true), { once: true });
+  document.fonts?.ready.then(() => requestRender(true)).catch(() => {});
 };

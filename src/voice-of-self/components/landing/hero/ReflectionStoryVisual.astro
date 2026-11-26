@@ -1,17 +1,26 @@
 ---
-import { withBase } from "../../../../lib/paths";
+import { responsiveImages } from "../../../lib/responsive-images";
+import ResponsivePicture from "../ui/ResponsivePicture.astro";
 import FloatingFeatureCard from "./FloatingFeatureCard.astro";
 
+// The first layer is the visible LCP candidate on wide screens; the second
+// layer starts transparent, so it loads lazily without competing for bandwidth.
 const storyLayers = [
   {
-    src: withBase("/images/main/reflection-story-woman.png"),
+    image: responsiveImages.reflectionStoryWoman,
     className: "reflection-story-visual__image--woman",
+    loading: "eager",
+    fetchpriority: "high",
   },
   {
-    src: withBase("/images/main/reflection-story-man.png"),
+    image: responsiveImages.reflectionStoryMan,
     className: "reflection-story-visual__image--man",
+    loading: "lazy",
+    fetchpriority: undefined,
   },
 ] as const;
+
+const storySizes = "(max-width: 29.99rem) 19.4rem, (max-width: 47.99rem) 20.5rem, 23.5rem";
 ---
 
 <div
@@ -50,15 +59,15 @@ const storyLayers = [
       class="reflection-story-visual__art"
       aria-hidden="true"
     >
-      {storyLayers.map(({ src, className }) => (
-        <img
-          class:list={["reflection-story-visual__image", className]}
-          src={src}
+      {storyLayers.map(({ image, className, loading, fetchpriority }) => (
+        <ResponsivePicture
+          className={`reflection-story-visual__image ${className}`}
+          image={image}
+          sizes={storySizes}
           alt=""
-          aria-hidden="true"
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
+          ariaHidden
+          loading={loading}
+          fetchpriority={fetchpriority}
         />
       ))}
     </div>

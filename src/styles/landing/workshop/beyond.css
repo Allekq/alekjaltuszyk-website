@@ -13,6 +13,7 @@
   object-fit: cover;
   object-position: 50% 33%;
   z-index: -2;
+  transform: translateY(var(--photo-shift, 0px)) scale(1.06);
 }
 .workshop-climbing::before {
   content: "";
@@ -80,8 +81,12 @@
   padding-block: 0.5rem;
   border-bottom: 1px solid #f1f1e745;
 }
+.workshop-climbing__details summary {
+  min-height: var(--tap-min);
+}
 .workshop-climbing__details summary > span {
   font-size: 1.2rem;
+  transition: transform var(--motion-standard);
 }
 .workshop-climbing__details[open] summary > span {
   transform: rotate(45deg);
@@ -138,6 +143,13 @@
   gap: 2rem;
   font-size: 0.75rem;
 }
+/* Small type, full-size touch targets. */
+.workshop-footer :is(.workshop-footer__links, .workshop-footer__bottom) nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  min-height: var(--tap-min);
+}
 .workshop-footer__links nav a:hover {
   text-decoration: underline;
   text-underline-offset: 0.3rem;
@@ -145,6 +157,7 @@
 .workshop-footer__bottom {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 1rem;
   border-top: 1px solid var(--w-line);
   padding-top: 1.5rem;
@@ -157,7 +170,7 @@
 .workshop-footer__bottom nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.2rem;
+  gap: 0 1.2rem;
   color: var(--w-ink);
 }
 @media (max-width: 48rem) {
@@ -230,7 +243,8 @@
   }
   .workshop-footer__bottom {
     flex-direction: column-reverse;
-    gap: 1.5rem;
+    align-items: start;
+    gap: 1rem;
     line-height: 1.8;
   }
 }

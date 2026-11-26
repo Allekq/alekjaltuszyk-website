@@ -29,6 +29,8 @@ export const setupReflectionStoryToggle = () => {
     }
 
     let swapTimer = 0;
+    // The auto-swap cross-fades two large images; skip it while nobody can see it.
+    let isOnScreen = true;
 
     const syncLabel = () => {
       toggle.setAttribute("aria-label", getNextLabel(getCurrentState(root)));
@@ -43,7 +45,11 @@ export const setupReflectionStoryToggle = () => {
     const scheduleNextSwap = () => {
       window.clearTimeout(swapTimer);
 
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        !isOnScreen ||
+        document.visibilityState === "hidden"
+      ) {
         return;
       }
 
@@ -62,6 +68,19 @@ export const setupReflectionStoryToggle = () => {
       flipState();
       scheduleNextSwap();
     });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        const nextOnScreen = Boolean(entry?.isIntersecting);
+
+        if (nextOnScreen !== isOnScreen) {
+          isOnScreen = nextOnScreen;
+          scheduleNextSwap();
+        }
+      }).observe(root);
+    }
+
+    document.addEventListener("visibilitychange", scheduleNextSwap);
 
     root.dataset.reflectionStoryBound = "true";
   });

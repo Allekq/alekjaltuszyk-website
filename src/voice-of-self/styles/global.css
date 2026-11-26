@@ -248,3 +248,13 @@ svg {
     background: light-dark(var(--color-surface-light), rgba(9, 15, 27, 0.92));
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .site-backdrop__orb {
+    animation: none;
+  }
+}

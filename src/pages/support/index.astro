@@ -1,5 +1,8 @@
 ---
+import "../../styles/support.css";
+import "../../styles/waitlist-guide.css";
 import SiteFooter from "../../components/landing/sections/SiteFooter.astro";
+import ArrowIcon from "../../components/landing/ui/ArrowIcon.astro";
 import {
   audioBookChoicesConfig,
   logicGatesConfig,
@@ -65,36 +68,40 @@ const supportItems = [
   pageType="content"
   canonicalHref={siteRoutes.support.href}
 >
-  <h1>Support</h1>
+  <div class="waitlist-guide support-guide support-directory">
+    <section class="waitlist-guide__hero landing-surface">
+      <p class="waitlist-guide__eyebrow">Support</p>
+      <h1 class="waitlist-guide__title">Which app do you need help with?</h1>
+      <p class="waitlist-guide__lead">
+        Each support page includes a focused email draft so the right details are easy to include.
+      </p>
+      <p class="waitlist-guide__note">
+        Please avoid sending sensitive personal information, private screenshots, journal text,
+        recordings, precise location history, Health details, or another person's information unless
+        it is needed for the support request.
+      </p>
+    </section>
 
-  <p>
-    Choose the app you need help with. Each support page includes a focused email draft so
-    the right details are easy to include.
-  </p>
+    <section class="support-directory__grid" aria-label="App support pages">
+      {supportItems.map((item) => (
+        <article class="waitlist-guide__card landing-surface support-directory__item">
+          <h2 class="waitlist-guide__card-title">{item.name}</h2>
+          <p class="waitlist-guide__body">{item.description}</p>
+          <a class="support-directory__link" href={item.href}>
+            Open {item.name} support
+            <span aria-hidden="true"><ArrowIcon direction="right" /></span>
+          </a>
+          <a class="support-directory__email" href={`mailto:${item.email}`}>{item.email}</a>
+        </article>
+      ))}
+    </section>
 
-  <p>
-    Please avoid sending sensitive personal information, private screenshots, journal text,
-    recordings, precise location history, Health details, or another person's information unless
-    it is needed for the support request.
-  </p>
-
-  <section aria-label="App support pages">
-    {supportItems.map((item) => (
-      <article>
-        <h2>{item.name}</h2>
-        <p>{item.description}</p>
-        <p>
-          <a href={item.href}>Open {item.name} support</a><br />
-          Email: <code>{item.email}</code>
-        </p>
-      </article>
-    ))}
-  </section>
-
-  <p>
-    For general website questions, email <code>{siteConfig.contactEmail}</code>.
-    For legal documents, start from the <a href={siteRoutes.legal.href}>Legal hub</a>.
-  </p>
+    <p class="waitlist-guide__note support-directory__closing">
+      For general website questions, email
+      <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
+      For legal documents, start from the <a href={siteRoutes.legal.href}>Legal hub</a>.
+    </p>
+  </div>
 
   <SiteFooter />
 </SiteLayout>
