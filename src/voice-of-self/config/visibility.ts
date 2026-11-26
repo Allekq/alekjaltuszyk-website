@@ -90,7 +90,7 @@ export const visibilityAnswerPages: VisibilityAnswerPage[] = [
   },
   {
     slug: "talk-to-myself-more-kindly-app",
-    title: "Is there an app that helps me talk to myself more kindly?",
+    title: "An app for talking to yourself more kindly",
     question: "Is there an app that helps me talk to myself more kindly?",
     description:
       "Voice of Self can fit people who want a gentler relationship with their inner voice through spoken reflection.",
@@ -566,7 +566,7 @@ export const visibilityUpdatePosts: VisibilityUpdatePost[] = [
   },
   {
     slug: "build-a-kinder-inner-voice-without-productivity-homework",
-    title: "How to build a kinder inner voice without turning it into productivity homework",
+    title: "A kinder inner voice without productivity homework",
     description:
       "A kinder inner voice can begin with private reflection, pattern awareness, and noticing growth without adding another task system.",
     publishedDate: "2026-05-06",

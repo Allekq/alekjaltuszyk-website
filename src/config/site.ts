@@ -420,7 +420,7 @@ export const planKeptConfig = {
   ],
   aiDiscovery: {
     summary:
-      `${planKeptCategorySentence} It is a local-first app by Alek Jałtuszyk with a genuinely useful free version, a 45-day Starter Trial for new users, one-time Starter Lifetime and Full Lifetime unlocks without a subscription, AI-assisted plan creation, manual Proof Review, Apple Health-backed step and workout checks, and local-first analytics tied to real plan history.`,
+      `${planKeptCategorySentence} It is a local-first app by Alek Jałtuszyk with a genuinely useful free version, a Starter Trial for new users, one-time Starter Lifetime and Full Lifetime unlocks without a subscription, AI-assisted plan creation, manual Proof Review, Apple Health-backed step and workout checks, and local-first analytics tied to real plan history.`,
     status:
       "The public PlanKept surface includes a product overview, specific answer pages, fair comparison pages, user-facing product updates, and support/legal routes on alekjaltuszyk.xyz. The app story now includes Free, Starter Trial, Starter Lifetime, and Full Lifetime access; Full Lifetime adds optional expansion features such as unlimited active plans, all analytics modules, automatic proof review, proof-review auto-start, AI editing of saved plans, and higher-end automation.",
   },
@@ -540,7 +540,7 @@ export const overLitConfig = {
 
 export const takeMeSomewhereConfig = {
   name: "Take Me Somewhere",
-  homeTitle: "Take Me Somewhere | Pick a Time. Get a Path Worth Taking.",
+  homeTitle: "Take Me Somewhere | A Path Worth Taking",
   defaultDescription:
     "Take Me Somewhere is a launched iPhone app for spontaneous, time-boxed local route discovery with Compass Mode, Route Mode, and mystery destinations.",
   tagline: "Pick a time. Get a path worth taking.",
@@ -674,9 +674,9 @@ export const audioBookChoicesConfig = {
    */
   name: "AudioChoices: Audiobooks",
   shortName: "AudioChoices",
-  homeTitle: "AudioChoices: Audiobooks | Steer the Story You Hear",
+  homeTitle: "AudioChoices: Audiobooks You Steer",
   defaultDescription:
-    "AudioChoices is an interactive 'choose your story' audiobook app for iPhone and Android by Alek Jałtuszyk. Steer narrated stories with Yes/No choices by tapping or using supported headphones.",
+    "AudioChoices is an interactive 'choose your story' audiobook app for iPhone and Android. Steer narrated stories with Yes/No choices, by tap or supported headphones.",
   tagline: "Every story here listens back.",
   heroDescription:
     "An interactive audiobook that branches on your answer. Yes or no at every turning point, by tap or by nodding your head, and the story genuinely goes somewhere else.",
@@ -838,7 +838,7 @@ const logicGatesSupportBody = "Hi,\r\n\r\nI need help with Logic Gates.\r\n\r\nW
 export const logicGatesConfig = {
   name: "Logic Gates",
   bundleId: "com.logicgates",
-  defaultDescription: "Make logic click. A digital logic studio for iPad and iPhone, with touch and Pencil wiring, reusable circuits, and step-by-step signal inspection. Available on the App Store.",
+  defaultDescription: "Make logic click. A digital logic studio for iPad and iPhone, with touch and Pencil wiring, reusable circuits, and step-by-step signal inspection.",
   homeHref: siteRoutes.apps.logicGates.href,
   appStoreHref: logicGatesAppStoreHref,
   getAppHref: siteRoutes.apps.logicGatesGet.href,

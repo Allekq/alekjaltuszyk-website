@@ -71,7 +71,7 @@ export const siteConfig = {
   legalName: "Aleksander Jałtuszyk",
   homeTitle: "Voice of Self",
   defaultDescription:
-    "Voice of Self is a voice-first reflection app for people who feel stuck, behind, or unsure whether they are growing. It helps you notice personal growth and resolved worries you would otherwise miss.",
+    "Voice of Self is a voice-first reflection app for people who feel stuck or behind. It helps you notice personal growth and resolved worries you would otherwise miss.",
   heroDescription:
     "Voice of Self is a voice-first reflection app for people who feel stuck, behind, or unsure whether they are really growing. It helps you notice personal growth and resolved worries you would otherwise miss.",
   tagline: "See which worries used to control you — but no longer do.",

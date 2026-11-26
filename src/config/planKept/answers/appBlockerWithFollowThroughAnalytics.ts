@@ -34,7 +34,7 @@ export const appBlockerWithFollowThroughAnalytics = {
     {
       heading: "Access model",
       body:
-        "Free and Starter include one analytics module. Full Lifetime unlocks all analytics modules, alongside optional expansion features such as unlimited active plans, automatic proof review, proof-review auto-start, and AI editing of saved plans.",
+        "Free and Starter include analytics. Full Lifetime unlocks every analytics module, alongside optional expansion features such as unlimited active plans, automatic proof review, proof-review auto-start, and AI editing of saved plans.",
     },
   ],
   faq: [
