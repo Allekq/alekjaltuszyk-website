@@ -28,7 +28,7 @@ export const toAbsoluteSiteUrl = (path: string) =>
 
 export const discoveryPages = {
   main: [
-    { title: "Code Workroom IDE", path: siteRoutes.apps.codeWorkroom.path, description: "An unreleased, free local-first Python, C and C++ IDE for iPad, with built-in exercises, Python debugging and user-directed HTTPS Git." },
+    { title: "Code Workroom IDE", path: siteRoutes.apps.codeWorkroom.path, description: "An unreleased, free local-first Python, C and C++ IDE for iPad, with built-in exercises, source debugging and user-directed HTTPS Git." },
     { title: "Code Workroom IDE Support", path: siteRoutes.apps.codeWorkroomSupport.path, description: "Optional email support for projects, runtimes, learning exercises, Git and privacy questions." },
     { title: "Logic Gates", path: siteRoutes.apps.logicGates.path, description: "Available on the App Store: a local digital logic studio for iPad and iPhone, with touch/Pencil wiring, reusable blocks and signal inspection." },
     { title: "Logic Gates Support", path: siteRoutes.apps.logicGatesSupport.path, description: "Optional email support for Logic Gates circuits, simulation, local recovery and privacy questions." },

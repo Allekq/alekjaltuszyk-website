@@ -346,7 +346,7 @@ export const appDirectory = [
   {
     id: "code-workroom-ide",
     name: "Code Workroom IDE",
-    description: "A free, local-first Python, C and C++ workspace for iPad. Write, run, debug Python, and practise with guided exercises and plenty of free learning material.",
+    description: "A free, local-first Python, C and C++ workspace for iPad. Write, run and debug your code, and practise with guided exercises. Two learning books are free.",
     focus: "Code Workroom IDE brings local programming, guided exercises and user-directed Git to iPad.",
     pitch: "Make room for your next idea.",
     theme: "mint",
