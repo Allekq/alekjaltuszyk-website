@@ -59,7 +59,7 @@ From version 1.1, the app asks one yes-or-no question before anything else: whet
 
 Where Apple tells the app that a law requires it, such as in Texas, the app asks Apple for your age range. Apple shows or tells you that it is shared. The app learns only whether the range is under 13, 13 to 17, or 18 and over.
 
-The app stores on your device which of these groups applies, whether the answer came from you or from Apple, and whether a large app update still needs a notice or a parent's approval. It does not send this information to us or anyone else, and does not use it for advertising, analytics, or profiling. Section 12 explains what it is used for.
+The app stores on your device which of these groups applies, whether the answer came from you or from Apple, whether a range the law asks for was not shared, and whether a large app update still needs a notice or a parent's approval, including whether a parent was already asked. It does not send this information to us or anyone else, and does not use it for advertising, analytics, or profiling. Section 12 explains what it is used for.
 
 ### Support And Contact Information
 
@@ -184,7 +184,7 @@ From version 1.1, the app enforces this:
 - **Where Apple says a law requires an age range**, the range Apple shares takes priority over your own answer. If it shows you are under 13, or you decline to share it, the app stays closed. If Apple cannot provide a range, for example because of a connection problem, the app uses your own answer and asks Apple again later.
 - **Where a law requires it for a large app update**, people aged 18 or over see a notice from Apple. For people aged 13 to 17, the app stays closed until a parent or guardian approves the update through Apple. The app receives only whether they approved.
 
-If Apple has the wrong age range for you, you can correct it in the Settings app on your device. The app checks again when you return to it. A parent or guardian can also withdraw approval through Apple, which then stops the app from opening.
+If Apple has the wrong age range for you, you can correct it in the Settings app on your device. The app checks again the next time it starts, and when you return to it if it was closed to you. A parent or guardian can also withdraw approval through Apple, which then stops the app from opening.
 
 Earlier versions of the app state the minimum age but do not ask about it.
 
