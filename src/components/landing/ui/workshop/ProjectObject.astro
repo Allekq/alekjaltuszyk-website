@@ -6,6 +6,8 @@ interface Props {
   id: string;
 }
 const { id } = Astro.props;
+/** OverLit cell colours, fresh to critical. */
+const arcadeKeys = ["#44d7ff", "#ffb84d", "#8edc98", "#ff5a3c", "#44d7ff"];
 ---
 
 <div
@@ -76,7 +78,7 @@ const { id } = Astro.props;
             "arcade-key",
             [2, 5, 7, 10, 13].includes(i) && "arcade-key--lit",
           ]}
-          style={`--i:${i}`}
+          style={`--i:${i};--key:${arcadeKeys[i % arcadeKeys.length]}`}
         >
           <i></i>
         </span>

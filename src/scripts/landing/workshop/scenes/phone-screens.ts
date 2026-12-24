@@ -15,7 +15,7 @@ export function interfaceStudy(
       "AUDIOCHOICES",
       "Choose a path.",
     ],
-    overlit: ["#24372e", "#c8e898", "OVERLIT", "Keep it alive."],
+    overlit: ["#14161b", "#8fe3f7", "OVERLIT", "Keep it alive."],
     "voice-of-self": ["#dfebe3", "#4c7968", "VOICE OF SELF", "Make space."],
     "take-me-somewhere": [
       "#eee5d4",
@@ -81,8 +81,12 @@ export function interfaceStudy(
       c.font = "18px monospace";
       c.fillText("YOUR NEXT CHAPTER", 75, 702);
     } else if (id === "overlit") {
+      // The app's own heat colours, fresh to critical, on its dark board.
+      const lit: Record<number, string> = {
+        2: "#44d7ff", 6: "#ffb84d", 9: "#8edc98", 12: "#ff3b30", 18: "#ffb84d", 20: "#44d7ff",
+      };
       for (let i = 0; i < 25; i++) {
-        c.fillStyle = [2, 6, 9, 12, 18, 20].includes(i) ? ink : "#3c5342";
+        c.fillStyle = lit[i] ?? "#2a2f3a";
         c.beginPath();
         c.roundRect(32 + (i % 5) * 69, 280 + Math.floor(i / 5) * 69, 58, 58, 9);
         c.fill();

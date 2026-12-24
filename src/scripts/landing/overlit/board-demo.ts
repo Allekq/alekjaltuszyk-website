@@ -2,7 +2,7 @@
  * A miniature, playable OverLit board.
  *
  * Cells ignite, heat through warning into critical, and burn out if they are
- * left. Tap one to clear it and score; hotter cells are worth more. Failure
+ * left. Every tap clears one cell and counts once, as in the app. Failure
  * follows the app: a burnout ends the run. This is a taste of the pressure
  * loop, not a port — the app owns the real levels, rulesets, and tuning.
  *
@@ -10,7 +10,7 @@
  *   [data-board-demo]              root; carries data-board-state
  *     data-board-size="5"          grid edge length
  *     [data-board-grid]            cell container (cells are created here)
- *     [data-board-score]           score readout
+ *     [data-board-score]           clears readout
  *     [data-board-clock]           elapsed seconds, counting up like the app
  *     [data-board-start]           start / resume / restart button
  *     [data-board-overlay]         idle + paused + run-end panel
@@ -51,12 +51,6 @@ const PHASE_MS: Record<Exclude<CellPhase, "idle">, number> = {
   critical: CONFIG.criticalMs,
 };
 
-const PHASE_SCORE: Record<Exclude<CellPhase, "idle">, number> = {
-  lit: 10,
-  warning: 20,
-  critical: 35,
-};
-
 const NEXT_PHASE: Record<Exclude<CellPhase, "idle">, CellPhase | null> = {
   lit: "warning",
   warning: "critical",
@@ -68,12 +62,12 @@ const NEXT_PHASE: Record<Exclude<CellPhase, "idle">, CellPhase | null> = {
  * as a game rather than an empty panel before anyone presses anything. It is
  * also the whole board under reduced motion.
  */
-const ATTRACT: { at: number; phase: Exclude<CellPhase, "idle"> }[] = [
-  { at: 0.08, phase: "lit" },
-  { at: 0.28, phase: "critical" },
-  { at: 0.46, phase: "warning" },
-  { at: 0.62, phase: "lit" },
-  { at: 0.88, phase: "warning" },
+const ATTRACT: { at: number; heat: number; phase: Exclude<CellPhase, "idle"> }[] = [
+  { at: 0.08, phase: "lit", heat: 0.15 },
+  { at: 0.28, phase: "critical", heat: 0 },
+  { at: 0.46, phase: "warning", heat: 0.05 },
+  { at: 0.62, phase: "lit", heat: 0.5 },
+  { at: 0.88, phase: "warning", heat: 0.5 },
 ];
 
 /** Builds the cell buttons and returns them, without wiring any behaviour. */
@@ -104,10 +98,15 @@ const buildCells = (grid: HTMLElement, total: number) => {
 export const attractPhase = (index: number, total: number): CellPhase =>
   ATTRACT.find(({ at }) => Math.floor(at * total) === index)?.phase ?? "idle";
 
+/** How far that cell is through its phase, from 0 to 1. The stylesheet turns it into colour. */
+export const attractHeat = (index: number, total: number): number =>
+  ATTRACT.find(({ at }) => Math.floor(at * total) === index)?.heat ?? 0;
+
 const applyAttract = (cells: Cell[], total: number) => {
   cells.forEach((cell) => {
     cell.phase = attractPhase(cell.index, total);
     cell.button.dataset.phase = cell.phase;
+    cell.button.style.setProperty("--heat", String(attractHeat(cell.index, total)));
   });
 };
 
@@ -120,6 +119,8 @@ const flash = (element: HTMLElement, className: string, ms: number) => {
   element.classList.add(className);
   flashTimers.set(element, window.setTimeout(() => element.classList.remove(className), ms));
 };
+
+const clears = (count: number) => `${count} ${count === 1 ? "clear" : "clears"}`;
 
 const setText = (element: HTMLElement | null, text: string) => {
   if (element && element.textContent !== text) {
@@ -156,10 +157,21 @@ const setupBoard = (root: HTMLElement) => {
     cell.button.setAttribute("aria-label", `Cell ${cell.index + 1}, ${cell.phase}`);
   };
 
+  /** Colour travels with the time left, as in the app; coarse steps limit repaints. */
+  const paintHeat = (cell: Cell) => {
+    const progress = cell.phase === "idle" ? 0 : 1 - cell.timer / PHASE_MS[cell.phase];
+    const heat = (Math.round(progress * 20) / 20).toFixed(2);
+
+    if (cell.button.style.getPropertyValue("--heat") !== heat) {
+      cell.button.style.setProperty("--heat", heat);
+    }
+  };
+
   const setPhase = (cell: Cell, phase: CellPhase) => {
     cell.phase = phase;
     cell.timer = phase === "idle" ? 0 : PHASE_MS[phase];
     paint(cell);
+    paintHeat(cell);
   };
 
   const renderReadouts = () => {
@@ -197,8 +209,8 @@ const setupBoard = (root: HTMLElement) => {
     if (resultOut) {
       resultOut.textContent =
         reason === "burnout"
-          ? `A cell burned out. You held it to ${score}.`
-          : `Survived. Final score ${score}.`;
+          ? `A cell burned out after ${clears(score)}.`
+          : `Survived with ${clears(score)}.`;
     }
 
     startButton.textContent = "Play again";
@@ -254,6 +266,7 @@ const setupBoard = (root: HTMLElement) => {
       cell.timer -= delta;
 
       if (cell.timer > 0) {
+        paintHeat(cell);
         return;
       }
 
@@ -266,8 +279,7 @@ const setupBoard = (root: HTMLElement) => {
         return;
       }
 
-      // Burnout. In the app what this costs is the level's decision; here it
-      // simply ends the run.
+      // Burnout ends the run, as it does in the app.
       flash(root, "is-hit", 320);
       stop("burnout");
     });
@@ -341,7 +353,7 @@ const setupBoard = (root: HTMLElement) => {
       return;
     }
 
-    score += PHASE_SCORE[cell.phase];
+    score += 1;
     flash(button, "is-cleared", 320);
     setPhase(cell, "idle");
     renderReadouts();

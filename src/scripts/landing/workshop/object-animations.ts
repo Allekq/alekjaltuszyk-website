@@ -167,16 +167,17 @@ export function objectAnimations(object: HTMLElement) {
     object.querySelectorAll<HTMLElement>(".arcade-key").forEach((key, cell) => {
       key.classList.remove("arcade-key--lit");
       const dark = {
-        background: "#2a3c30",
-        borderColor: "#526953",
+        background: "#1f232c",
+        borderColor: "#3a404d",
         transform: "translateZ(6px)",
-        boxShadow: "0 5px 0 #111c15",
+        boxShadow: "0 5px 0 #0c0d11",
       };
+      const fill = getComputedStyle(key).getPropertyValue("--key").trim();
       const lit = {
-        background: "#b5d778",
-        borderColor: "#d6eea2",
+        background: fill,
+        borderColor: `color-mix(in srgb, ${fill}, #fff 40%)`,
         transform: "translateZ(6px)",
-        boxShadow: "0 5px 0 #63853f,0 0 18px #c1e47530",
+        boxShadow: `0 5px 0 color-mix(in srgb, ${fill}, #000 50%),0 0 18px ${fill}40`,
       };
       const frames: Keyframe[] = [{ ...dark, offset: 0 }];
       order.forEach((index, step) => {

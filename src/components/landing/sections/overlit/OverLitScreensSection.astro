@@ -1,29 +1,32 @@
 ---
 import { withBase } from "../../../../lib/paths";
 
-/* Captured from the shipped iPhone build. Every shot keeps the device's own
-   status bar, so the phone frame around them must not draw a second notch. */
+/* Drawn by the app's own iPhone screens, without the status bar. The phone frame
+   around them stays plain, so it does not suggest a notch the capture lacks. */
 const screenshots = [
   {
-    src: withBase("/media/overlit/iphone-classic-6x6-pressure.jpg"),
-    alt: "OverLit Classic survival on a six by six grid, one cell critical red and two amber.",
+    src: withBase("/media/overlit/iphone-level-near-burnout.jpg"),
+    alt: "OverLit level on a six by six grid close to its goal: lit cells run from cyan through green and amber to one red cell, and the board edge glows red.",
     label: "Mid-run pressure",
-    caption: "Classic on 6 × 6, seven seconds in: one cell already critical, two heating.",
-    loading: "lazy" as const,
+    caption: "Cyan is fresh, amber is running out, red is nearly gone.",
   },
   {
-    src: withBase("/media/overlit/iphone-levels-campaign.jpg"),
-    alt: "OverLit level select screen showing the Novice levels and a locked Intermediate tier.",
+    src: withBase("/media/overlit/iphone-level-stars.jpg"),
+    alt: "OverLit level select: glowing round level buttons with one to three stars under the cleared ones, and the next level ringed in white.",
     label: "Stars, not just clears",
-    caption: "Earn stars for stronger clears and unlock the next campaign area.",
-    loading: "lazy" as const,
+    caption: "Replay any cleared level for a stronger run and more stars.",
   },
   {
-    src: withBase("/media/overlit/iphone-mode-hub.jpg"),
-    alt: "OverLit mode hub listing Daily Challenge, Levels, Classic, and the locked Random, Pattern and Snake modes.",
+    src: withBase("/media/overlit/iphone-mode-cards.jpg"),
+    alt: "OverLit mode cards in dark glass: Daily, Levels, Classic, Random, Pattern and Snake, each with a small grid or star preview.",
     label: "Modes",
-    caption: "The hub. Some of it is open on install, and the rest is something you earn.",
-    loading: "lazy" as const,
+    caption: "Daily challenges, the campaign and arcade play. More modes open as you clear levels.",
+  },
+  {
+    src: withBase("/media/overlit/iphone-solar-flare-theme.jpg"),
+    alt: "OverLit Classic survival on a four by four grid in the Solar Flare theme, with amber and orange cells on a dark brown board.",
+    label: "Make it yours",
+    caption: "Change the theme, cells, background and border. New looks unlock as you play.",
   },
 ] as const;
 ---
@@ -45,7 +48,7 @@ const screenshots = [
                 alt={shot.alt}
                 width="402"
                 height="874"
-                loading={shot.loading}
+                loading="lazy"
                 decoding="async"
               />
             </div>

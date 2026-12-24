@@ -19,7 +19,7 @@
 }
 
 .overlit-pressure__swatch {
-  background: light-dark(var(--app-surface-light), #222a37);
+  background: linear-gradient(145deg, #262a35, #181b22);
   border: 1px solid var(--app-line);
   border-radius: 0.5rem;
   flex: 0 0 auto;
@@ -27,10 +27,17 @@
   width: 2.5rem;
 }
 
-.overlit-pressure__step.is-lit .overlit-pressure__swatch { background: var(--ol-cyan); }
-.overlit-pressure__step.is-warning .overlit-pressure__swatch { background: var(--ol-amber); }
-.overlit-pressure__step.is-critical .overlit-pressure__swatch { background: var(--ol-critical); }
-.overlit-pressure__step.is-gone .overlit-pressure__swatch { background: var(--ol-void); }
+.overlit-pressure__step:is(.is-lit, .is-warning, .is-critical) .overlit-pressure__swatch {
+  border-color: rgb(255 255 255 / 38%);
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--swatch) 40%, transparent);
+}
+.overlit-pressure__step.is-lit { --swatch: var(--ol-cyan); }
+.overlit-pressure__step.is-warning { --swatch: var(--ol-amber); }
+.overlit-pressure__step.is-critical { --swatch: var(--ol-critical); }
+.overlit-pressure__step.is-lit .overlit-pressure__swatch { background: var(--swatch); }
+.overlit-pressure__step.is-warning .overlit-pressure__swatch { background: var(--swatch); }
+.overlit-pressure__step.is-critical .overlit-pressure__swatch { background: var(--swatch); }
+.overlit-pressure__step.is-gone .overlit-pressure__swatch { background: #07080b; }
 
 .overlit-pressure__label { font-size: 1.1rem; }
 .overlit-pressure__body { font-size: 0.94rem; margin-top: var(--space-xs); }
@@ -144,10 +151,10 @@
 /* ---- Screenshots --------------------------------------------------------- */
 
 .overlit-screens__rail {
-  align-items: center;
+  align-items: start;
   display: grid;
-  gap: clamp(1.2rem, 4vw, 3rem);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2.4vw, 2rem);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .overlit-screens__slide {
@@ -173,9 +180,7 @@
   width: 100%;
 }
 
-/* The screenshots already contain the device's own status bar and Dynamic
-   Island, so the bezel draws no notch of its own — one used to sit on top of
-   the image and read as a rendering bug. */
+/* The captures are plain app screens, so the bezel draws no notch over them. */
 .overlit-screens__phone img {
   aspect-ratio: 402 / 874;
   border-radius: 1.45rem;

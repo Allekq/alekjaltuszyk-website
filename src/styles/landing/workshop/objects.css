@@ -177,12 +177,12 @@
   width: 232px;
   height: 232px;
   padding: 15px;
-  background: #17221e;
+  background: #171a20;
   border-radius: 21px;
-  border: 1px solid #435448;
+  border: 1px solid #2f5f70;
   box-shadow:
-    4px 9px 0 #101a17,
-    18px 32px 30px #101a1770;
+    4px 9px 0 #0d0f13,
+    18px 32px 30px #0d0f1370;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
@@ -192,10 +192,10 @@
   position: relative;
   display: grid;
   place-items: center;
-  background: linear-gradient(140deg, #455a49, #2a3c30);
-  border: 1px solid #526953;
+  background: linear-gradient(140deg, #2b303b, #1f232c);
+  border: 1px solid #3a404d;
   border-radius: 8px;
-  box-shadow: 0 5px 0 #111c15;
+  box-shadow: 0 5px 0 #0c0d11;
   transform: translateZ(6px);
   transition:
     transform 0.5s var(--w-ease),
@@ -205,18 +205,18 @@
   width: 10px;
   height: 10px;
   border-radius: 3px;
-  background: #8faa6e40;
+  background: #ffffff14;
 }
 .arcade-key--lit {
-  background: linear-gradient(130deg, #d9ed8c, #96bc55);
-  border-color: #d6eea2;
+  background: var(--key);
+  border-color: color-mix(in srgb, var(--key), #fff 40%);
   box-shadow:
-    0 5px 0 #63853f,
-    0 0 22px #c1e47522;
+    0 5px 0 color-mix(in srgb, var(--key), #000 50%),
+    0 0 22px color-mix(in srgb, var(--key) 20%, transparent);
 }
 .arcade-key--lit i {
-  background: #efffc6;
-  box-shadow: 0 0 10px #eeffb7;
+  background: #ffffff80;
+  box-shadow: 0 0 10px #ffffff66;
 }
 .workshop-project__link:is(:hover, :focus-visible) .arcade-board {
   transform: rotateX(25deg) rotateY(0deg) rotateZ(-15deg) translateY(-5px);

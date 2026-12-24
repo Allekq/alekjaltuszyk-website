@@ -2,8 +2,8 @@
  * OverLit page data.
  *
  * Gameplay facts track the OverLit app repo's ArcadeFamilyCatalogV1,
- * CampaignAreaCatalogV2, DailyChallengeDefinitionV1 and
- * ApplicationDailyRewardCopyV1. Keep copy broad: daily slot counts, campaign
+ * CampaignAreaCatalogV2, RewardCatalogV1, DailyChallengeDefinitionV1
+ * and ApplicationDailyRewardCopyV1. Keep copy broad: daily slot counts, campaign
  * length and reward thresholds can change without changing the product shape.
  */
 
@@ -20,7 +20,7 @@ export const pressureSteps: readonly PressureStep[] = [
   { phase: "lit", label: "Fresh", body: "A cell lights up. Tap to clear it." },
   { phase: "warning", label: "Warning", body: "Amber means time is running out." },
   { phase: "critical", label: "Critical", body: "Red means act now." },
-  { phase: "gone", label: "Burnout", body: "Too late. The level decides the cost." },
+  { phase: "gone", label: "Burnout", body: "Too late. One burnout ends the run." },
 ];
 
 export interface LevelTwist {
@@ -29,7 +29,7 @@ export interface LevelTwist {
 }
 
 export const levelTwists: readonly LevelTwist[] = [
-  { name: "Goals and deadlines", detail: "Hit a score, survive the clock, or finish without a miss." },
+  { name: "Goals and deadlines", detail: "Reach a clear target, survive the clock, or finish without a miss." },
   { name: "Patterns that move", detail: "Read lines, diagonals, Shape Shifter formations and the Ember Snake." },
   { name: "Mixed pressure", detail: "Random cells and patterns arrive together as the difficulty builds." },
   { name: "Stars and bosses", detail: "Aim beyond a clear with star targets and boss milestones." },

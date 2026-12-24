@@ -2,7 +2,7 @@
 import ActionButton from "../../ui/ActionButton.astro";
 import { heroBadges } from "./overlit.data";
 import { overLitConfig } from "../../../../config/site";
-import { attractPhase } from "../../../../scripts/landing/overlit/board-demo";
+import { attractHeat, attractPhase } from "../../../../scripts/landing/overlit/board-demo";
 
 const boardSize = 5;
 const cellCount = boardSize * boardSize;
@@ -35,7 +35,7 @@ const cellCount = boardSize * boardSize;
 
     <div class="overlit-hero__stage">
       {/*
-        The HUD mirrors the app's real gameplay chrome — level, goal, score,
+        The HUD mirrors the app's real gameplay chrome — level, goal, clears,
         time, board size — rather than inventing a scoring model. Failure is the
         app's: let a cell burn out and the run is over.
       */}
@@ -52,7 +52,7 @@ const cellCount = boardSize * boardSize;
           </span>
           <span class="overlit-board__hud-metrics">
             <span class="overlit-board__hud-item">
-              <span class="overlit-board__hud-label">Score</span>
+              <span class="overlit-board__hud-label">Clears</span>
               <strong data-board-score>0</strong>
             </span>
             <span class="overlit-board__hud-item">
@@ -65,7 +65,12 @@ const cellCount = boardSize * boardSize;
         <div class="overlit-board__grid" data-board-grid role="group" aria-label="OverLit demo board">
           {/* Same attract pattern the script paints, so nothing jumps when it takes over. */}
           {Array.from({ length: cellCount }, (_, index) => (
-            <span class="overlit-board__cell" data-phase={attractPhase(index, cellCount)} aria-hidden="true"></span>
+            <span
+              class="overlit-board__cell"
+              data-phase={attractPhase(index, cellCount)}
+              style={`--heat:${attractHeat(index, cellCount)}`}
+              aria-hidden="true"
+            ></span>
           ))}
         </div>
 
@@ -81,8 +86,7 @@ const cellCount = boardSize * boardSize;
         <div class="overlit-board__overlay" data-board-overlay>
           <p class="overlit-board__result" data-board-result>Survive 25 seconds.</p>
           <p class="overlit-board__hint">
-            Cells ignite, heat, then burn out. Tap them before they do — hotter cells are worth
-            more, and one burnout ends the run.
+            Cells ignite, heat, then burn out. Tap them before they do. One burnout ends the run.
           </p>
           <button class="overlit-board__start" type="button" data-board-start>Play the demo</button>
         </div>
