@@ -41,14 +41,14 @@ If you allow location access, the app may use your current location while you ar
 - destination search text or selected destination
 - route request settings such as time budget, travel mode, and selected vibe filters
 - suggested route geometry, waypoints, estimated duration, distance, progress, guidance mode, and destination reveal state
-- device heading and movement information needed for compass-style guidance
+- device heading and movement information needed for compass-style guidance, and to move the compass, light, and water shown on the welcome and home screens; the app reads this on your device while those screens are open, including before you accept the legal documents or allow location, and does not store it or send it anywhere
 - coarse route status such as whether route creation succeeded, failed, or no suitable places were found
 
 The current app permission model is intended to use iOS "while using" location access, not always-on background location. Take Me Somewhere should not use your location for background tracking, friend sharing, cloud route history, advertising, or analytics unless a future version clearly introduces a new feature and updates this policy before using it.
 
 ### Local Preferences And Optional Local Memory
 
-The app may store settings locally on your device, such as default time budget, default travel mode, destination visibility preference, route-picking preference, guidance mode preference, place-memory depth, and legal-document acceptance state.
+The app may store settings locally on your device, such as default time budget, default travel mode, destination visibility preference, route-picking preference, guidance mode preference, whether your time should cover the way back, whether to leave out places listed as closed, place-memory depth, and legal-document acceptance state.
 
 Recent-destination memory is on by default. The app keeps at most ten recent destination identifiers locally and uses the selected memory depth to avoid repeats. Apple-derived identifiers include a destination name and coordinates; OpenStreetMap identifiers identify map objects. These identifiers can reveal recent destinations and are not anonymous. Setting destination memory to Off clears the list and stops new saves. The app does not store a full GPS trail.
 
@@ -74,10 +74,14 @@ Take Me Somewhere depends on real map and routing systems for spatial truth. The
 
 Provider roles may include:
 
-- Apple MapKit, Apple Local Search, Apple Maps, and related Apple services for map display, destination search, place fallback, route geometry, ETA, distance, route steps, and external navigation handoff.
+- Apple MapKit, Apple Local Search, Apple Maps, and related Apple services for map display, destination search, place fallback, route geometry, ETA, distance, route steps, Look Around street-level images of a destination you have reached, and external navigation handoff.
 - OpenStreetMap-derived services or Overpass endpoints for nearby place discovery. These requests may include a current-location-derived start coordinate or nearby search region, search radius, route filters, destination search text if used with that provider, and ordinary request metadata such as IP address and user agent.
 
-The currently configured discovery endpoint is **`https://overpass-api.de/api/interpreter`**. It receives the location-derived coordinate and search parameters in the request, together with network metadata such as your IP address. It is an Overpass API service using OpenStreetMap data; OpenStreetMap contributors are not, merely by contributing map data, the operator receiving that request. Endpoint information is available at [overpass-api.de](https://overpass-api.de/).
+The currently configured discovery endpoint is **`https://overpass.private.coffee/api/interpreter`**, a free Overpass API service using OpenStreetMap data. It is run by Private.coffee – Verein zur Förderung von Privatsphäre und digitaler Souveränität, a non-profit association in Graz, Austria. When you ask the app to choose a place, it receives your location-derived start coordinate, a search radius, and the place categories you picked, together with network metadata such as your IP address and the app's user agent. The app does not send your name, contact details, or an account or device identifier. The operator states that its web server logs keep a shortened IP address, time, method, endpoint, referrer, and user agent for up to 48 hours. See its [privacy policy](https://private.coffee/privacy.html) and [service page](https://overpass.private.coffee/). OpenStreetMap contributors are not, merely by contributing map data, the operator receiving that request.
+
+Earlier app releases may still send the same kind of request to `https://overpass-api.de/api/interpreter`. Information about that service is available at [overpass-api.de](https://overpass-api.de/).
+
+While you follow a route, the app may send your current coordinate to Apple again to work out a new route if you leave the suggested one, or if you ask to be taken back to where you started. When you arrive, it may send the destination's coordinate to Apple to look for a street-level image. Opening hours from OpenStreetMap are checked on your device.
 
 Those providers may process information under their own terms and privacy policies. Take Me Somewhere should send only what is reasonably needed for the selected feature, such as a current-location-derived start coordinate or nearby search region, destination or candidate places, destination query, travel mode, and route request parameters.
 
