@@ -25,6 +25,7 @@ Where applicable data-protection law uses the term "controller," the controller 
 - The app uses location while you create or follow a suggested route, if you grant permission.
 - Suggested route geometry, ETA, distance, map display, compass guidance, and destination search may involve map, routing, and place providers such as Apple MapKit, Apple Maps, and OpenStreetMap-derived services.
 - Preferences and optional recent-destination memory are intended to stay on your device.
+- From version 1.1, the app asks whether you are 13 or older and stays closed for anyone who is not. Where a law requires it, the app checks this with the age range Apple shares. Section 12 explains.
 - Take Me Somewhere does not sell personal information.
 - Take Me Somewhere does not currently use third-party ads, cross-context behavioral advertising, or custom analytics inside the app.
 - Take Me Somewhere does not currently use managed AI services in the app. If AI is added later, this policy should be updated before new personal information is sent for AI processing.
@@ -48,9 +49,17 @@ The current app permission model is intended to use iOS "while using" location a
 
 ### Local Preferences And Optional Local Memory
 
-The app may store settings locally on your device, such as default time budget, default travel mode, destination visibility preference, route-picking preference, guidance mode preference, whether your time should cover the way back, whether to leave out places listed as closed, place-memory depth, and legal-document acceptance state.
+The app may store settings locally on your device, such as default time budget, default travel mode, destination visibility preference, route-picking preference, guidance mode preference, whether your time should cover the way back, whether to leave out places listed as closed, place-memory depth, the result of the age check, and legal-document acceptance state.
 
 Recent-destination memory is on by default. The app keeps at most ten recent destination identifiers locally and uses the selected memory depth to avoid repeats. Apple-derived identifiers include a destination name and coordinates; OpenStreetMap identifiers identify map objects. These identifiers can reveal recent destinations and are not anonymous. Setting destination memory to Off clears the list and stops new saves. The app does not store a full GPS trail.
+
+### Age Check
+
+From version 1.1, the app asks one yes-or-no question before anything else: whether you are 13 or older. It does not ask for your age or date of birth. The question is skipped when Apple has already given the answer, as described next.
+
+Where Apple tells the app that a law requires it, such as in Texas, the app asks Apple for your age range. Apple shows or tells you that it is shared. The app learns only whether the range is under 13, 13 to 17, or 18 and over.
+
+The app stores on your device which of these groups applies, whether the answer came from you or from Apple, and whether a large app update still needs a notice or a parent's approval. It does not send this information to us or anyone else, and does not use it for advertising, analytics, or profiling. Section 12 explains what it is used for.
 
 ### Support And Contact Information
 
@@ -97,12 +106,13 @@ We may use information for the following purposes:
 - request real map, place, routing, and external navigation results from configured providers
 - save local preferences and optional local recent-destination memory
 - respect legal-document acceptance and version changes, including checking the hosted legal manifest so the app can ask you to accept updated legal documents
+- keep the app closed to children under 13, and follow laws on age checks and on parental approval of app updates
 - respond to support requests
 - maintain, secure, debug, and improve the website and app
 - comply with law, platform rules, App Store review requirements, security obligations, and enforceable legal requests
 - protect the app, users, support channels, and website from misuse, fraud, abuse, or security incidents
 
-For processing we control under the GDPR: requested route and place features use Article 6(1)(b), where necessary to provide the service you request; general support and security use Article 6(1)(f), limited to the interests in responding and preventing abuse; duties imposed by law use Article 6(1)(c); and any optional consent-based purpose uses Article 6(1)(a). iOS location permission controls access on your device. It does not supply blanket GDPR consent for other purposes or recipients.
+For processing we control under the GDPR: requested route and place features use Article 6(1)(b), where necessary to provide the service you request; general support and security use Article 6(1)(f), limited to the interests in responding and preventing abuse; keeping the app closed to children under 13 uses Article 6(1)(f), limited to the interest in protecting children; duties imposed by law use Article 6(1)(c), or Article 6(1)(f) where that law is not EU or Member State law; and any optional consent-based purpose uses Article 6(1)(a). iOS location permission controls access on your device. It does not supply blanket GDPR consent for other purposes or recipients.
 
 ## 6. Sharing And Disclosure
 
@@ -110,6 +120,7 @@ We may disclose or make information available to:
 
 - map, place, routing, and platform providers when needed to provide a feature you choose
 - Apple and App Store services for app distribution, updates, crash diagnostics, purchases if any, refunds, reviews, and platform compliance
+- Apple, when the app asks for your age range or, where a law requires it, sends a description of a large app update for you to acknowledge or for a parent or guardian to approve
 - support email and communication providers when you contact support
 - website hosting, security, and infrastructure providers that deliver and protect the site
 - professional advisers, authorities, or other parties where reasonably necessary to comply with law, handle disputes, protect rights, or respond to enforceable legal process
@@ -125,9 +136,9 @@ Hosting providers, browsers, operating systems, App Store links, map providers, 
 
 ## 8. Retention
 
-Local app preferences, legal acceptance state, and local recent-destination memory remain on your device until you change settings, clear local data where available, or delete the app.
+Local app preferences, the age-check result, legal acceptance state, and local recent-destination memory remain on your device until you change settings, clear local data where available, or delete the app.
 
-Local preferences, legal acceptance and recent-destination memory may be included in iOS backups and restored with them. Turning destination memory off clears the current installation's list; it does not erase earlier operating-system backups or provider records. Nearby place results are also cached in app memory for reuse, with a five-minute freshness window checked when the cache is used; platform networking caches may apply. The app does not provide a route-history export or developer-hosted backup service.
+Local preferences, the age-check result, legal acceptance and recent-destination memory may be included in iOS backups and restored with them. Turning destination memory off clears the current installation's list; it does not erase earlier operating-system backups or provider records. Nearby place results are also cached in app memory for reuse, with a five-minute freshness window checked when the cache is used; platform networking caches may apply. The app does not provide a route-history export or developer-hosted backup service.
 
 Support messages may be kept for as long as reasonably needed to respond, maintain support records, resolve disputes, improve reliability, protect against abuse, and comply with legal obligations.
 
@@ -166,6 +177,16 @@ To exercise rights for information we control outside your device, contact `alek
 ## 12. Children And Age Suitability
 
 Take Me Somewhere is intended for users who are at least 13 years old. It is not directed to children under 13, and children under 13 may not use the app, website, or support surfaces. The app is not intended for the App Store Kids Category unless future App Store metadata separately says otherwise.
+
+From version 1.1, the app enforces this:
+
+- **Everywhere**, the app asks whether you are 13 or older, unless Apple has already given the answer. If you answer no, it stays closed, does not use your location, and does not contact map or place services.
+- **Where Apple says a law requires an age range**, the range Apple shares takes priority over your own answer. If it shows you are under 13, or you decline to share it, the app stays closed. If Apple cannot provide a range, for example because of a connection problem, the app uses your own answer and asks Apple again later.
+- **Where a law requires it for a large app update**, people aged 18 or over see a notice from Apple. For people aged 13 to 17, the app stays closed until a parent or guardian approves the update through Apple. The app receives only whether they approved.
+
+If Apple has the wrong age range for you, you can correct it in the Settings app on your device. The app checks again when you return to it. A parent or guardian can also withdraw approval through Apple, which then stops the app from opening.
+
+Earlier versions of the app state the minimum age but do not ask about it.
 
 If you are 13 or older but under the age of majority where you live, use Take Me Somewhere only with parent or guardian permission where required. App Store age ratings may vary by country or region. Because Take Me Somewhere has a 13+ minimum age, the App Store listing may use an age-rating override where Apple requires the rating to match a minimum-age term.
 

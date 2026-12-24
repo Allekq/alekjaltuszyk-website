@@ -114,8 +114,8 @@ export const legalDocuments = {
     sourcePath: "src/content/legal/overlit-terms-of-use.md",
   },
   takeMeSomewherePrivacy: {
-    version: "1.2.0",
-    effectiveDate: "2026-12-23",
+    version: "1.3.0",
+    effectiveDate: "2026-12-25",
     path: "/apps/TakeMeSomewhere/privacy-policy/",
     sourcePath: "src/content/legal/take-me-somewhere-privacy-policy.md",
   },
