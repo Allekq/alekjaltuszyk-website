@@ -102,14 +102,14 @@ export const legalDocuments = {
     sourcePath: "src/content/legal/voice-of-self-ai-use.md",
   },
   overLitPrivacy: {
-    version: "3.9.0",
-    effectiveDate: "2026-10-17",
+    version: "3.10.0",
+    effectiveDate: "2026-12-24",
     path: "/apps/OverLit/privacy-policy/",
     sourcePath: "src/content/legal/overlit-privacy-policy.md",
   },
   overLitTerms: {
-    version: "3.3.0",
-    effectiveDate: "2026-10-14",
+    version: "3.4.0",
+    effectiveDate: "2026-12-24",
     path: "/apps/OverLit/terms-of-use/",
     sourcePath: "src/content/legal/overlit-terms-of-use.md",
   },

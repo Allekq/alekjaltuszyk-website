@@ -124,7 +124,7 @@ Leaderboards may be unavailable, delayed, incomplete, or reset. Scores may fail 
 
 **A leaderboard is not a backup.** It stores a score, not your game. Your progress lives on your device, and deleting the app deletes it. Equally, deleting the app does not remove a score you have already published; erasure is covered in the Privacy Policy.
 
-There is no prize, no money, no ranking-based reward, and no competition entry attached to any board. Nothing on a leaderboard is a contest, sweepstake, or game of chance.
+There is no prize, no money, no ranking-based reward, and no competition entry attached to any board. Leaderboards let players compare and compete on scores for fun. They are not a prize contest, sweepstake, or game of chance.
 
 ## 8. Privacy
 
@@ -202,7 +202,7 @@ You may not transfer your rights or obligations under these Terms unless applica
 
 ## 20. Changes To These Terms
 
-We may update these terms for valid reasons, including changes in law, security, the service or platform requirements. Changes apply prospectively and do not remove accrued purchase or consumer rights. We publish the current version and date here. OverLit's acceptance versions are bundled in each build: a website edit alone does not prompt an installed build to accept again. A build carrying materially updated terms asks you to review them before continuing, subject to applicable notice and agreement requirements.
+We may update these terms for valid reasons, including changes in law, security, the service or platform requirements. Changes apply prospectively and do not remove accrued purchase or consumer rights. We publish the current version and date here. Current versions of OverLit check for updated terms online and ask you to review a newer version before continuing. Older versions of the app without that check use the terms built into them. Both are subject to applicable notice and agreement requirements.
 
 ## 21. Contact
 
