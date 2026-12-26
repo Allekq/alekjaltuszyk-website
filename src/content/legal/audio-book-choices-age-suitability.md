@@ -7,8 +7,8 @@ including a store reviewer or a regulator — checking that its age rating is an
 It says what the stories contain, what the app's age setting does, and, just as plainly, what that
 setting does not do.
 
-**Last updated 25 September 2026.** The examples and advisory ages below were checked against the
-current public catalogue. The app's library and each store listing are the current sources for what
+**Last updated 26 December 2026.** The examples and advisory ages below were checked against the
+public catalogue on 25 September 2026. The app's library and each store listing are the current sources for what
 is available and for the rating shown in your country.
 
 ## Where the app is, and what that means for this page
@@ -87,41 +87,45 @@ therefore unlocks nothing more mature than what the 13+ rating already describes
 ceiling over the entire catalogue, and no age setting lifts it.
 
 For example, *Substrata* and *The Swallowed God* carry an advisory minimum age of **16** in the
-public catalogue. A listener the app has as 13 is not offered those books. Where the app knows
-nothing about a listener, it assumes 13, so books above that age are hidden by default.
+public catalogue. A listener the app has as 13 is not offered those books. Versions up to 1.3.6
+assume 13 where they know nothing about a listener. Later versions ask for an age before the app
+can be used.
 
 ## How the app gets a listener's age
 
 There are two routes. Which one a listener ends up on depends partly on the phone and partly on the
 listener.
 
-**Nothing is asked until somebody taps.** The app never consults Apple or Google on its own — not at
-launch, not in the background, not on a schedule. During setup, the age step shows a button reading
-"Share my age range" with "I'd rather pick it myself" underneath it, and both are live. A listener who
-does not want their store account consulted can take the second one, and no request is ever made.
+**When the app asks.** During setup, the age step shows a button reading "Share my age range". Versions
+up to 1.3.6 ask Apple or Google only when somebody taps it, and always offer "I'd rather pick it
+myself" underneath. Versions after 1.3.6 first ask the phone whether a law requires apps to request an
+age range. Where one does, the age step offers no way around the button, and a listener who is
+already past that step has the phone asked by the app itself, once. Where the phone puts a question of its own, a
+listener can still decline to share. Where the phone says none does, both choices are there and nothing is
+requested until somebody taps. Those versions also ask for an age before anything else if they hold none
+that was confirmed in the app, for example after an update.
 
-**From the platform, where the listener asks for it and the phone offers one.** On iPhones and iPads
-running iOS 26 or later, and on Android where Google Play supports it, tapping the button makes the
-app ask the platform which age *range* the listener falls into. The device then asks them whether to
+**From the platform, where the phone offers one.** On iPhones and iPads
+running iOS 26 or later, and on Android where Google Play supports it, the app
+asks the platform which age *range* the listener falls into. The device usually asks them first whether to
 share it. What comes back is a range and nothing else — "13–15", "18 or over". No birth date, no
 name, no identity document, no account details, and nothing about how they use any other app. The app
 keeps the **bottom** of the range, so somebody reported as 13–15 is treated as 13, and it shows on
 screen which range it received and where that range came from.
 
-**A range the listener picks.** Earlier releases offered only 13–15, 16–17 and 18 or over, with the adult band pre-selected. The planned builds carrying legal acceptance version 13 include **Under 13** and require an explicit initial choice. Where no platform range is held, an unrestricted listener can use this route instead of requesting a platform answer, or after an unavailable lookup. Confirming Under 13 blocks ordinary app access; it does not advance onboarding.
+**A range the listener picks.** Versions before 1.3.6 offered only 13–15, 16–17 and 18 or over, with the adult band pre-selected. Version 1.3.6 and later include **Under 13** and require an explicit initial choice. Where no platform range is held, an unrestricted listener can use this route instead of requesting a platform answer (in versions after 1.3.6 only where the phone says no law requires asking, or has no ranges to share), or after a declined or unavailable lookup. Confirming Under 13 blocks ordinary app access; it does not advance onboarding.
 
-**Declining a platform request is different from declaring Under 13.** An initial decline or verification-required result supplies no eligible processing answer. Existing conservative content defaults apply, but that result cannot remove a previously known-under-13 restriction. An unavailable or unsupported API is likewise never evidence that a restricted listener is old enough.
+**Declining a platform request is different from declaring Under 13.** In versions after 1.3.6 a listener who declines picks a range by hand. In earlier versions an initial decline or verification-required result supplies no eligible processing answer, and conservative content defaults apply. Either way, that result cannot remove a previously known-under-13 restriction. An unavailable or unsupported API is likewise never evidence that a restricted listener is old enough.
 
-**Apple and Google can both report the youngest band.** Apple represents a range below the first requested gate with a missing lower bound; it does not mean no information was shared. The planned update corrects the earlier mapping, normalizes this to the youngest band and blocks access. Google's normalized child range also blocks access. The app never rounds a child range up to its minimum audience age.
+**Apple and Google can both report the youngest band.** Apple represents a range below the first requested gate with a missing lower bound; it does not mean no information was shared. Version 1.3.6 corrected the earlier mapping: it normalizes this to the youngest band and blocks access. Google's normalized child range also blocks access. The app never rounds a child range up to its minimum audience age.
 
-**Correction after a restriction requires the platform.** There is no manual re-pick or cached-band bypass. Use the access screen's check button after correcting account information or completing a store verification. A fresh range starting at 13 or above resumes unfinished onboarding or the remaining steps before app access. Declined, unsupported, unavailable and still-under-13 results leave the restriction in place. On a device without a supported age API, this means no in-app correction route. Support, data-deletion requests and subscription management remain available; saved progress and purchase records are retained. These are planned binary changes, not protections retroactively added to older installs.
+**Correction after a restriction requires the platform.** There is no manual re-pick or cached-band bypass. Use the access screen's check button after correcting account information or completing a store verification. A fresh range starting at 13 or above resumes unfinished onboarding or the remaining steps before app access. Declined, unsupported, unavailable and still-under-13 results leave the restriction in place. On a device without a supported age API, this means no in-app correction route. Support, data-deletion requests and subscription management remain available; saved progress and purchase records are retained. Versions before 1.3.6 do not have these protections.
 
 **Where the phone gave a range, the app goes by the range.** Settings has a "Listener age" row that
 names the range and the account it came from — and on those devices it is not an editor. There is no
 picker over a shared range, and a range set before the phone ever answered does not raise what the
-app acts on. A range that looks wrong is corrected in the phone's own account (on iOS: Settings ›
-[your name] › Personal Information › Age Range for Apps), then re-read with the "Check my age range"
-control in AudioChoices' Settings or on the access screen.
+app acts on. A range that looks wrong is a matter for the phone's own account; the app reads it again with the
+"Check my age range" control in AudioChoices' Settings or on the access screen.
 
 **Where no range was shared and access is unrestricted**, Settings can offer a manual age editor. Ordinary rechecks preserve a narrower manual choice. Recovery from an under-13 restriction instead adopts the new eligible platform range, replacing the earlier choice so it cannot re-block the app after restart.
 
@@ -133,10 +137,10 @@ Apple or Google, *they* established it — possibly from a guardian's declaratio
 checked ID — and the app sees only the range and a label describing it. Where no range is available,
 the age is self-declared and unverified.
 
-**It decides what is offered, and nothing else.** It never gates playback, and it never gates
-purchases or anything already unlocked. It is not locked behind a passcode, and a listener who wants
-to change it can do so in a few seconds. It curates the shelf; it is not a barrier, and it is not a
-substitute for your own judgement.
+**It mostly decides what is offered.** An age below 13 closes the app, a new purchase needs a known age
+of 13 or over, and star ratings and story counters need 16. Purchases are
+kept whatever the age, but somebody under 13 cannot open the app. It is not locked behind a passcode, and where no range was shared a listener who wants to
+change it can do so in a few seconds. It is not a substitute for your own judgement.
 
 There are two places where an age set by hand is limited. The first is everywhere: **where the phone
 has shared a range, the app will not act on anything above the bottom of it** — so an older setting
@@ -147,11 +151,8 @@ still stored and still shown to them; it is simply not acted on above the limit,
 *lower* than the range it is still what the app works to, because that only ever narrows the shelf.
 The app never works out where anybody is in order to decide the second limit: no location permission,
 no IP lookup, no guess from language, time zone or SIM. It relies solely on the platform saying so.
-(That sentence is
-about *this* decision only. The app does read the region already set in the phone's own settings —
-Settings › General › Language & Region on iOS — to answer a different question, described in the next
-section and in section 10 of the Privacy Policy. That is a setting your phone already holds, not a
-location reading.)
+Versions after
+1.3.6 read no region at all.
 
 That reliance is also the limit of the *second* rule, and it is worth setting out plainly rather than
 summarising. (The first rule needs none of this: it depends on the phone having shared a range and on
@@ -161,15 +162,15 @@ offers an age range but not that signal, so on those two releases nothing is cap
 rule — though on 26.0 and 26.1 the range itself is still shared, and the first rule still applies to
 it. From iOS 26.2
 the phone answers the question and the app acts on the answer, including a "no", which lifts the
-limit again. **But because the app never re-asks the phone on its own, a device that updates out of
-26.0 or 26.1 keeps the old answer until somebody uses "Check my age range" in Settings once** — an
-install set up on either of those two releases stays uncapped after the update until that happens.
-On Android, Google Play tells the app one thing here and only in one situation — that age
+limit again. A device that updates out of 26.0 or 26.1 after its phone has answered keeps
+the old answer until somebody uses "Check my age range" in Settings once.
+On Android, in versions up to 1.3.6, Google Play tells the app one thing here and only in one situation — that age
 verification is required and the listener has not yet completed it with the store. Play has no signal
 meaning the opposite and stops saying this once the verification is done, so on an Android device
 where Play has never reported an outstanding verification nothing is capped; where it has, the app
-keeps that answer. In every case, whatever the app was last told is what stands until "Check my age
-range" is used in Settings.
+keeps that answer. Versions after 1.3.6 also ask the phone directly, on both platforms and without showing
+anything, whether such a law applies. In every case, whatever the app was last told is what stands until
+it is told something else.
 
 ## The age never leaves the device
 
@@ -179,15 +180,15 @@ marketing or profiling — Apple's and Google's own terms for these age features
 and this app does not do it. Asking the phone for a range tells Apple or Google nothing about what
 anybody listens to.
 
-The age has one further use, entirely on the device: in the regions where the app asks permission
-before sending any usage data at all, a listener the app has as under 16 is not asked that question,
-and Google Analytics never starts for them. Which regions those are is decided from the region set in
-the phone's own settings, as described above; the age itself is never part of that or any other
-transmission.
+The age is also what the home screen widget and notifications go by. And it decides, entirely on the device, whether the app may ask permission to
+count which books are listened to and how far. In versions after 1.3.6 only listeners aged 16 or over are
+asked, and nothing is counted without a yes, in any country. Version 1.3.6 needs the age of 16 as well, but asks first only
+in some regions and starts on in others, going by the region set in the phone's own settings. The age itself is never
+part of any transmission.
 
 Clearing the app's data in Settings deletes the age, where it came from, when it was last checked
-and the range itself. It deliberately keeps one thing: the yes-or-no answer about whether the store
-says an age check is required here. Without that, clearing and then typing a new age would be a
+and the range itself. It deliberately keeps two things about age: that the listener is known to be under 13, and the yes-or-no answer about whether the store
+says an age check is required here. Without the second, clearing and then typing a new age would be a
 two-step way around the limit described above, since the age row sits on the same screen as the
 clear control — so it stays, the confirmation dialog says so before anybody clears, and only the
 store saying otherwise removes it. Clearing also cannot delete the range held by the phone, which
@@ -212,8 +213,7 @@ The real controls belong to the platforms, and unlike an in-app setting they are
   are Google's, and its
   own documentation is the place to confirm them.
 - **Purchase approval.** AudioChoices has in-app purchases. If you do not want a child spending, turn
-  on purchase approval in the store account — the app's age setting has no effect on purchases
-  whatsoever.
+  on purchase approval in the store account — the app's age setting only stops new purchases by somebody whose age is unknown or under 13.
 - **Volume limits.** Worth setting for any listening app: the reduce-loud-sounds setting on iOS, or
   the equivalent on Android.
 

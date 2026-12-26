@@ -14,7 +14,7 @@ It deletes the deletable server-side records held against your installation's ps
 you having to describe or match anything.
 
 Data on the device is separate. The **clear data on this device** control sits beside it, and
-uninstalling generally removes app-container data, subject to platform backups. iOS Keychain identity can survive reinstall. Clearing removes the listener age and range but retains the limited preferences described in the Privacy Policy. **Age safeguards the clear-data control deliberately keeps:** the known-under-13 restriction flag, until a new eligible platform range resolves it, and
+uninstalling generally removes app-container data, subject to platform backups. iOS Keychain identity can survive reinstall. Clearing removes the listener age and range, and in versions after 1.3.6 the app asks for the age again straight away. It retains the limited preferences described in the Privacy Policy. **Age safeguards the clear-data control deliberately keeps:** the known-under-13 restriction flag, until a new eligible platform range resolves it, and
 the yes-or-no answer about whether your app store says an age check is required where you are. That
 stays, so that clearing data is never a way around the content limit it sets, and only your app
 store saying otherwise removes it — uninstall/restore behavior is controlled by the platform and is not universal identity erasure.
@@ -71,4 +71,4 @@ The binding text is section 15 of the
 [AudioChoices Privacy Policy](https://alekjaltuszyk.xyz/apps/AudioBookChoices/privacy-policy/).
 This page is a plain-language summary of it and adds nothing to it.
 
-In the planned under-13 access-screen builds, the blocked screen also offers server deletion, a saved Support ID and contact support. Deletion does not lift the age restriction. Existing subscriptions can be managed through the store link on that screen.
+In version 1.3.6 and later, the under-13 access screen also offers server deletion, a saved Support ID and contact support. Deletion does not lift the age restriction. Existing subscriptions can be managed through the store link on that screen.
