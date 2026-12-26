@@ -72,8 +72,8 @@ export const legalDocuments = {
     sourcePath: "src/content/legal/site-terms.md",
   },
   planKeptPrivacy: {
-    version: "1.3.0",
-    effectiveDate: "2026-10-03",
+    version: "1.4.0",
+    effectiveDate: "2026-12-26",
     path: "/apps/PlanKept/privacy-policy/",
     sourcePath: "src/content/legal/plankept-privacy-policy.md",
   },

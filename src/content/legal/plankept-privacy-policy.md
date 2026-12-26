@@ -50,6 +50,7 @@ Depending on how you use PlanKept, the following categories may be processed loc
 - App content you create or provide, such as plans, schedules, reminders, selected app-blocking or minute-limit configuration, proof statements, attachments, AI-conversation content, and related workflow state
 - Image attachments you choose to add from the camera, photo library, pasteboard, or files, including image bytes and limited image metadata such as file type, dimensions, source, capture timestamp indicators, or whether location metadata appears to be present
 - Device-permission-based data you choose to enable, such as camera input, microphone input, speech transcription input, Apple Health data for user-selected proof/check features, Screen Time state, notifications, or similar platform-authorized information
+- The age range that Apple shares for your Apple Account where an age law applies to you, and a parent's or guardian's answer about a major update, as described in section 10
 - Local app analytics and diagnostic surfaces generated on your device, such as usage trends, proof/check summaries, AI/model diagnostics, copied debug details, or other local summaries the app lets you view, copy, export, or include in support
 - Model-selection, install, provider, runtime, or compatibility information needed to run local, Apple-managed, or user-selected AI features
 - Advertising and campaign information if you interact with ads that promote PlanKept outside the app, or with campaign links, such as ad click metadata, referral source, campaign parameters, landing-page request metadata, and aggregated campaign reports from ad platforms
@@ -79,6 +80,7 @@ We may use information to:
 - send service, legal, support, purchase, or marketing messages only where appropriate, and process opt-out or unsubscribe requests
 - measure, understand, and improve our own advertising campaigns where lawful
 - protect the service, detect misuse, and maintain security
+- apply our minimum age and the age laws that apply to you
 - comply with legal obligations and enforce our terms
 
 ## 3. When Information May Leave Your Device
@@ -108,7 +110,7 @@ PlanKept may use Apple Health data only for user-selected proof, check, or local
 
 PlanKept does not use Health data for ads, cross-context behavioral tracking, marketing, or model training. Health-related proof/check state is handled locally for the feature you choose. If you include Health evidence in a proof, AI, support, screenshot, or other user-selected flow, treat that evidence as part of the content you chose to process or send through that flow.
 
-PlanKept may use Apple Screen Time, Family Controls, DeviceActivity, Managed Settings, notifications, AlarmKit, and related iOS frameworks to support app blocking, app limits, schedules, reminders, local app-usage analytics, and related local app behavior. Where Apple exposes it through those frameworks, this may include app or web usage durations, selected app or category tokens, display names, bundle identifiers, timestamps, schedules, and related current-device state. Those features depend on iOS permissions, Apple frameworks, device state, and operating-system behavior.
+PlanKept may use Apple Screen Time, Family Controls, DeviceActivity, Managed Settings, notifications, AlarmKit, and related iOS frameworks to support app blocking, app limits, schedules, reminders, local app-usage analytics, and related local app behavior. Where Apple exposes it through those frameworks, this may include app or web usage durations, how often and when you pick up your device, which apps you open first, notification counts per app, selected app or category tokens, display names, bundle identifiers, timestamps, schedules, and related current-device state. Those features depend on iOS permissions, Apple frameworks, device state, and operating-system behavior.
 
 If you attach a photo or screenshot to an AI conversation or proof flow, treat that image as part of the content you are asking PlanKept to process. Local or on-device model routes are intended to keep the image on your device; in that case, image handling itself is not an example of information leaving your device. External or user-configured AI/model routes may require sending the image, an encoded copy of the image, image-derived observations, or related metadata to that provider. Avoid attaching images that contain information you do not want processed, such as faces, documents, addresses, health details, messages, location metadata, or other sensitive content.
 
@@ -121,7 +123,7 @@ Where applicable, we rely on one or more of these grounds:
 - legitimate interests, such as operating, securing, and improving PlanKept, and using non-sensitive campaign links, referral information, and aggregated ad-platform reports to understand whether our own advertising is working
 - compliance with legal obligations
 
-For information we control, requested contractual app features and necessary purchase support use Article 6(1)(b); general enquiries and security use Article 6(1)(f), limited to the legitimate interests in responding and protecting the service; statutory requests and records use Article 6(1)(c) where a law requires them. Consent-based processing uses Article 6(1)(a). Health or other special-category information also requires an applicable Article 9 condition; a general device permission or these documents alone does not establish that condition. Local permission controls and a selected external provider's terms must be checked separately for the feature you use.
+For information we control, requested contractual app features and necessary purchase support use Article 6(1)(b); general enquiries and security use Article 6(1)(f), limited to the legitimate interests in responding and protecting the service; statutory requests and records use Article 6(1)(c) where a law requires them. Age checks use Article 6(1)(f), our legitimate interest in keeping children under 13 out of PlanKept and in following the age laws that apply to its users. Consent-based processing uses Article 6(1)(a). Health or other special-category information also requires an applicable Article 9 condition; a general device permission or these documents alone does not establish that condition. Local permission controls and a selected external provider's terms must be checked separately for the feature you use.
 
 ## 5. Advertising, Tracking, Cookies, And Campaign Measurement
 
@@ -184,6 +186,21 @@ If website, email, platform, or feature providers process information in other c
 PlanKept is intended for people who are at least 13 years old. We do not knowingly seek to collect personal information from children under 13.
 
 If you are 13 or older but under the age of majority where you live, you may use PlanKept only if your parent or guardian permits it and any applicable legal requirements have been satisfied.
+
+### Age ranges shared by Apple
+
+This part describes PlanKept 1.2.0 and later. Older versions don't request an age range.
+
+Laws in some places, such as Texas and, from 1 January 2027, California, require apps to ask the app store or device for a person's age group. When PlanKept starts, it asks iOS whether such a law applies to you. Apple decides that from your location and account settings. PlanKept doesn't look up your location for this.
+
+- **Where such a law applies**, PlanKept asks Apple for your age range: under 13, 13 to 15, 16 to 17, or 18 and over. PlanKept doesn't receive your date of birth. Apple may share the range automatically or ask you first, depending on the law and your settings.
+- **Elsewhere**, PlanKept doesn't ask, unless you use "Check again" on the screen that says you are too young.
+- **How it is used.** Only to keep children under 13 out of PlanKept and to comply with these laws. It isn't used for analytics, advertising or AI, and it isn't sent to us or anyone else.
+- **What is kept.** The range is used once and isn't stored. PlanKept keeps on your device whether the last range was under 13, the app's own App Store age rating, and which major update was approved or shown. This stays when you use "Delete all my data", so that an age check can't be skipped that way. It is removed when you delete the app, but may be part of a device backup.
+
+If the shared range is under 13, PlanKept can't be used. You can correct your age range in iOS Settings and check again, or delete your data from that screen. If no range is shared, PlanKept relies on your confirmation that you are at least 13.
+
+Where a law requires it, a parent or guardian has to approve a major change to PlanKept before a minor can use the new version. Apple sends them the request with a short description of the change and gives PlanKept their answer. PlanKept doesn't receive the parent's name or contact details. A parent can also withdraw their approval through Apple, and iOS then stops the app from opening.
 
 Parents or guardians should not permit children under 13 to use PlanKept. If you believe a child under 13 has provided personal information to us, contact us so we can take appropriate steps.
 

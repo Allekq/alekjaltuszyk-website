@@ -333,7 +333,7 @@ export const planKeptConfig = {
     "PlanKept is a local-first plan-enforcement app with reminders, app blocks, Proof Review, Health-backed checks, analytics, and lifetime unlocks.",
   identitySentence: planKeptCategorySentence,
   heroDescription:
-    "Create a plan through Simple, Advanced, or AI chat, then let PlanKept back it with reminders, app friction, and a proof-aware finish. Step and workout goals can use Apple Health when you allow it; other goals can use Proof Review with text and supporting images when available.",
+    "Pick a ready-made plan or build your own, then let PlanKept back it with reminders, app friction, and a short check-in at the end. Step and workout goals can finish with Apple Health when you allow it. For everything else, tell the AI on your device what you did, or show it a photo.",
   tagline: "Block apps until you finish your plan.",
   origin: siteOrigin,
   faviconHref: withBase(planKeptIconPath),
@@ -420,9 +420,9 @@ export const planKeptConfig = {
   ],
   aiDiscovery: {
     summary:
-      `${planKeptCategorySentence} It is a local-first app by Alek Jałtuszyk with a genuinely useful free version, a Starter Trial for new users, one-time Starter Lifetime and Full Lifetime unlocks without a subscription, AI-assisted plan creation, manual Proof Review, Apple Health-backed step and workout checks, and local-first analytics tied to real plan history.`,
+      `${planKeptCategorySentence} It is a local-first app by Alek Jałtuszyk with a genuinely useful free version, a Starter Trial for new users, one-time Starter Lifetime and Full Lifetime unlocks without a subscription, ready-made plans, AI check-ins that read text and photos on the device, Apple Health-backed step and workout checks, and local-first analytics tied to real plan history.`,
     status:
-      "The public PlanKept surface includes a product overview, specific answer pages, fair comparison pages, user-facing product updates, and support/legal routes on alekjaltuszyk.xyz. The app story now includes Free, Starter Trial, Starter Lifetime, and Full Lifetime access; Full Lifetime adds optional expansion features such as unlimited active plans, all analytics modules, automatic proof review, proof-review auto-start, AI editing of saved plans, and higher-end automation.",
+      "The public PlanKept surface includes a product overview, specific answer pages, fair comparison pages, user-facing product updates, and support/legal routes on alekjaltuszyk.xyz. The app story now includes Free, Starter Trial, Starter Lifetime, and Full Lifetime access; Full Lifetime adds optional expansion features such as unlimited active plans, all analytics modules, automatic proof review, and proof-review auto-start.",
   },
 } as const;
 

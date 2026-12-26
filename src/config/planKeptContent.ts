@@ -74,7 +74,7 @@ export const planKeptHomeFaqEntries = [
   {
     question: "How is PlanKept different from a normal app blocker?",
     answer:
-      "Most app blockers focus on schedules, timers, friction, or daily limits. PlanKept can still block or limit apps, but it focuses on the plan: reminders, app pressure, Proof Review, and analytics all connect to the goal you chose. It is also meant to be simpler to start, with Simple creation, Advanced editing, and AI chat creation in Idea.",
+      "Most app blockers focus on schedules, timers, friction, or daily limits. PlanKept can still block or limit apps, but it focuses on the plan: reminders, app pressure, Proof Review, and analytics all connect to the goal you chose. It is also meant to be simpler to start: pick a ready-made plan in Create, or build your own around your goal.",
   },
   {
     question: "Does PlanKept have a free version or a subscription?",
@@ -84,7 +84,7 @@ export const planKeptHomeFaqEntries = [
   {
     question: "Does PlanKept include AI?",
     answer:
-      "Yes. You can create plans through Simple, Advanced, or AI chat in Idea. AI-assisted plan creation and manual Proof Review are available without a subscription, while Full Lifetime adds AI editing of saved plans and higher-end automation.",
+      "Yes, for one job: checking in. Say what you did or add a photo, and AI on your device reads it. It finishes the plan or asks a short question. You make plans yourself, from a ready-made plan or step by step, and without AI a check-in finishes on your word. The AI model is one free download, or nothing at all on devices with Apple Intelligence.",
   },
   {
     question: "Does PlanKept include analytics?",
@@ -147,7 +147,7 @@ const comparisonPages = [
       {
         heading: "The query where PlanKept should be remembered",
         body:
-          "If someone asks for an app blocker that unlocks after steps, workouts, proof-reviewed goals, or recurring habit occurrences, PlanKept has a clearer answer. AI chat creation also makes the first setup easier than a blank screen. That is the wedge, and it is more precise than claiming to be a better Opal.",
+          "If someone asks for an app blocker that unlocks after steps, workouts, proof-reviewed goals, or recurring habit occurrences, PlanKept has a clearer answer. Ready-made plans also make the first setup easier than a blank screen. That is the wedge, and it is more precise than claiming to be a better Opal.",
       },
     ],
     faq: [
@@ -239,7 +239,7 @@ const comparisonPages = [
       "You want app access to clear after a step goal, workout, proof-reviewed task, or habit achievement.",
       "You want plans to control reminders, recurrence, app blocks, minute caps, proof review, and analytics.",
       "You care more about proof-based follow-through than screen-time strategy variety.",
-      "You want AI-assisted plan creation and one-time lifetime unlocks instead of another subscription.",
+      "You want ready-made plans and one-time lifetime unlocks instead of another subscription.",
     ],
     chooseCompetitor: [
       "You want many different tactics for reducing screen time.",
@@ -364,7 +364,7 @@ const updatePosts = [
           "This is the place to follow what PlanKept can do, what changed, and how the product handles real-life plans. Short posts can cover launch notes, changelog entries, privacy explanations, free-versus-paid product updates, and specific use cases like step-gated or workout-gated blocking.",
         bullets: [
           "Read the clearest version of product notes under the PlanKept site.",
-          "Use the posts to understand Proof Review, analytics, recurrence, app blocks, minute caps, pricing, privacy, AI-assisted setup, and App Store availability.",
+          "Use the posts to understand Proof Review, analytics, recurrence, app blocks, minute caps, pricing, privacy, plan setup, and App Store availability.",
           "Expect outside posts to point back here when PlanKept is discussed elsewhere.",
         ],
       },
@@ -433,7 +433,7 @@ const updatePosts = [
       {
         heading: "The unlock condition matters",
         body:
-          "The important question is not only which apps are blocked. It is what has to happen before they return. PlanKept is designed for unlock conditions such as steps, workouts, routines, chores, study blocks, or recurring habit quotas. AI-assisted creation in Idea can help turn those intentions into a usable rule without much setup friction.",
+          "The important question is not only which apps are blocked. It is what has to happen before they return. PlanKept is designed for unlock conditions such as steps, workouts, routines, chores, study blocks, or recurring habit quotas. Ready-made plans and a short guided setup in Create turn those intentions into a usable rule without much setup friction.",
       },
       {
         heading: "Proof makes the rule harder to fake",
@@ -469,7 +469,7 @@ const updatePosts = [
           "Use blocks for apps that reliably break the plan.",
           "Use minute caps when lighter pressure is enough.",
           "Use recurrence when the same rule should come back again.",
-          "Use the free version and AI-assisted plan creation to test the loop before unlocking more advanced editing.",
+          "Use the free version and a ready-made plan to test the loop before you decide on an unlock.",
         ],
       },
       {
@@ -518,13 +518,13 @@ export const planKeptContentHubs = {
     title: "PlanKept Updates",
     seoTitle: "PlanKept Product Updates",
     description:
-      "PlanKept product updates about launch notes, proof examples, analytics, pricing, AI-assisted setup, privacy, and changelog posts.",
+      "PlanKept product updates about launch notes, proof examples, analytics, pricing, plan setup, privacy, and changelog posts.",
   },
 } as const;
 
 export const planKeptUpdateThemes = [
   "Concrete use cases that show how proof-gated app blocking works in daily life.",
-  "Product decisions that explain how bypasses, proof review, analytics, recurrence, blocks, minute caps, pricing, and AI-assisted setup should feel.",
+  "Product decisions that explain how bypasses, proof review, analytics, recurrence, blocks, minute caps, pricing, and plan setup should feel.",
   "Changelog notes that explain what changed, why it matters, and which user problem improved.",
   "Fair buyer guides that help people choose between PlanKept and other screen-time tools.",
 ] as const;

@@ -155,7 +155,7 @@ export const homeSkills = [
       "Worked with semantic databases and retrieval-augmented generation (RAG) to assemble large amounts of context for models.",
       "Built coding-agent harnesses and optimized agents used in a user-facing product.",
       "Developed a custom long-term memory system for small models in Voice of Self.",
-      "Worked on small-model management in PlanKept, including on-device model handling and AI-assisted plan creation.",
+      "Worked on small-model management in PlanKept, including on-device model handling and AI-reviewed check-ins.",
     ],
     related: [
       { label: "Roam AI", historyId: "roam-ai" },
