@@ -124,7 +124,7 @@ This is done by a computer and it can miss things. There is no person listening 
 
 ## Turning AI Off, Erasing, And Your Rights
 
-- **Turn AI off** in Settings, under "Talking and memory", at any time, also without a connection. From then on none of your words are sent. What was sent before may stay with OpenAI for up to 30 days, in rare cases longer, as described above.
+- **Turn AI off** in Settings, under "AI usage", at any time, also without a connection. From then on none of your words are sent. What was sent before may stay with OpenAI for up to 30 days, in rare cases longer, as described above.
 - **"Erase everything"** in Settings deletes your journal, everything your companion remembers and your settings on this phone, also the files of an earlier version. Your random ID stays on the phone, normally also when you delete the app, so that a plan you paid for still works. Erasing does not delete the records on our server and at RevenueCat, and it does not cancel a subscription.
 - **To see or delete those records**, write to `voiceofselfapp@gmail.com` and add "Your ID" from Settings. Without it we cannot find them. Please do not send journal entries.
 - **What OpenAI holds** for its check for misuse we cannot delete by ourselves. It is normally deleted after up to 30 days. If you want it deleted sooner, write to us with "Your ID". We will ask OpenAI, but cannot promise that it works.
