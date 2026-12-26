@@ -40,7 +40,7 @@ Subject to these terms, you are granted a personal, non-exclusive, non-transfera
 
 You may not:
 
-- copy, rip, record, extract, capture or otherwise reproduce the audio or story text outside the app
+- copy, rip, record, extract, capture or otherwise reproduce the audio, animations or story text outside the app
 - redistribute, share, upload, publish, broadcast, stream, publicly perform or sell any of the content
 - sublicense, rent, lend or transfer your access to anyone else
 - create derivative works from the books, narration or artwork
@@ -56,7 +56,7 @@ Every installation gets a number of **free unlocks**, and the current allowance 
 
 The limit is enforced on our server against your installation's anonymous identifier, and it is not reset by clearing the app's local data or by asking us to delete your data. Deliberately trying to obtain more free unlocks than the allowance permits — by manufacturing new identifiers, tampering with the app, or otherwise — is a breach of these terms.
 
-Because free unlocks are tied to the same installation identifier as purchases, the Android reinstall note in section 6 applies to them as well. A free unlock is not a store purchase, so **Restore purchases** cannot bring one back; a fresh installation simply starts with its own allowance.
+Because free unlocks are tied to the same installation identifier as purchases, the Android reinstall note in section 6 applies to them as well. A free unlock is not a store purchase, so **Restore purchases** cannot bring one back by itself; a fresh installation starts with its own allowance. If restoring moves a purchase from an earlier installation to this one, the free unlocks already used there move with it: those books open here too, and they count towards your allowance here.
 
 Free unlocks are a promotional feature. They may be changed, limited or withdrawn for future installations, but withdrawing them will not take away a book that a free unlock has already opened for you.
 

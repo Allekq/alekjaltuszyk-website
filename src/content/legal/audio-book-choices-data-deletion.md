@@ -3,7 +3,7 @@
 AudioChoices is an iPhone and Android app published by **Alek Jałtuszyk**.
 
 There is no account here — no name, no email address, no password, no sign-in. Detailed listening progress, story choices and endings stay on your device. Optional yes-or-no story milestone reports are described in the Privacy Policy. What is
-held on a server is a small set of records keyed to an pseudonymous installation ID, and there is a
+held on a server is a small set of records keyed to a pseudonymous installation ID, and there is a
 control in the app that erases the deletable part of it.
 
 ## In the app — one tap
@@ -50,12 +50,14 @@ started.
 **The pseudonymous account record itself**, because the records above still need that ID to preserve
 paid access, process refunds and prevent abuse.
 
+**A random marker showing that a deletion was carried out**, which stops an old rating from being written again.
+
 **Per-book milestone totals** — running counts of how many times a book was started or finished,
 with no ID attached. The current aggregate counter table does not attach your installation ID to each contribution, so it cannot identify and subtract your individual reports. Authenticated requests, logs and any older per-installation records are separate; this statement does not establish their erasure.
 
 **Operational logs** at Google and Cloudflare, for the applicable retention periods. Older Google Analytics records have separate provider request/deletion routes; deactivating measurement in a newer build does not erase them. Contact support about these records.
 
-**A one-way hash of your ID and the request time, in a separate erasure log.** This remains pseudonymous information: an ID already in hand can be checked against it. It supports re-erasure if a database restore brings back old records. Recovery copies and their retention are separate from live deletion; section 15 explains the earlier seven-day recovery commitment and the need to verify actual configuration. Restored records must have applicable erasure requests reapplied before reuse; the log alone does not prove every restore has done this.
+**A one-way hash of your ID, the request time and how many times deletion was requested, in a separate erasure log.** This remains pseudonymous information: an ID already in hand can be checked against it. It supports re-erasure if a database restore brings back old records. Recovery copies and their retention are separate from live deletion; section 15 explains the earlier seven-day recovery commitment and the need to verify actual configuration. Restored records must have applicable erasure requests reapplied before reuse; the log alone does not prove every restore has done this.
 
 ## Two things people expect this to do, and it does not
 
