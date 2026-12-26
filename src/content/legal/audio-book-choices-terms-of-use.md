@@ -20,7 +20,7 @@ Purchases must be made by someone able to authorise payment on the Apple or Goog
 
 ## 3. What AudioChoices Is
 
-AudioChoices is an interactive "choose your story" audiobook app. You listen to a narrated story and steer where it goes with simple Yes or No choices, made by tapping the screen or, on iOS, by nodding your head with supported headphones. Each book is a branching tree of scenes with several different endings, and you can go back and explore paths you did not take.
+AudioChoices is an interactive "choose your story" audiobook app. You listen to a narrated story and steer where it goes with simple Yes or No choices, made by tapping the screen, with the skip buttons on headphones, or, on iOS, by nodding or shaking your head with supported headphones. Each book is a branching tree of scenes with several different endings, and you can go back and explore paths you did not take.
 
 Books are downloaded to your device as you listen, so playback continues offline once a section has been fetched.
 
@@ -204,7 +204,7 @@ We may update these terms, and the Privacy Policy, as the app changes, as the la
 
 The version and effective date appear at the top of each document and in the hosted legal manifest at [https://alekjaltuszyk.xyz/apps/AudioBookChoices/legal-manifest.json](https://alekjaltuszyk.xyz/apps/AudioBookChoices/legal-manifest.json).
 
-Required notices and agreement accompany material changes. AudioChoices compiles its legal acceptance version into the app; a website-only change does not re-gate an older installed build. A build carrying a changed acceptance version can ask you to review the updated documents; existing acceptance may defer that gate while offline. Refusal does not remove accrued purchase or consumer rights. Clarifications without a substantive change may retain an acceptance version and appear in public revision history.
+Required notices and agreement accompany material changes. Up to version 1.3.6, the app knows only the documents it was built with, so a change on this website does not make it ask you again. Later versions check online, and if a document has changed, they ask you to read and accept the new one. Without a connection they go on using the copy they have. Refusal does not remove accrued purchase or consumer rights. Clarifications without a substantive change may keep the same version number and appear in the public revision history; later versions ask about those as well.
 
 Changes that are materially adverse to you are not applied retroactively to purchases you already made.
 
