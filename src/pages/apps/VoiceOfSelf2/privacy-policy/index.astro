@@ -1,0 +1,20 @@
+---
+import SiteLayout from "../../../../voice-of-self/layouts/SiteLayout.astro";
+import { Content } from "../../../../content/legal/voice-of-self-2-privacy-policy.md";
+import { legalDocuments } from "../../../../../site.config.mjs";
+
+const { version, effectiveDate } = legalDocuments.voiceOfSelf2Privacy;
+---
+
+<SiteLayout
+  title="Privacy Policy | Voice Of Self 2"
+  description="Voice Of Self 2: what the app sends, stores and keeps, who receives it, and the choices you have."
+  pageType="legal"
+>
+  <h1>Voice Of Self 2 Privacy Policy</h1>
+  <p>
+    <strong>Version:</strong> {version}<br />
+    <strong>Effective date:</strong> {effectiveDate}
+  </p>
+  <Content />
+</SiteLayout>

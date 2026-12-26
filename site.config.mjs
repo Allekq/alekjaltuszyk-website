@@ -101,6 +101,18 @@ export const legalDocuments = {
     path: "/apps/VoiceOfSelf/how-voice-of-self-uses-ai/",
     sourcePath: "src/content/legal/voice-of-self-ai-use.md",
   },
+  voiceOfSelf2Privacy: {
+    version: "2.0.0",
+    effectiveDate: "2026-12-26",
+    path: "/apps/VoiceOfSelf2/privacy-policy/",
+    sourcePath: "src/content/legal/voice-of-self-2-privacy-policy.md",
+  },
+  voiceOfSelf2Terms: {
+    version: "2.0.0",
+    effectiveDate: "2026-12-26",
+    path: "/apps/VoiceOfSelf2/terms-of-service/",
+    sourcePath: "src/content/legal/voice-of-self-2-terms-of-service.md",
+  },
   overLitPrivacy: {
     version: "3.11.0",
     effectiveDate: "2026-12-24",
