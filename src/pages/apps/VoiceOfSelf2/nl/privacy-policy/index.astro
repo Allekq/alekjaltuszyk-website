@@ -1,0 +1,21 @@
+---
+import SiteLayout from "../../../../../voice-of-self/layouts/SiteLayout.astro";
+import { Content } from "../../../../../content/legal/voice-of-self-2-privacy-policy.nl.md";
+import { legalDocuments } from "../../../../../../site.config.mjs";
+
+const { version, effectiveDate } = legalDocuments.voiceOfSelf2Privacy;
+---
+
+<SiteLayout
+  title="Privacybeleid | Voice Of Self 2"
+  description="Voice Of Self 2: wat de app verstuurt, opslaat en bewaart, wie het ontvangt en welke keuzes je hebt."
+  pageType="legal"
+  lang="nl"
+>
+  <h1>Privacybeleid van Voice Of Self 2</h1>
+  <p>
+    <strong>Versie:</strong> {version}<br />
+    <strong>Ingangsdatum:</strong> {effectiveDate}
+  </p>
+  <Content />
+</SiteLayout>

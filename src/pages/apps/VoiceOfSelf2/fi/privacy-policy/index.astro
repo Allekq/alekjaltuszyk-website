@@ -1,0 +1,21 @@
+---
+import SiteLayout from "../../../../../voice-of-self/layouts/SiteLayout.astro";
+import { Content } from "../../../../../content/legal/voice-of-self-2-privacy-policy.fi.md";
+import { legalDocuments } from "../../../../../../site.config.mjs";
+
+const { version, effectiveDate } = legalDocuments.voiceOfSelf2Privacy;
+---
+
+<SiteLayout
+  title="Tietosuojakäytäntö | Voice Of Self 2"
+  description="Voice Of Self 2: mitä sovellus lähettää, tallentaa ja säilyttää, kuka saa tiedot ja mitä valintoja sinulla on."
+  pageType="legal"
+  lang="fi"
+>
+  <h1>Voice Of Self 2 -sovelluksen tietosuojakäytäntö</h1>
+  <p>
+    <strong>Versio:</strong> {version}<br />
+    <strong>Voimassa alkaen:</strong> {effectiveDate}
+  </p>
+  <Content />
+</SiteLayout>

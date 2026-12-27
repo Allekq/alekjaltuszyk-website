@@ -1,0 +1,21 @@
+---
+import SiteLayout from "../../../../../voice-of-self/layouts/SiteLayout.astro";
+import { Content } from "../../../../../content/legal/voice-of-self-2-privacy-policy.sv.md";
+import { legalDocuments } from "../../../../../../site.config.mjs";
+
+const { version, effectiveDate } = legalDocuments.voiceOfSelf2Privacy;
+---
+
+<SiteLayout
+  title="Integritetspolicy | Voice Of Self 2"
+  description="Voice Of Self 2: vad appen skickar, sparar och behåller, vem som får det och vilka val du har."
+  pageType="legal"
+  lang="sv"
+>
+  <h1>Integritetspolicy för Voice Of Self 2</h1>
+  <p>
+    <strong>Version:</strong> {version}<br />
+    <strong>Gäller från:</strong> {effectiveDate}
+  </p>
+  <Content />
+</SiteLayout>

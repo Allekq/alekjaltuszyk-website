@@ -8,7 +8,7 @@ Voice Of Self is made by Aleksander Jałtuszyk, an individual developer in Polan
 
 "Phone" also means iPad here.
 
-This policy is also available [in Polish](https://alekjaltuszyk.xyz/apps/VoiceOfSelf2/pl/privacy-policy/). Both texts say the same. If they ever differ, the Polish text counts for consumers in Poland, and for everybody else the one that is better for you.
+This policy is also available in other languages: [Deutsch](https://alekjaltuszyk.xyz/apps/VoiceOfSelf2/de/privacy-policy/), [Español](https://alekjaltuszyk.xyz/apps/VoiceOfSelf2/es/privacy-policy/), [Français](https://alekjaltuszyk.xyz/apps/VoiceOfSelf2/fr/privacy-policy/), [Italiano](https://alekjaltuszyk.xyz/apps/VoiceOfSelf2/it/privacy-policy/), [Nederlands](https://alekjaltuszyk.xyz/apps/VoiceOfSelf2/nl/privacy-policy/), [Polski](https://alekjaltuszyk.xyz/apps/VoiceOfSelf2/pl/privacy-policy/), [Português](https://alekjaltuszyk.xyz/apps/VoiceOfSelf2/pt/privacy-policy/), [Suomi](https://alekjaltuszyk.xyz/apps/VoiceOfSelf2/fi/privacy-policy/) and [Svenska](https://alekjaltuszyk.xyz/apps/VoiceOfSelf2/sv/privacy-policy/). They all say the same. If they ever differ, the Polish text counts for consumers in Poland, and for everybody else the one that is best for them.
 
 ## In Short
 
@@ -20,7 +20,7 @@ This policy is also available [in Polish](https://alekjaltuszyk.xyz/apps/VoiceOf
 - OpenAI may keep your voice and your words for up to 30 days to check for misuse, and longer only if the law requires it or to prevent harm. In some cases, people at OpenAI, or at companies that help it, may look at them.
 - What your companion remembers is sent again when you talk or write, so its 30 days start again each time.
 - OpenAI does not train its AI models on your voice or your words. It may use some of them to improve its checks for misuse.
-- Our server keeps a random ID, your plan, how much you have used and what that cost. It does not store what you say or write. You can delete these records in Settings. A few traces stay for a while, as described below.
+- Our server keeps a random ID, your plan, how much you have used and what that cost us. It does not store what you say or write. You can delete these records in Settings. A few traces stay for a while, as described below.
 - No ads, no trackers, and we do not sell your information.
 
 ## What Is Stored On Your Phone
@@ -129,13 +129,13 @@ A journal can hold things about your health, beliefs, politics, relationships or
 
 The app looks for signs that somebody may be in danger. Your phone does this by itself with a list of words, also when talking and memory are off. When they are on, OpenAI's AI looks as well. If the danger seems clear, the AI stops and your phone shows whom to call. If it is not sure, your phone shows these numbers too, and in a conversation the AI asks whether you are safe.
 
-This is done by a computer and it can miss things. There is no person listening who could send help, we do not tell anybody, and our server does not store that it happened. Voice Of Self is not an emergency service.
+This is done by a computer and it can miss things. There is no person listening who could send help, we do not alert anybody, and our server does not store that it happened. Voice Of Self is not an emergency service.
 
 ## Turning AI Off, Erasing, And Your Rights
 
 - **Turn AI off** in Settings, under "AI usage", at any time, also without a connection. From then on none of your words are sent. What was sent before may stay with OpenAI for up to 30 days, in rare cases longer, as described above.
 - **"Erase everything"** in Settings deletes your journal, everything your companion remembers and your settings on this phone, also the files of an earlier version. Your random ID stays on the phone, normally also when you delete the app, so that a plan you paid for still works. Erasing does not delete the records on our server and at RevenueCat, and it does not cancel a subscription.
-- **"Delete your ID and records"** in Settings does that. Our server deletes your ID and everything under it right away, except for what the table above says. In Google's backups it can stay for up to 180 days. At RevenueCat we delete it within a month. It turns AI off and leaves your journal on the phone. **It does not cancel a subscription.** If you turn AI on again, the phone gets a new ID, and you can restore your plan in the app. Apple's record of your purchase and its mark for the free conversation stay with Apple.
+- **"Delete your ID and records"** in Settings deletes those records. Our server deletes your ID and everything under it right away, with the exceptions in the table above. In Google's backups it can stay for up to 180 days. At RevenueCat we delete it within a month. It turns AI off and leaves your journal on the phone. **It does not cancel a subscription.** If you turn AI on again, the phone gets a new ID, and you can restore your plan in the app. Apple's record of your purchase and its mark for the free conversation stay with Apple.
 - **To see those records**, or to have them deleted when you no longer have the app, write to `voiceofselfapp@gmail.com` and add "Your ID" from Settings. Without it we cannot find them. If you deleted the app, install it again on the same phone: "Your ID" is normally still there. Please do not send journal entries.
 - **What OpenAI holds** for its check for misuse we cannot delete by ourselves. It is normally deleted after up to 30 days. If you want it deleted sooner, write to us with "Your ID". We will ask OpenAI, but cannot promise that it works.
 - **You have the right** to see your data, to have it corrected or deleted, to get a copy and take it to another service, to limit or object to its use, and to take back your consent. Taking it back does not change what was allowed before.
