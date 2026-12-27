@@ -41,7 +41,7 @@ Kaksi asiaa toimii toisin. Aiemman version tiedostoissa ei ole tätä salausta, 
 
 **Emme nauhoita ääntäsi, eikä puhelimesi säilytä ääntä.** Puhe muutetaan tekstiksi, ja teksti tallennetaan merkinnäksesi. Alempana kerrotaan, mitä OpenAI voi säilyttää.
 
-**Muistutukset** luodaan puhelimessasi. Muistutus kertoo, mistä olet puhunut, vain jos sallit sen. **Lukitulla näytöllä** puhelimesi näyttää, että keskustelu on käynnissä. Kun toinen sovellus on etualalla, päiväkirjasi on peitetty avoimien sovellusten näkymässä.
+**Muistutukset** luodaan puhelimessasi. Muistutus kertoo, mistä olet puhunut, vain jos sallit sen. Jotkin muistutukset tervehtivät sinua etunimelläsi, jos olet antanut sen. **Lukitulla näytöllä** puhelimesi näyttää, että keskustelu on käynnissä. Kun toinen sovellus on etualalla, päiväkirjasi on peitetty avoimien sovellusten näkymässä.
 
 ## Mitä lähetetään, kun puhuminen ja muisti ovat päällä
 

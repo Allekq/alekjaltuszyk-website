@@ -103,7 +103,7 @@ export const legalDocuments = {
   },
   voiceOfSelf2Privacy: {
     version: "2.0.0",
-    effectiveDate: "2026-12-27",
+    effectiveDate: "2026-12-28",
     path: "/apps/VoiceOfSelf2/privacy-policy/",
     sourcePath: "src/content/legal/voice-of-self-2-privacy-policy.md",
   },

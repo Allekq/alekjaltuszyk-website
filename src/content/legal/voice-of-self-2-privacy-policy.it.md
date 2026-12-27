@@ -41,7 +41,7 @@ Due cose funzionano in modo diverso. I file di una versione precedente non hanno
 
 **Non registriamo la tua voce e il tuo telefono non conserva l'audio.** La voce diventa testo e il testo viene salvato come tua annotazione. Più avanti descriviamo che cosa può conservare OpenAI.
 
-**I promemoria** vengono creati sul tuo telefono. Un promemoria dice di che cosa hai parlato solo se lo permetti. **Nella schermata di blocco** il telefono mostra che è in corso una conversazione. Mentre un'altra app è in primo piano, il tuo diario è coperto nella schermata delle app aperte.
+**I promemoria** vengono creati sul tuo telefono. Un promemoria dice di che cosa hai parlato solo se lo permetti. Alcuni promemoria ti salutano per nome, se lo hai inserito. **Nella schermata di blocco** il telefono mostra che è in corso una conversazione. Mentre un'altra app è in primo piano, il tuo diario è coperto nella schermata delle app aperte.
 
 ## Che cosa viene inviato quando le conversazioni e la memoria sono attive
 

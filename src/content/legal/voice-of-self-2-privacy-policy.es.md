@@ -41,7 +41,7 @@ Hay dos cosas que son diferentes. Los archivos de una versión anterior no tiene
 
 **No grabamos tu voz, y tu teléfono no conserva el sonido.** Se convierte en texto, y el texto se guarda como tu entrada. Más abajo se explica lo que puede conservar OpenAI.
 
-**Los recordatorios** se crean en tu teléfono. Un recordatorio solo dice de qué hablaste si tú lo permites. **En la pantalla de bloqueo**, tu teléfono muestra que hay una conversación en curso. Mientras tienes otra app delante, tu diario aparece tapado en el selector de apps.
+**Los recordatorios** se crean en tu teléfono. Un recordatorio solo dice de qué hablaste si tú lo permites. Algunos recordatorios te saludan por tu nombre de pila, si lo pusiste. **En la pantalla de bloqueo**, tu teléfono muestra que hay una conversación en curso. Mientras tienes otra app delante, tu diario aparece tapado en el selector de apps.
 
 ## Qué se envía cuando las conversaciones y la memoria están activadas
 

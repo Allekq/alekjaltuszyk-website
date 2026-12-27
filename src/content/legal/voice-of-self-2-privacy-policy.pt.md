@@ -41,7 +41,7 @@ Há duas exceções. Os ficheiros de uma versão anterior não têm esta encript
 
 **Não gravamos a sua voz, e o seu telemóvel não guarda o som.** O som é convertido em texto, e o texto é guardado como a sua entrada. O que a OpenAI pode guardar está descrito abaixo.
 
-**Os lembretes** são criados no seu telemóvel. Só se der autorização é que um lembrete diz sobre o que conversou. **No ecrã bloqueado**, o telemóvel mostra que há uma conversa a decorrer. Quando outra aplicação está à frente, o seu diário fica tapado na lista de aplicações abertas.
+**Os lembretes** são criados no seu telemóvel. Só se der autorização é que um lembrete diz sobre o que conversou. Alguns lembretes trazem uma saudação com o seu primeiro nome, se o indicou. **No ecrã bloqueado**, o telemóvel mostra que há uma conversa a decorrer. Quando outra aplicação está à frente, o seu diário fica tapado na lista de aplicações abertas.
 
 ## O que é enviado quando as conversas e a memória estão ligadas
 

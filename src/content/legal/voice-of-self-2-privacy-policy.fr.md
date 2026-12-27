@@ -41,7 +41,7 @@ Deux choses sont différentes. Les fichiers d’une version antérieure n’ont 
 
 **Nous n’enregistrons pas votre voix, et votre téléphone ne garde pas le son.** Votre voix devient du texte, et ce texte est enregistré comme votre entrée. Ce qu’OpenAI peut conserver est décrit plus bas.
 
-**Les rappels** sont créés sur votre téléphone. Un rappel ne dit de quoi vous avez parlé que si vous l’autorisez. **Sur l’écran verrouillé**, votre téléphone montre qu’une conversation est en cours. Quand une autre application est au premier plan, votre journal est masqué dans la vue des applications ouvertes.
+**Les rappels** sont créés sur votre téléphone. Un rappel ne dit de quoi vous avez parlé que si vous l’autorisez. Certains rappels vous saluent par votre prénom, si vous l’avez indiqué. **Sur l’écran verrouillé**, votre téléphone montre qu’une conversation est en cours. Quand une autre application est au premier plan, votre journal est masqué dans la vue des applications ouvertes.
 
 ## Ce qui est envoyé quand les conversations et la mémoire sont activées
 
