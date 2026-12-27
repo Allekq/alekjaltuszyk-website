@@ -27,7 +27,7 @@ With a plan you can talk with your companion regularly. Your companion also read
 
 | Plan | Price in the United States | Talking |
 | --- | --- | --- |
-| Companion Pro, by the month | $9.99 a month | 20 minutes for every day with the light voice, and 3 more with the natural voice, which come first |
+| Companion Pro, by the month | $12.99 a month | 20 minutes for every day with the light voice, and 4 more with the natural voice, which come first |
 | Companion Pro, by the week | $3.99 a week | The same as by the month |
 | Companion Light, only where the app offers it | $4.99 a month | 10 minutes for every day with the light voice. The natural voice is not included |
 
