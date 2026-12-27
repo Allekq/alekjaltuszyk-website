@@ -29,7 +29,7 @@ With a plan you can talk with your companion regularly. Your companion also read
 
 | Plan | Talking |
 | --- | --- |
-| Companion Pro, by the month | 20 minutes for every day with the light voice, and 4 more with the natural voice, which come first |
+| Companion Pro, by the month | 20 minutes for every day with the light voice, and 3 more with the natural voice, which come first |
 | Companion Pro, by the week | The same as by the month |
 | Companion Light, only where the app offers it, by the month | 10 minutes for every day with the light voice. The natural voice is not included |
 

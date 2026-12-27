@@ -109,7 +109,7 @@ export const legalDocuments = {
   },
   voiceOfSelf2Terms: {
     version: "2.0.0",
-    effectiveDate: "2026-12-27",
+    effectiveDate: "2026-12-28",
     path: "/apps/VoiceOfSelf2/terms-of-service/",
     sourcePath: "src/content/legal/voice-of-self-2-terms-of-service.md",
   },
