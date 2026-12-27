@@ -19,6 +19,7 @@ interface Props {
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
   faviconHref?: string;
   faviconType?: string;
+  lang?: string;
 }
 
 const {
@@ -28,6 +29,7 @@ const {
   structuredData,
   faviconHref,
   faviconType = "image/png",
+  lang = "en",
 } = Astro.props as Props;
 const pageTitle = Astro.props.title ?? frontmatter?.title ?? siteConfig.homeTitle;
 const description =
@@ -84,7 +86,7 @@ const resolvedStructuredData = [
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
