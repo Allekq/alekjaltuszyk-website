@@ -1,6 +1,6 @@
 # Code Workroom IDE — Privacy Policy
 
-Version 1.4.0 · Effective 18 November 2026
+Version 1.5.0 · Effective 28 December 2026
 
 ## 1. Operator and scope
 
@@ -42,6 +42,8 @@ Earlier versions may start with Ask turned off and use a separate review screen.
 
 Separately, choosing Generate in the Git commit composer asks the local model to suggest a commit summary from a bounded excerpt of the selected or staged changes and file paths. This action does not require either the automatic-suggestions setting or Ask Apple Intelligence to be enabled. Review generated text before using it. Each model request uses a new local session without a retained model conversation or model tools. The app has no remote AI fallback and does not upload this context to a developer-operated AI service. System model downloads and Apple's platform services are governed by Apple's settings and policies.
 
+Where the law requires apps to check age, the app asks Apple's Declared Age Range service for an age range. This applies on iOS and iPadOS 26.2 or later. The app checks when you open the workspace, and again if you choose Check Age Range in Editor & Completion. Apple determines whether a check is required from your Apple Account and region, and may show its own screen or notify you when a range is shared. In those places, the app uses the range only to decide whether Ask Apple Intelligence is available, which requires an age of 13 or older. The app does not receive your date of birth. It keeps the result in memory until it closes, does not save it and does not send it to the developer. If no range is shared, Ask stays off there and the rest of the app works as usual.
+
 Code Workroom IDE is free to download and includes free learning materials. Optional additional learning content may be offered as one-time in-app purchases. Apple handles the App Store account, checkout and payment under its own terms and privacy practices: https://www.apple.com/legal/privacy/data/en/app-store/.
 
 The app uses StoreKit to obtain product information when purchase screens are opened or refreshed, check current entitlements at startup and when active, and listen for transaction updates. If you request a purchase or Restore Purchases, it uses Apple's corresponding StoreKit flow; restoration can require App Store authentication. On the device, the app verifies signed transaction information and processes product and transaction identifiers, product type, and revocation or expiry information where provided, to grant or remove access. The app does not send receipts, transaction records, your source or lesson progress to a developer purchase server. It has no separate app purchase account and does not receive payment-card details. Apple's purchase records are separate from your local app data and are not erased by deleting a project or uninstalling the app. A refund or revoked entitlement can remove access to purchased content without deleting saved exercise progress.
@@ -54,7 +56,7 @@ Support information is used to answer your request, investigate the issue, preve
 
 ## 7. Purposes, legal grounds and retention
 
-Where data-protection law requires a legal basis, requested app and support services are provided on the basis of performing a contract or taking requested pre-contractual steps where applicable. Necessary security, service operation and ordinary correspondence may rely on legitimate interests in providing and protecting the service. Legal obligations apply where records must be retained by law. Optional consent, when legally required for a particular purpose, must be obtained separately; accepting terms or acknowledging this notice does not provide it.
+Where data-protection law requires a legal basis, requested app and support services are provided on the basis of performing a contract or taking requested pre-contractual steps where applicable. Necessary security, service operation and ordinary correspondence may rely on legitimate interests in providing and protecting the service. Legal obligations apply where the law requires records to be retained or age to be checked. Optional consent, when legally required for a particular purpose, must be obtained separately; accepting terms or acknowledging this notice does not provide it.
 
 Local data remains until removed through the app or device controls, subject to bounded history/recovery storage and your backup settings. Deleted-item recovery can retain content after an initial deletion; use the relevant permanent-delete controls when desired. If physical cleanup fails, the app can keep a pending cleanup record and retry; logical removal is not a guarantee of immediate physical erasure. Separate Git history, exports, device backups and other copies may retain earlier content. Uninstalling the app does not remove exported copies, remote repositories, provider records or necessarily Keychain credentials. Policy receipts remain in app-owned local storage unless that app data is removed. The app retains up to 100 acceptance records; saving further records removes the oldest ones.
 
