@@ -8,7 +8,9 @@ Voice Of Self is made by Aleksander Jałtuszyk, an individual developer in Polan
 - Telephone: `+48 73 2099027`
 - Letters: `Aleksander Jałtuszyk, Skrytka Pocztowa 59, UP Warszawa 93, 02-800, Warszawa`
 
-Your licence to use the app is Apple's standard [Licensed Application End User License Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/). These terms are about the service and come on top. If you do not agree with them, please do not use the app.
+Your licence to use the app is Apple's standard [Licensed Application End User License Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/). These terms are about the service and come on top. If the two say different things, what is better for you counts. If you do not agree with these terms, please do not use the app.
+
+The app, the voice, these terms and our support are in English.
 
 ## Who Can Use It
 
@@ -25,15 +27,15 @@ You must be 18 or older. The app is for your own personal use.
 
 With a plan you can talk with your companion regularly. Your companion also reads what you write, remembers what you tell it, and saves milestones and weekly summaries.
 
-| Plan | Price in the United States | Talking |
-| --- | --- | --- |
-| Companion Pro, by the month | $12.99 a month | 20 minutes for every day with the light voice, and 4 more with the natural voice, which come first |
-| Companion Pro, by the week | $3.99 a week | The same as by the month |
-| Companion Light, only where the app offers it | $4.99 a month | 10 minutes for every day with the light voice. The natural voice is not included |
+| Plan | Talking |
+| --- | --- |
+| Companion Pro, by the month | 20 minutes for every day with the light voice, and 4 more with the natural voice, which come first |
+| Companion Pro, by the week | The same as by the month |
+| Companion Light, only where the app offers it, by the month | 10 minutes for every day with the light voice. The natural voice is not included |
 
-The natural voice talks with you like on a phone call. With the light voice you take turns, and there is a short pause before each answer. Your companion speaks and understands English.
+The natural voice talks with you like on a phone call. With the light voice you take turns, and there is a short pause before each answer.
 
-The App Store shows the price for your country before you buy. It is the one that counts.
+The app and the App Store show the price for your country before you buy.
 
 **Limits.** These limits keep the price where it is:
 
@@ -49,15 +51,15 @@ The App Store shows the price for your country before you buy. It is the one tha
 
 Settings shows how much time to talk you have.
 
-**If something on our side keeps you from using what you paid for**, we fix it as soon as we can. All conversations together have a monthly limit on what the AI may cost. If it is ever reached, talking can pause for everybody until the first of the next month. If you lose a day or more, we make up for it: with extra days, or with your money back for the days you missed. Write to us, or ask Apple. This also counts when we have to pause talking for everybody, for example because a company we depend on is down or because more is used than we planned for. Your legal rights to a repair, a lower price or your money back stay as they are.
+**If something on our side keeps you from using what you paid for**, we fix it as soon as we can. If you lose time you paid for, we make up for it: with extra days, or with your money back for the time you missed. Write to us, or ask Apple. This also counts when talking stops for everybody, for example because a company we depend on is down. As protection against faults and misuse there is also a limit on what the AI may cost for all people together. We keep it well above what all plans need. If it stops you all the same, that is our fault and not yours. Your legal rights to a repair, a lower price or your money back stay as they are.
 
 ## Paying, Renewing And Cancelling
 
 - **Who sells the plan.** You buy it from Apple, and Apple charges your Apple account. In the European Union the seller is Apple Distribution International Ltd. in Ireland. We make the app and run the service.
 - **It renews.** A plan renews by itself for the same period at the same price until you cancel. There is no free trial.
-- **Cancelling.** Cancel at least 24 hours before the period ends, in the settings of your Apple account or through Settings in the app. You keep what you paid for until the end of the period. Deleting the app or erasing your journal does not cancel a plan.
+- **Cancelling.** Cancel at least 24 hours before the period ends, in the settings of your Apple account or through Settings in the app. You keep what you paid for until the end of the period. Deleting the app, your journal or your records does not cancel a plan.
 - **Changing the plan.** If you change from Light to Pro, or from a week to a month, the new plan starts right away and Apple credits what is left of the old one. It begins with its own minutes, and saved ones are not added. All other changes start with the next period.
-- **Changing your mind.** In the European Union you can withdraw from a first purchase within 14 days, without giving a reason. Go to your Apple account, Purchase History, choose the purchase and "Withdraw Transaction", or write to Apple. Apple's terms say when this right ends earlier.
+- **Changing your mind.** In the European Union and the United Kingdom you can withdraw within 14 days after you buy a plan, without giving a reason. Go to your Apple account, Purchase History, choose the purchase and "Withdraw Transaction", or write to Apple. You can also write to us, and we help you with it, also if Apple refuses. What the law of your country says counts.
 - **Refunds.** Ask Apple at reportaproblem.apple.com. If Apple gives you your money back, the plan ends. These terms do not limit any right to a refund that the law gives you.
 - **Prices.** If we change a price, Apple tells you first and, where the law or Apple's rules ask for it, needs your agreement.
 
@@ -81,18 +83,18 @@ There is no sign-in. The app uses a random ID, which Settings shows as "Your ID"
 - Using the app to break the law or to harm somebody
 - Recording other people without their agreement
 - Attacking the service, getting around its limits or safety checks, or using it with programs instead of by hand
-- Creating new installations or IDs to get more free conversations or minutes
+- Creating new installations or IDs to get more free conversations or minutes. You may delete your records in the app at any time
 - Copying the app or selling access to it, unless the law allows it. The app, its name and its pictures belong to us or to those who let us use them. The parts that others made are listed in Settings under "Licences"
 
 ## When We Change Or End Something
 
-**Changes to the app.** We may change the app and the service for these reasons: the law or Apple's rules ask for it, it makes the service safer, a company we depend on changes or ends something, or it makes the app better without taking away what you paid for. It never costs you extra. If a change makes a paid plan clearly worse, we tell you in the app or by email at least 30 days before. You can then end the plan within 30 days and get your money back for the time that is left. A new price or a smaller plan never counts for a period you have already paid for.
+**Changes to the app.** We may change the app and the service for these reasons: the law or Apple's rules ask for it, it makes the service safer, a company we depend on changes or ends something, or it makes the app better without taking away what you paid for. It never costs you extra. If a change makes a paid plan worse in more than a small way, we tell you at least 30 days before, in the app, in a text that you can save. You can then end the plan free of charge and get your money back for the time that is left. You have 30 days for that after our message or after the change, whichever is later. A new price or a smaller plan never counts for a period you have already paid for.
 
 **Ending access.** You can stop at any time. We may stop somebody's access if they seriously break these terms, put others in danger or try to get paid use without paying. We tell them why, and before we do it unless waiting would cause harm. If we end the service altogether, we tell you at least 30 days before. Whoever has paid gets their money back for the time that is left. Your journal stays on your phone, and you can export it.
 
-**Changes to these terms.** If we change these terms, we show you in the app what changes and why, at least 30 days before. If you don't agree, you can stop using the app and end your plan before then. We only change terms for the reasons named above.
+**Changes to these terms.** If we change these terms, we show you in the app what changes and why, at least 30 days before. If you don't agree, you can stop using the app, end your plan before then and get your money back for the time that is left. We only change terms for the reasons named above.
 
-**Another company.** We may hand the service over to another company only if your rights stay the same. We tell you first, and you can end the contract.
+**Another company.** We may hand your contract over to another company only if you agree. If you do not, you can end your plan and get your money back for the time that is left.
 
 ## If Something Is Wrong
 

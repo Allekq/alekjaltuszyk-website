@@ -18,7 +18,7 @@ Voice Of Self is made by Aleksander Jałtuszyk, an individual developer in Polan
 - OpenAI may keep your voice and your words for up to 30 days to check for misuse, and longer only if the law requires it or to prevent harm. In some cases, people at OpenAI, or at companies that help it, may look at them.
 - What your companion remembers is sent again when you talk or write, so its 30 days start again each time.
 - OpenAI does not train its AI models on them. It may use some of them to improve its checks for misuse.
-- Our server keeps a random ID, your plan, how much you have used and what that cost. It does not store what you say or write.
+- Our server keeps a random ID, your plan, how much you have used and what that cost. It does not store what you say or write. You can delete these records in Settings.
 - No ads, no trackers, and nobody sells your information.
 
 ## What Is Stored On Your Phone
@@ -26,7 +26,7 @@ Voice Of Self is made by Aleksander Jałtuszyk, an individual developer in Polan
 - Your entries, the text of your conversations, and entries you have not finished
 - What your companion remembers: people, plans and subjects you mentioned, milestones and weekly summaries
 - Which subjects seem painful, and whether a day was a hard one, so that your companion is careful with them. Your phone and OpenAI's AI work this out from what you say and write. It can say something about your health, so we treat it as sensitive
-- Whether the app once saw signs that you may be in danger
+- Whether the app once saw signs that you may be in danger, and on which day
 - Your first name, if you enter one
 - Your settings, your choice about AI, and the text you said yes to
 - What our server last answered about your plan
@@ -42,7 +42,8 @@ All of this is encrypted with a key that stays on your phone. It is not part of 
 - **While you talk with the natural voice**, the sound goes from your phone straight to OpenAI, and the answer comes back as a voice. This goes on when you lock the phone or open another app, until you end the conversation or nobody has spoken for a few minutes. Our server sets the conversation up and ends it. The text of what is said also goes through our server to OpenAI every few seconds, to look for signs that you may need help.
 - **With the light voice**, your phone turns what you say into text. The text goes through our server to OpenAI. The answer comes back as text, and your phone reads it aloud. The sound of your voice is not sent.
 - **When you only want to be listened to**, your phone writes down what you say. The finished text is then sent like a written entry.
-- **With a conversation** goes much of what your companion remembers, short summaries of your last entries and your last week, your own words from an entry of the same day that could not be read yet, some of your milestones, notes on what is painful, your first name if you entered one, your language, the date, and whether it is morning or evening.
+- **With a conversation** goes much of what your companion remembers, short summaries of your last entries and your last week, your own words from an entry of the same day that could not be read yet, some of your milestones, notes on what is painful, the names of things you asked it not to bring up, so that it leaves them alone, a note if something was very hard lately, your first name if you entered one, your language, the date, and whether it is morning or evening.
+- **The note that something was very hard** goes along so that your companion is gentle and does not ask about it. After signs that you may be in danger it says that you had a very hard time, for the day itself and two more. After other hard news it says that something hard happened, for up to ten days. It says no more than that, but it can say something about your health.
 - **After a conversation or a written entry**, the text goes through our server to OpenAI, with your first name if you entered one, most or all of what your companion remembers, also what it should not bring up, your latest milestones, and short summaries of earlier entries from about the last three months. OpenAI's AI suggests a summary, things to remember, questions for next time and milestones, which you can change or remove. It also says which subjects are painful right now.
 - **Once a week**, short summaries of that week's entries and its milestones are sent for the weekly summary.
 - **When you begin a plan**, up to 20 entries you wrote before are read once, so that your companion knows them.
@@ -72,23 +73,23 @@ If you do not want this, leave talking and memory off. You can still write.
 | OpenAI | Your voice with the natural voice, your text, memories, milestones and summaries, your first name if you entered one, a code made from your random ID, and, with the natural voice, your internet address | To answer you, to find what to remember, to look for signs that you may need help, and to check for misuse | Up to 30 days, in rare cases longer. See above | United States and other places where OpenAI works |
 | Google Firebase | Runs our server. Your text passes through and is not stored. Your random ID, plan and usage are stored | To run the app, to keep to the limits of your plan, and to keep out misuse | See the next table | Our database is in the European Union. Your random ID is made and checked in the United States. Google may also work elsewhere |
 | Apple | Your purchase, checks that the app is genuine, and the check for the free conversation | Payment, security, one free conversation for each device | Under Apple's own policy | Depends on Apple |
-| RevenueCat | Your random ID, your purchase, an ID that Apple gives your phone for our apps only, and technical details such as app version and country | To know whether you have a plan | As long as the purchase record is needed, or until you ask us to delete it | United States |
+| RevenueCat | Your random ID, your purchase, an ID that Apple gives your phone for our apps only, and technical details such as app version and country | To know whether you have a plan | Until you delete your records in the app or ask us to. We then delete it there within a month | United States |
 | Google Mail | What you write to us by email | To answer you | Until it is no longer needed | Depends on Google |
 
 Each of these companies also sees your internet address when your phone connects to it, as with everything on the internet. Google keeps the addresses used to make your random ID for a few weeks.
 
-OpenAI, Google and RevenueCat work for us under data processing agreements. They may use your information only for what this policy describes and have to protect it as well as this policy says. We chose them, so we stay responsible to you. We share information with others only if the law requires it, to protect somebody's safety or our rights, or if the app is passed on to another owner, who then has to keep to this policy.
+OpenAI, Google and RevenueCat work for us under data processing agreements. They may use your information only for what this policy describes and have to protect it as well as this policy says. We chose them, so we stay responsible to you. We share information with others only if the law requires it, to protect somebody's safety or our rights, or if you have agreed that another company takes over, which then has to keep to this policy.
 
 ## What Our Server Keeps
 
 | What | How long |
 | --- | --- |
-| A random ID for this phone. In the app it is called "Your ID". It is made when you turn on talking and memory or open the page with the prices | Until you ask us to delete it |
-| Your plan as RevenueCat reports it: which one, when you bought it, the number of the purchase, until when it runs, and whether it was cancelled, refunded or not paid | Until you ask us to delete it |
-| How many minutes you talked and how much AI you used, in total | Until you ask us to delete it |
-| How much of a plan has been used | 70 days after it was last used |
-| For each conversation and each request to the AI: the time, what it was for, which AI, how long or how much, and what it cost | 35 days |
-| Minutes that we gave you by hand, with a short note | Until you ask us to delete them, or we remove them |
+| A random ID for this phone. In the app it is called "Your ID". It is made when you turn on talking and memory or open the page with the prices | Until you delete it in the app. That it was deleted is noted for about two months, so that nothing is written under it again |
+| Your plan as RevenueCat reports it: which one, when you bought it, the number of the purchase, until when it runs, and whether it was cancelled, refunded or not paid | Until you delete it in the app |
+| How many minutes you talked and how much AI you used, in total | Until you delete it in the app |
+| How much of a plan has been used, under the number of the purchase | 70 days after it was last used. If you delete your records, your ID is taken out, and the rest stays for that time, so that nobody can start their minutes again |
+| For each conversation and each request to the AI: the time, what it was for, which AI, how long or how much, and what it cost | 35 days, or until you delete it in the app |
+| Minutes that we gave you by hand, with a short note | Until you delete them in the app, or we remove them |
 | Technical records of the server, such as errors, without your words | Usually 30 days |
 
 None of this contains what you said or wrote. It is linked to your random ID, so it is still personal data.
@@ -126,7 +127,8 @@ This is done by a computer and it can miss things. There is no person listening 
 
 - **Turn AI off** in Settings, under "AI usage", at any time, also without a connection. From then on none of your words are sent. What was sent before may stay with OpenAI for up to 30 days, in rare cases longer, as described above.
 - **"Erase everything"** in Settings deletes your journal, everything your companion remembers and your settings on this phone, also the files of an earlier version. Your random ID stays on the phone, normally also when you delete the app, so that a plan you paid for still works. Erasing does not delete the records on our server and at RevenueCat, and it does not cancel a subscription.
-- **To see or delete those records**, write to `voiceofselfapp@gmail.com` and add "Your ID" from Settings. Without it we cannot find them. Please do not send journal entries.
+- **"Delete your ID and records"** in Settings does that. Our server deletes your ID and everything under it right away, except for what the table above says. At RevenueCat we delete it within a month. It turns AI off and leaves your journal on the phone. **It does not cancel a subscription.** If you turn AI on again, the phone gets a new ID, and you can restore your plan in the app. Apple's record of your purchase and its mark for the free conversation stay with Apple.
+- **To see those records**, or to have them deleted when you no longer have the app, write to `voiceofselfapp@gmail.com` and add "Your ID" from Settings. Without it we cannot find them. Please do not send journal entries.
 - **What OpenAI holds** for its check for misuse we cannot delete by ourselves. It is normally deleted after up to 30 days. If you want it deleted sooner, write to us with "Your ID". We will ask OpenAI, but cannot promise that it works.
 - **You have the right** to see your data, to have it corrected or deleted, to get a copy, to limit or object to its use, and to take back your consent. Taking it back does not change what was allowed before.
 - **We answer** within a month. If you are unhappy with how we handle your information, tell us at the same address. We confirm that we have your complaint within 30 days and tell you what came of it.
