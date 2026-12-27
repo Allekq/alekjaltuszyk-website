@@ -68,7 +68,9 @@ What a Book Unlock gives you: access to that book, including its branches, endin
 
 What it does not give you: access to any other book, access to future books, any subscription benefit, or any right to download or keep the audio outside the app.
 
-**On Android, reinstalling the app can lose your unlocks.** The identifier that ties purchases to your installation lives in app storage on Android and is generally removed when you uninstall. If books look locked after a reinstall or on a new device, open **Settings** and tap **Restore purchases**. That reattaches purchases made with the same Google account. On iOS the identifier is stored in the system Keychain and normally survives a reinstall, but **Restore purchases** works there too. Restoring requires that you use the same store account you bought with.
+**On Android, reinstalling the app can lose your unlocks.** The identifier that ties purchases to your installation lives in app storage on Android and is generally removed when you uninstall. On iOS the identifier is stored in the system Keychain and normally survives a reinstall on the same device, but it may not reach a new one.
+
+If something looks locked after a reinstall or on a new device, open **Settings** and tap **Restore purchases**, using the same store account you bought with. That brings back an active subscription. **It may not bring back Book Unlocks**, because the stores do not reliably report one-time purchases of this kind again. So keep your Support ID from Settings. If a book you bought stays locked, write to `audiochoicesaudiobooks@gmail.com` with that ID or, if you no longer have it, with your store receipt. You paid for that book, and we will help you get it back.
 
 ## 7. All Access: Auto-Renewing Subscription
 
@@ -102,7 +104,7 @@ Nothing in these terms limits any mandatory consumer rights or any right to a re
 
 Purchases are made through Apple or Google. Their checkout, terms and policies, together with applicable law, govern cancellation, withdrawal and refund rights for those purchases.
 
-**About the right to withdraw.** Distance purchases generally carry a 14-day withdrawal right in the EU, the EEA and the UK, subject to the law and contract that apply. For paid digital content supplied without a physical medium, loss of that right requires the conditions in applicable law to be satisfied, including prior express agreement to immediate supply, acknowledgement of the loss of the right, and any required confirmation. Starting a download, accepting these terms or opening the app alone does not supply those conditions. Rules for an ongoing digital service can differ from rules for a content download. Consult the checkout and purchase confirmation for your particular store and transaction; we do not assume that every storefront uses the same seller or obtains the same agreement. Section 8 links to store refund routes, and you may also contact us about statutory remedies.
+**About the right to withdraw.** Distance purchases generally carry a 14-day withdrawal right in the EU, the EEA and the UK, subject to the law and contract that apply. For paid digital content supplied without a physical medium, loss of that right requires the conditions in applicable law to be satisfied, including prior express agreement to immediate supply, acknowledgement of the loss of the right, and any required confirmation. Starting a download, accepting these terms or opening the app alone does not supply those conditions. Rules for an ongoing digital service can differ from rules for a content download. Consult the checkout and purchase confirmation for your particular store and transaction; we do not assume that every storefront uses the same seller or obtains the same agreement. **To withdraw from a purchase,** use the store's route in section 8, or tell us at `audiochoicesaudiobooks@gmail.com` that you withdraw, and we will help you complete it. You may also contact us about statutory remedies.
 
 None of that limits your rights when something is wrong with a book rather than simply unwanted. Nothing in these terms limits any mandatory rights that apply to you, including rights concerning content that is faulty, unavailable or not as described. See section 15.
 
@@ -112,7 +114,7 @@ You can give each book a rating from one to five stars. Ratings are optional.
 
 - **One rating per book, per installation.** Submitting again replaces your previous rating for that book rather than adding a new one.
 - **Ratings are numbers only.** There is no comment field, no review text and no username anywhere in the app. Do not attempt to encode personal information, contact details or messages into a rating — there is nothing to encode it in.
-- **Your rating may be shown publicly in aggregate.** Individual ratings are stored against your anonymous installation identifier, but what other listeners see is only the per-book average and the number of ratings. Your individual rating is never displayed to anyone else, and is not attributed to you.
+- **Your rating may be shown publicly in aggregate.** Individual ratings are stored against your anonymous installation identifier, but what other listeners see is only the per-book average and the number of ratings. Nobody is shown who gave a rating. While a book has a single rating, the average equals that rating.
 - **Rating requires access and listening.** You can rate a book once you have access to it — because it is free, or through All Access, an outright purchase, or a free unlock — and have listened far enough into it to have made a few choices. How far is enforced on our server, and the app tells you when you are not there yet. Where your access did not come from a payment, ratings also open a short time after this installation first reaches our server, which is what stops ratings being manufactured on fresh installations.
 - **Books in testing take no ratings.** A book the app labels as in testing is finished enough to hear but not yet released, and it collects no star ratings until it is. This is a rule about the book's status, applied the same way to every book in testing and to every listener; it is never switched on or off for a particular book. The app does not show you a star row on such a book, and the server refuses a rating for one. You can still write to the Developer about it from the book's own page, whatever you think of it.
 - **Do not manipulate ratings.** Submitting ratings through automated means, or across multiple installations, to influence a book's average is a breach of these terms, and such ratings may be removed.
@@ -169,7 +171,7 @@ If a book you bought outright is removed from the catalogue, we will make reason
 
 **If we change All Access itself** — beyond what is needed to keep it working — in a way that negatively affects your access to it or your use of it, we will tell you a reasonable time in advance, on a durable medium, and you may end the subscription free of charge within 30 days of being told or of the change taking effect, whichever is later.
 
-We do not guarantee uninterrupted availability. The app needs an internet connection to fetch books, verify entitlements and refresh the catalogue; sections already downloaded continue to play offline.
+We do not guarantee uninterrupted availability. The app needs an internet connection to fetch books, verify entitlements and refresh the catalogue; sections already downloaded continue to play offline. Books you hear only through All Access need a connection at least once every two weeks, so that the app can see that the subscription is still active.
 
 If the service were to be discontinued altogether, reasonable advance notice would be given in the app and on these pages where practical.
 
@@ -200,11 +202,11 @@ If you are a consumer, your applicable statutory rights and remedies apply witho
 
 ## 17. Changes To These Terms
 
-We may update these terms, and the Privacy Policy, as the app changes, as the law changes, or as our business practices change. **We will not change them silently or without notice.**
+We may update these terms, and the Privacy Policy, when the app's features, the law, the stores' rules or our service providers change. **We will not change them silently or without notice.**
 
 The version and effective date appear at the top of each document and in the hosted legal manifest at [https://alekjaltuszyk.xyz/apps/AudioBookChoices/legal-manifest.json](https://alekjaltuszyk.xyz/apps/AudioBookChoices/legal-manifest.json).
 
-Required notices and agreement accompany material changes. Up to version 1.3.6, the app knows only the documents it was built with, so a change on this website does not make it ask you again. Later versions check online, and if a document has changed, they ask you to read and accept the new one. Without a connection they go on using the copy they have. Refusal does not remove accrued purchase or consumer rights. Clarifications without a substantive change may keep the same version number and appear in the public revision history; later versions ask about those as well.
+Required notices and agreement accompany material changes. Up to version 1.3.6, the app knows only the documents it was built with, so a change on this website does not make it ask you again. Later versions check online, and if a document has changed, they ask you to read and accept the new one. Without a connection they go on using the copy they have. While you are online they do not open until you accept it. If you do not want to accept it, write to us at `audiochoicesaudiobooks@gmail.com`: refusing does not take away your rights in what you already bought, including any right to a refund the law gives you. Clarifications without a substantive change may keep the same version number and appear in the public revision history; later versions ask about those as well.
 
 Changes that are materially adverse to you are not applied retroactively to purchases you already made.
 
