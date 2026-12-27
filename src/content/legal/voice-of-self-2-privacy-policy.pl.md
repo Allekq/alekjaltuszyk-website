@@ -41,7 +41,7 @@ Dwie rzeczy działają inaczej. Pliki wcześniejszej wersji nie mają tego szyfr
 
 **Nie nagrywamy Twojego głosu, a Twój telefon nie zachowuje dźwięku.** Głos zamienia się w tekst, a tekst jest zapisywany jako Twój wpis. Co może przechowywać OpenAI, opisujemy niżej.
 
-**Przypomnienia** powstają na Twoim telefonie. Przypomnienie mówi, o czym była rozmowa, tylko jeśli na to pozwolisz. **Na ekranie blokady** telefon pokazuje, że trwa rozmowa. Gdy na wierzchu jest inna aplikacja, Twój dziennik jest zasłonięty na liście otwartych aplikacji.
+**Przypomnienia** powstają na Twoim telefonie. Przypomnienie mówi, o czym była rozmowa, tylko jeśli na to pozwolisz. Niektóre przypomnienia witają Cię po imieniu, jeśli je podasz. **Na ekranie blokady** telefon pokazuje, że trwa rozmowa. Gdy na wierzchu jest inna aplikacja, Twój dziennik jest zasłonięty na liście otwartych aplikacji.
 
 ## Co jest wysyłane, gdy rozmowy i pamięć są włączone
 

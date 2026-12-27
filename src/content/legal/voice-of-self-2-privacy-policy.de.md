@@ -41,7 +41,7 @@ Zwei Dinge sind anders. Dateien einer früheren Version haben diese Verschlüsse
 
 **Wir nehmen deine Stimme nicht auf, und dein Handy behält den Ton nicht.** Er wird zu Text, und der Text wird als dein Eintrag gespeichert. Was OpenAI aufbewahren kann, steht weiter unten.
 
-**Mitteilungen zur Erinnerung** entstehen auf deinem Handy. In einer solchen Mitteilung steht nur dann, worüber du gesprochen hast, wenn du das erlaubst. **Auf deinem Sperrbildschirm** zeigt dein Handy, dass ein Gespräch läuft. Wenn eine andere App im Vordergrund ist, ist dein Tagebuch im App-Umschalter verdeckt.
+**Mitteilungen zur Erinnerung** entstehen auf deinem Handy. In einer solchen Mitteilung steht nur dann, worüber du gesprochen hast, wenn du das erlaubst. Manche dieser Mitteilungen begrüßen dich mit deinem Vornamen, wenn du einen eingegeben hast. **Auf deinem Sperrbildschirm** zeigt dein Handy, dass ein Gespräch läuft. Wenn eine andere App im Vordergrund ist, ist dein Tagebuch im App-Umschalter verdeckt.
 
 ## Was gesendet wird, wenn Gespräche und Gedächtnis eingeschaltet sind
 

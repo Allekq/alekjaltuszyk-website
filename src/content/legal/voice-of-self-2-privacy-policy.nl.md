@@ -41,7 +41,7 @@ Twee dingen zijn anders. Bestanden van een eerdere versie hebben deze versleutel
 
 **Wij nemen je stem niet op, en je telefoon bewaart het geluid niet.** Je stem wordt tekst, en die tekst wordt opgeslagen als je notitie. Wat OpenAI kan bewaren, staat hieronder.
 
-**Herinneringen** worden op je telefoon gemaakt. Een herinnering vermeldt alleen waar je over hebt gepraat als je dat toestaat. **Op je toegangsscherm** laat je telefoon zien dat er een gesprek bezig is. Als een andere app in beeld is, is je dagboek afgedekt in het overzicht van open apps.
+**Herinneringen** worden op je telefoon gemaakt. Een herinnering vermeldt alleen waar je over hebt gepraat als je dat toestaat. Sommige herinneringen begroeten je met je voornaam, als je die hebt ingevuld. **Op je toegangsscherm** laat je telefoon zien dat er een gesprek bezig is. Als een andere app in beeld is, is je dagboek afgedekt in het overzicht van open apps.
 
 ## Wat er wordt verstuurd als gesprekken en geheugen aanstaan
 

@@ -41,7 +41,7 @@ Två saker är annorlunda. Filer från en tidigare version har inte den här kry
 
 **Vi spelar inte in din röst, och din telefon sparar inte ljudet.** Det blir text, och texten sparas som ditt inlägg. Vad OpenAI kan behålla beskriver vi nedan.
 
-**Påminnelser** skapas på din telefon. En påminnelse säger bara vad du har pratat om ifall du tillåter det. **På låsskärmen** visar telefonen att ett samtal pågår. När en annan app ligger framför är din dagbok dold i appväxlaren.
+**Påminnelser** skapas på din telefon. En påminnelse säger bara vad du har pratat om ifall du tillåter det. Vissa påminnelser hälsar på dig med ditt förnamn, om du har angett det. **På låsskärmen** visar telefonen att ett samtal pågår. När en annan app ligger framför är din dagbok dold i appväxlaren.
 
 ## Vad som skickas när samtal och minne är påslagna
 

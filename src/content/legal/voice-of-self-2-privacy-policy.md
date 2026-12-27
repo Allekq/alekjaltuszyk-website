@@ -39,7 +39,7 @@ Two things are different. Files of an earlier version do not have this encryptio
 
 **We do not record your voice, and your phone does not keep the sound.** It becomes text, and the text is saved as your entry. What OpenAI may keep is described below.
 
-**Reminders** are made on your phone. A reminder only says what you talked about if you allow that. **On your lock screen**, your phone shows that a conversation is running. While another app is in front, your journal is covered in the app switcher.
+**Reminders** are made on your phone. A reminder only says what you talked about if you allow that. Some reminders greet you with your first name, if you entered one. **On your lock screen**, your phone shows that a conversation is running. While another app is in front, your journal is covered in the app switcher.
 
 ## What Is Sent When Talking And Memory Are On
 
