@@ -48,8 +48,8 @@ export const legalDocuments = {
     sourcePath: "src/content/legal/code-workroom-terms-of-use.md",
   },
   logicGatesPrivacy: {
-    version: "1.2.0",
-    effectiveDate: "2026-11-12",
+    version: "1.3.0",
+    effectiveDate: "2026-12-28",
     path: "/apps/LogicGates/privacy-policy/",
     sourcePath: "src/content/legal/logic-gates-privacy-policy.md",
   },
