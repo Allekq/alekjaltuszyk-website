@@ -41,6 +41,7 @@ The app and the App Store show the price for your country before you buy.
 
 - Every day of your plan brings 20 minutes to talk with Companion Pro, or 10 with Companion Light. A day begins at midnight UTC. What you do not use is saved, up to 60 minutes with Companion Pro and 30 with Companion Light. Beyond that nothing is added until you talk again. A new plan begins with all of these minutes.
 - With Companion Pro, what you do not use of the natural voice is saved too, up to 15 minutes. When it is used up, the conversation goes on with the light voice. You can also choose the light voice from the start, in Settings.
+- With Companion Pro, you can also use the time of the natural voice for the light one. Each natural minute is then worth 10 minutes with the light voice, so whoever only uses the light voice has 50 minutes for every day. This happens by itself when the light voice's own minutes are used up.
 - One conversation usually lasts up to about 8 minutes, and you can start another.
 - If you subscribe to Companion Pro for the first time, your first conversations may have some extra minutes with the natural voice. The app tells you how many.
 - We may give you extra minutes, once or for some time. They are a gift and not part of your plan, and we may stop giving them.
