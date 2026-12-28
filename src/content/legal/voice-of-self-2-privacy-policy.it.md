@@ -14,7 +14,7 @@ L'app è in inglese. Per questo riportiamo i nomi dei pulsanti e delle pagine co
 
 ## In breve
 
-- Voice Of Self è un diario con cui puoi parlare. La voce con cui parli, il tuo companion (compagno di conversazione), è un'intelligenza artificiale (AI) e non una persona.
+- Voice Of Self è un diario con cui puoi parlare. La voce con cui dialoghi, il tuo companion (compagno di conversazione), è un'intelligenza artificiale (AI) e non una persona.
 - Non c'è un account: nessun indirizzo e-mail, nessuna password, nessun accesso da fare.
 - Il tuo diario è salvato sul tuo telefono, in forma cifrata. Noi non ne abbiamo una copia.
 - Le conversazioni e la memoria usano l'AI. Restano disattivate finché non le attivi tu. Senza di esse l'app è un diario scritto e nessuna delle tue parole viene inviata.
@@ -49,7 +49,7 @@ Due cose funzionano in modo diverso. I file di una versione precedente non hanno
 - **Con la voce leggera** («Light voice»), il tuo telefono trasforma in testo ciò che dici. Il testo va a OpenAI passando per il nostro server. La risposta torna come testo e il tuo telefono la legge ad alta voce. L'audio della tua voce non viene inviato.
 - **Quando vuoi soltanto che ti si ascolti** («Just listen»), il tuo telefono trascrive ciò che dici. Il testo finito viene poi inviato come un'annotazione scritta.
 - **Con una conversazione** vengono inviati gran parte di ciò che il tuo companion ricorda, brevi riepiloghi delle tue ultime annotazioni e della tua ultima settimana, le tue stesse parole prese da un'annotazione dello stesso giorno che non è stato ancora possibile leggere, alcuni dei tuoi momenti importanti, appunti su ciò che è doloroso, i nomi delle cose che gli hai chiesto di non tirare fuori, perché il companion le lasci stare, un'indicazione se di recente qualcosa è stato molto difficile, il tuo nome se lo hai inserito, la tua lingua, la data e se è mattina o sera.
-- **L'indicazione che qualcosa è stato molto difficile** viene inviata perché il tuo companion sia delicato e non faccia domande al riguardo. Dopo segnali del fatto che potresti essere in pericolo, dice che hai passato un momento molto difficile. In questo caso viene inviata quel giorno e nei due successivi. Dopo altre notizie difficili dice che è successo qualcosa di difficile e viene inviata per un massimo di dieci giorni. Non dice altro, ma già questo può rivelare qualcosa sulla tua salute.
+- **L'indicazione che qualcosa è stato molto difficile** viene inviata perché il tuo companion sia delicato e non faccia domande al riguardo. Dopo segnali del fatto che potresti essere in pericolo, dice che hai passato un momento molto difficile. In questo caso viene inviata quel giorno e nei due successivi. Dopo altre notizie difficili dice che è successo qualcosa di difficile e viene inviata quel giorno e per un massimo di altri dieci giorni. Non dice altro, ma già questo può rivelare qualcosa sulla tua salute.
 - **Dopo una conversazione o un'annotazione scritta**, il testo va a OpenAI passando per il nostro server, insieme al tuo nome se lo hai inserito, alla maggior parte o alla totalità di ciò che il tuo companion ricorda, compreso ciò che non deve tirare fuori, ai tuoi momenti importanti più recenti e a brevi riepiloghi di annotazioni precedenti, all'incirca degli ultimi tre mesi. L'AI di OpenAI propone un riepilogo, cose da ricordare, domande per la prossima volta e momenti importanti, che puoi modificare o eliminare. Dice anche quali argomenti sono dolorosi in questo momento.
 - **Una volta alla settimana** vengono inviati brevi riepiloghi delle annotazioni di quella settimana e i suoi momenti importanti, per creare il riepilogo settimanale.
 - **Quando inizi un piano**, fino a 20 annotazioni che hai scritto in precedenza vengono inviate una sola volta a OpenAI, perché il tuo companion le conosca.
@@ -92,9 +92,9 @@ OpenAI, Google (per Firebase) e RevenueCat lavorano per noi in base ad accordi s
 | --- | --- |
 | Un ID casuale per questo telefono. Nell'app si chiama «Your ID» (il tuo ID). Viene creato quando attivi le conversazioni e la memoria o apri la pagina con i prezzi | Finché non lo elimini nell'app. Il fatto che sia stato eliminato resta annotato per circa due mesi, perché non venga più scritto nulla sotto quell'ID |
 | Il tuo piano, così come lo comunica RevenueCat: quale, quando lo hai acquistato, il numero dell'acquisto, fino a quando dura e se è stato disdetto, rimborsato o non pagato | Finché non lo elimini nell'app |
-| Quanti minuti hai parlato e quanta AI hai usato, in totale | Finché non lo elimini nell'app |
+| Quanti minuti hai parlato e quanta AI hai usato, in totale, se hai già parlato almeno una volta e se la conversazione gratuita è stata usata | Finché non lo elimini nell'app |
 | Quanto di un piano è stato usato, registrato con il numero dell'acquisto | 70 giorni dopo l'ultimo utilizzo. Se elimini i tuoi dati registrati, il tuo ID viene tolto e il resto rimane per quel periodo, perché nessuno possa far ripartire da capo i propri minuti |
-| Per ogni conversazione e ogni richiesta all'AI: quando è avvenuta, a che cosa serviva, quale AI, quanto è durata o quanta AI ha usato e quanto è costata | 35 giorni, o finché non lo elimini nell'app |
+| Per ogni conversazione e ogni richiesta all'AI: quando è avvenuta, a che cosa serviva, quale AI, quanto è durata o quanta AI ha usato, quanto è costata e il numero che OpenAI assegna a una conversazione con la voce naturale | 35 giorni, o finché non lo elimini nell'app |
 | I minuti che ti abbiamo dato manualmente, con una breve nota | Finché non li elimini nell'app o non li togliamo noi |
 | Allarmi quando qualcosa sul nostro server si guasta. Dicono che cosa si è guastato, senza ID, senza indirizzo IP e senza nessuna delle tue parole | 30 giorni |
 
@@ -106,7 +106,7 @@ Niente di tutto questo contiene ciò che hai detto o scritto. A parte gli allarm
 
 ## La conversazione gratuita
 
-Ogni dispositivo ha diritto a una conversazione gratuita. Perché resti una sola, il nostro server chiede ad Apple se questo dispositivo l'ha già avuta. Per questo il tuo telefono invia un token monouso dopo che hai installato l'app e attivato le conversazioni e la memoria, e uno nuovo quando inizia la conversazione gratuita. Se hai un piano, non usiamo il token. Non lo salviamo mai. Apple conserva per il dispositivo un contrassegno che dice solo sì o no. Non ci dice chi sei e resta quando elimini l'app.
+Ogni dispositivo può avere una conversazione gratuita prima del tuo primo piano, finché possiamo offrirla. Perché resti una sola, il nostro server chiede ad Apple se questo dispositivo l'ha già avuta. Per questo il tuo telefono invia un token monouso dopo che hai installato l'app e attivato le conversazioni e la memoria, e uno nuovo quando inizia la conversazione gratuita. Se hai un piano, non usiamo il token. Non lo salviamo mai. Apple conserva per il dispositivo un contrassegno che dice solo sì o no. Non ci dice chi sei e resta quando elimini l'app.
 
 ## Acquisti
 
@@ -127,9 +127,9 @@ Non hai l'obbligo di fornirci nessuno di questi dati. Senza l'AI puoi comunque s
 
 Un diario può contenere cose che riguardano la tua salute, le tue convinzioni, le tue idee politiche, le tue relazioni o la tua sessualità. Se attivi le conversazioni e la memoria e parli di queste cose, vengono inviate come descritto sopra. Ti preghiamo di pensarci bene prima di condividere dettagli sensibili su altre persone.
 
-## Se potresti essere in pericolo
+## Se è possibile che tu sia in pericolo
 
-L'app cerca segnali del fatto che qualcuno potrebbe essere in pericolo. Il tuo telefono lo fa da solo con un elenco di parole, anche quando le conversazioni e la memoria sono disattivate. Quando sono attive, li cerca anche l'AI di OpenAI. Se il pericolo sembra evidente, l'AI si ferma e il tuo telefono mostra chi chiamare. Se non è certo, il tuo telefono mostra comunque questi numeri e, in una conversazione, l'AI ti chiede se sei al sicuro.
+L'app cerca segnali del fatto che qualcuno potrebbe essere in pericolo. Il tuo telefono lo fa da solo con un elenco di parole, anche quando le conversazioni e la memoria sono disattivate. L'elenco comprende solo inglese, polacco, tedesco, spagnolo e francese. Quando le conversazioni e la memoria sono attive, anche l'AI di OpenAI cerca questi segnali. Se il pericolo sembra evidente, l'AI si ferma e il tuo telefono mostra chi chiamare. Se non è certo, il tuo telefono mostra comunque questi numeri e, in una conversazione, l'AI ti chiede se sei al sicuro.
 
 Lo fa un computer, e può non accorgersi di qualcosa. Non c'è nessuna persona in ascolto che possa mandare aiuto, non avvisiamo nessuno e il nostro server non salva il fatto che sia successo. Voice Of Self non è un servizio di emergenza.
 
@@ -164,4 +164,4 @@ Voice Of Self 2 è per persone adulte, dai 18 anni in su. Se pensi che la usi un
 
 ## Modifiche a questa informativa
 
-La data e la versione in alto dicono di quale testo si tratta. Se dovesse essere inviato, conservato o letto più di quanto hai accettato, l'app smette di inviare qualsiasi cosa e prima te lo chiede di nuovo.
+La data e la versione in alto dicono di quale testo si tratta. Se in futuro si dovrà inviare, conservare o leggere più di quanto hai accettato, l'app smette di inviare qualsiasi cosa e, prima di ricominciare, te lo chiede di nuovo.

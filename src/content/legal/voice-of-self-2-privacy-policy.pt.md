@@ -14,7 +14,7 @@ A aplicação em si está em inglês. Por isso, indicamos os nomes dos botões e
 
 ## Em resumo
 
-- A Voice Of Self é um diário com o qual pode conversar. A voz com que fala, o seu companheiro de conversa, é uma inteligência artificial (IA) e não uma pessoa.
+- A Voice Of Self é um diário com o qual pode conversar. A voz com que conversa, o seu companheiro de conversa, é uma inteligência artificial (IA) e não uma pessoa.
 - Não há conta: nem endereço de e-mail, nem palavra-passe, nem início de sessão.
 - O seu diário fica guardado no seu telemóvel, encriptado. Não temos nenhuma cópia dele.
 - As conversas e a memória usam IA. Estão desligadas até que as ligue. Sem elas, a aplicação é um diário escrito e nenhuma das suas palavras é enviada.
@@ -49,7 +49,7 @@ Há duas exceções. Os ficheiros de uma versão anterior não têm esta encript
 - **Com a voz leve** («Light voice»), o seu telemóvel converte em texto o que diz. O texto passa pelo nosso servidor para a OpenAI. A resposta volta em texto, e o seu telemóvel lê-a em voz alta. O som da sua voz não é enviado.
 - **Quando só quer desabafar** («Just listen», ou seja, só ouvir), o seu telemóvel escreve o que diz. Depois, o texto terminado é enviado como uma entrada escrita.
 - **Com uma conversa** seguem grande parte do que o seu companheiro de conversa recorda, resumos curtos das suas últimas entradas e da sua última semana, as suas próprias palavras de uma entrada do mesmo dia que ainda não foi possível ler, alguns dos seus momentos marcantes, notas sobre o que é doloroso, os nomes dos assuntos em que lhe pediu para não tocar, para que os deixe em paz, uma nota se algo foi muito difícil ultimamente, o seu primeiro nome, se o indicou, a sua língua, a data e se é de manhã ou à noite.
-- **A nota de que algo foi muito difícil** é enviada para que o seu companheiro de conversa tenha delicadeza e não pergunte por isso. Depois de sinais de que pode estar em perigo, a nota diz que passou por um momento muito difícil. Nesse caso, é enviada nesse dia e nos dois seguintes. Depois de outras notícias difíceis, diz que aconteceu algo difícil, e é enviada durante um máximo de dez dias. Não diz mais do que isso, mas até isso pode revelar algo sobre a sua saúde.
+- **A nota de que algo foi muito difícil** é enviada para que o seu companheiro de conversa tenha delicadeza e não pergunte por isso. Depois de sinais de que pode estar em perigo, a nota diz que passou por um momento muito difícil. Nesse caso, é enviada nesse dia e nos dois seguintes. Depois de outras notícias difíceis, diz que aconteceu algo difícil, e é enviada nesse dia e durante um máximo de mais dez dias. Não diz mais do que isso, mas até isso pode revelar algo sobre a sua saúde.
 - **Depois de uma conversa ou de uma entrada escrita**, o texto passa pelo nosso servidor para a OpenAI, com o seu primeiro nome, se o indicou, a maior parte ou a totalidade do que o seu companheiro de conversa recorda, incluindo os assuntos em que não deve tocar, os seus momentos marcantes mais recentes e resumos curtos de entradas anteriores, aproximadamente dos últimos três meses. A IA da OpenAI sugere um resumo, coisas a recordar, perguntas para a próxima vez e momentos marcantes, que pode alterar ou remover. Também diz que assuntos são dolorosos neste momento.
 - **Uma vez por semana**, são enviados resumos curtos das entradas dessa semana e os respetivos momentos marcantes, para fazer o resumo semanal.
 - **Quando começa um plano**, até 20 entradas que escreveu antes são enviadas à OpenAI uma única vez, para que o seu companheiro de conversa as conheça.
@@ -92,9 +92,9 @@ A OpenAI, a Google (no que respeita ao Firebase) e a RevenueCat trabalham para n
 | --- | --- |
 | Um identificador aleatório para este telemóvel. Na aplicação chama-se «Your ID» (o seu identificador). É criado quando liga as conversas e a memória ou abre a página com os preços | Até o apagar na aplicação. O facto de ter sido apagado fica anotado durante cerca de dois meses, para que nada volte a ser guardado com esse identificador |
 | O seu plano, tal como a RevenueCat o comunica: qual é, quando o comprou, o número da compra, até quando dura e se foi cancelado, reembolsado ou não pago | Até o apagar na aplicação |
-| Quantos minutos conversou e quanta IA usou, no total | Até o apagar na aplicação |
+| Quantos minutos conversou e quanta IA usou, no total, bem como se já conversou alguma vez e se a conversa gratuita foi usada | Até o apagar na aplicação |
 | Quanto de um plano foi usado, associado ao número da compra | 70 dias depois da última utilização. Se apagar os seus registos, o seu identificador é retirado e o resto fica durante esse tempo, para que ninguém possa voltar a ter os minutos desde o início |
-| Para cada conversa e cada pedido à IA: a hora, para que serviu, que IA foi usada, quanto durou ou que quantidade foi usada e quanto custou | 35 dias, ou até o apagar na aplicação |
+| Para cada conversa e cada pedido à IA: a hora, para que serviu, que IA foi usada, quanto durou ou que quantidade foi usada, quanto custou e o número que a OpenAI dá a uma conversa com a voz natural | 35 dias, ou até o apagar na aplicação |
 | Minutos que lhe demos manualmente, com uma nota curta | Até os apagar na aplicação, ou até nós os retirarmos |
 | Alarmes quando algo no nosso servidor avaria. Dizem o que avariou, sem identificador, sem endereço IP e sem nenhuma das suas palavras | 30 dias |
 
@@ -106,7 +106,7 @@ Nada disto contém o que disse ou escreveu. Mas, com exceção dos alarmes, tudo
 
 ## A conversa gratuita
 
-Cada dispositivo tem direito a uma conversa gratuita. Para que seja mesmo só uma, o nosso servidor pergunta à Apple se este dispositivo já a teve. Para isso, o seu telemóvel envia um código de utilização única (token) depois de a aplicação estar instalada e de as conversas e a memória estarem ligadas, e um novo quando a conversa gratuita começa. Se tiver um plano, não usamos esse código. Nunca o guardamos. A Apple guarda uma marca para o dispositivo que só diz sim ou não. Essa marca não nos revela a sua identidade e permanece quando apaga a aplicação.
+Cada dispositivo pode ter uma conversa gratuita antes do seu primeiro plano, enquanto a pudermos oferecer. Para que seja mesmo só uma, o nosso servidor pergunta à Apple se este dispositivo já a teve. Para isso, o seu telemóvel envia um código de utilização única (token) depois de a aplicação estar instalada e de as conversas e a memória estarem ligadas, e um novo quando a conversa gratuita começa. Se tiver um plano, não usamos esse código. Nunca o guardamos. A Apple guarda uma marca para o dispositivo que só diz sim ou não. Essa marca não nos revela a sua identidade e permanece quando apaga a aplicação.
 
 ## Compras
 
@@ -127,9 +127,9 @@ Não é obrigatório dar-nos nenhum destes dados. Sem a IA, pode escrever na mes
 
 Um diário pode conter informações sobre a sua saúde, convicções, opiniões políticas, relações ou sexualidade. Se ligar as conversas e a memória e falar desses assuntos, eles são enviados como descrito acima. Pense bem antes de partilhar pormenores sensíveis sobre outras pessoas.
 
-## Se puder estar em perigo
+## Caso possa estar em perigo
 
-A aplicação procura sinais de que alguém pode estar em perigo. O seu telemóvel fá-lo sozinho, com uma lista de palavras, mesmo quando as conversas e a memória estão desligadas. Quando estão ligadas, a IA da OpenAI também os procura. Se o perigo parecer claro, a IA detém-se e o seu telemóvel mostra a quem deve ligar. Se não houver certeza, o seu telemóvel também mostra esses números e, numa conversa, a IA pergunta se está em segurança.
+A aplicação procura sinais de que alguém pode estar em perigo. O seu telemóvel fá-lo sozinho, com uma lista de palavras, mesmo quando as conversas e a memória estão desligadas. A lista abrange apenas inglês, polaco, alemão, espanhol e francês. Quando as conversas e a memória estão ligadas, a IA da OpenAI também procura esses sinais. Se o perigo parecer claro, a IA detém-se e o seu telemóvel mostra a quem deve ligar. Se não houver certeza, o seu telemóvel também mostra esses números e, numa conversa, a IA pergunta se está em segurança.
 
 Isto é feito por um computador, que pode não detetar tudo. Não há ninguém a ouvir que possa enviar ajuda, não avisamos ninguém, e o nosso servidor não guarda registo de que isto aconteceu. A Voice Of Self não é um serviço de emergência.
 

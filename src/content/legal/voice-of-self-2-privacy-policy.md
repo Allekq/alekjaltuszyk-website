@@ -47,7 +47,7 @@ Two things are different. Files of an earlier version do not have this encryptio
 - **With the light voice**, your phone turns what you say into text. The text goes through our server to OpenAI. The answer comes back as text, and your phone reads it aloud. The sound of your voice is not sent.
 - **When you only want to be listened to**, your phone writes down what you say. The finished text is then sent like a written entry.
 - **With a conversation** goes much of what your companion remembers, short summaries of your last entries and your last week, your own words from an entry of the same day that could not be read yet, some of your milestones, notes on what is painful, the names of things you asked it not to bring up, so that it leaves them alone, a note if something was very hard lately, your first name if you entered one, your language, the date, and whether it is morning or evening.
-- **The note that something was very hard** goes along so that your companion is gentle and does not ask about it. After signs that you may be in danger it says that you had a very hard time. It is then sent on that day and the two after it. After other hard news it says that something hard happened, and is sent for up to ten days. It says no more than that, but even that can say something about your health.
+- **The note that something was very hard** goes along so that your companion is gentle and does not ask about it. After signs that you may be in danger it says that you had a very hard time. It is then sent on that day and the two after it. After other hard news it says that something hard happened, and is sent on that day and for up to ten days after it. It says no more than that, but even that can say something about your health.
 - **After a conversation or a written entry**, the text goes through our server to OpenAI, with your first name if you entered one, most or all of what your companion remembers, also what it should not bring up, your latest milestones, and short summaries of earlier entries from about the last three months. OpenAI's AI suggests a summary, things to remember, questions for next time and milestones, which you can change or remove. It also says which subjects are painful right now.
 - **Once a week**, short summaries of that week's entries and its milestones are sent for the weekly summary.
 - **When you begin a plan**, up to 20 entries you wrote before are sent to OpenAI once, so that your companion knows them.
@@ -90,9 +90,9 @@ OpenAI, Google (for Firebase) and RevenueCat work for us under data processing a
 | --- | --- |
 | A random ID for this phone. In the app it is called "Your ID". It is made when you turn on talking and memory or open the page with the prices | Until you delete it in the app. That it was deleted is noted for about two months, so that nothing is written under it again |
 | Your plan as RevenueCat reports it: which one, when you bought it, the number of the purchase, until when it runs, and whether it was cancelled, refunded or not paid | Until you delete it in the app |
-| How many minutes you talked and how much AI you used, in total | Until you delete it in the app |
+| How many minutes you talked and how much AI you used, in total, whether you have talked before, and whether the free conversation was used | Until you delete it in the app |
 | How much of a plan has been used, under the number of the purchase | 70 days after it was last used. If you delete your records, your ID is taken out, and the rest stays for that time, so that nobody can start their minutes again |
-| For each conversation and each request to the AI: the time, what it was for, which AI, how long or how much, and what it cost | 35 days, or until you delete it in the app |
+| For each conversation and each request to the AI: the time, what it was for, which AI, how long or how much, what it cost, and OpenAI's number for a conversation with the natural voice | 35 days, or until you delete it in the app |
 | Minutes that we gave you by hand, with a short note | Until you delete them in the app, or we remove them |
 | Alarms when something on our server breaks. They say what broke, with no ID, no internet address and none of your words | 30 days |
 
@@ -104,7 +104,7 @@ None of this contains what you said or wrote. Apart from the alarms it is linked
 
 ## The Free Conversation
 
-Every device gets one free conversation. So that it stays one, our server asks Apple whether this device has had it. For this your phone sends a one-time token after you installed the app and turned on talking and memory, and a new one when the free conversation starts. If you have a plan, we do not use the token. We never store it. Apple keeps a mark for the device that only says yes or no. It does not tell us who you are, and it stays when you delete the app.
+Every device can have one free conversation before your first plan, as long as we can offer it. So that it stays one, our server asks Apple whether this device has had it. For this your phone sends a one-time token after you installed the app and turned on talking and memory, and a new one when the free conversation starts. If you have a plan, we do not use the token. We never store it. Apple keeps a mark for the device that only says yes or no. It does not tell us who you are, and it stays when you delete the app.
 
 ## Purchases
 
@@ -127,7 +127,7 @@ A journal can hold things about your health, beliefs, politics, relationships or
 
 ## If You May Be In Danger
 
-The app looks for signs that somebody may be in danger. Your phone does this by itself with a list of words, also when talking and memory are off. When they are on, OpenAI's AI looks as well. If the danger seems clear, the AI stops and your phone shows whom to call. If it is not sure, your phone shows these numbers too, and in a conversation the AI asks whether you are safe.
+The app looks for signs that somebody may be in danger. Your phone does this by itself with a list of words, also when talking and memory are off. The list only covers English, Polish, German, Spanish and French. When talking and memory are on, OpenAI's AI looks as well. If the danger seems clear, the AI stops and your phone shows whom to call. If it is not sure, your phone shows these numbers too, and in a conversation the AI asks whether you are safe.
 
 This is done by a computer and it can miss things. There is no person listening who could send help, we do not alert anybody, and our server does not store that it happened. Voice Of Self is not an emergency service.
 

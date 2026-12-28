@@ -49,7 +49,7 @@ Kaksi asiaa toimii toisin. Aiemman version tiedostoissa ei ole tätä salausta, 
 - **Kevyen äänen kanssa** (”Light voice”) puhelimesi muuttaa puheesi tekstiksi. Teksti kulkee palvelimemme kautta OpenAI:lle. Vastaus tulee takaisin tekstinä, ja puhelimesi lukee sen ääneen. Puheesi ääntä ei lähetetä.
 - **Kun haluat vain, että sinua kuunnellaan** (”Just listen”), puhelimesi kirjoittaa muistiin, mitä sanot. Valmis teksti lähetetään sen jälkeen samalla tavalla kuin kirjoitettu merkintä.
 - **Keskustelun mukana** lähetetään suuri osa siitä, mitä juttukaverisi muistaa, lyhyet yhteenvedot viimeisimmistä merkinnöistäsi ja viime viikostasi, omat sanasi saman päivän merkinnästä, jota ei ole vielä pystytty lukemaan, osa merkkihetkistäsi, muistiinpanoja siitä, mikä on kipeää, niiden asioiden nimet, joita olet pyytänyt juttukaveriasi olemaan ottamatta puheeksi, jotta se jättää ne rauhaan, maininta, jos jokin on ollut viime aikoina hyvin raskasta, etunimesi, jos olet antanut sen, kielesi, päivämäärä ja se, onko aamu vai ilta.
-- **Maininta siitä, että jokin oli hyvin raskasta,** lähetetään mukana, jotta juttukaverisi on hienotunteinen eikä kysy siitä. Jos on havaittu merkkejä siitä, että saatat olla vaarassa, maininta kertoo, että sinulla on ollut hyvin vaikeaa. Silloin se lähetetään samana päivänä ja kahtena seuraavana. Muiden raskaiden uutisten jälkeen se kertoo, että jotain raskasta on tapahtunut, ja se lähetetään enintään kymmenen päivän ajan. Enempää se ei kerro, mutta jo se voi kertoa jotain terveydestäsi.
+- **Maininta siitä, että jokin oli hyvin raskasta,** lähetetään mukana, jotta juttukaverisi on hienotunteinen eikä kysy siitä. Jos on havaittu merkkejä siitä, että saatat olla vaarassa, maininta kertoo, että sinulla on ollut hyvin vaikeaa. Silloin se lähetetään samana päivänä ja kahtena seuraavana. Muiden raskaiden uutisten jälkeen se kertoo, että jotain raskasta on tapahtunut, ja se lähetetään samana päivänä ja enintään kymmenenä seuraavana päivänä. Enempää se ei kerro, mutta jo se voi kertoa jotain terveydestäsi.
 - **Keskustelun tai kirjoitetun merkinnän jälkeen** teksti kulkee palvelimemme kautta OpenAI:lle. Mukana lähetetään etunimesi, jos olet antanut sen, joko suurin osa juttukaverisi muistamista asioista tai ne kaikki, myös ne, joita sen ei pidä ottaa puheeksi, viimeisimmät merkkihetkesi ja lyhyet yhteenvedot aiemmista merkinnöistä suunnilleen kolmen viime kuukauden ajalta. OpenAI:n tekoäly ehdottaa yhteenvetoa, muistettavia asioita, kysymyksiä ensi kertaa varten ja merkkihetkiä, joita voit muuttaa tai poistaa. Se kertoo myös, mitkä aiheet ovat juuri nyt kipeitä.
 - **Kerran viikossa** lähetetään lyhyet yhteenvedot kyseisen viikon merkinnöistä ja viikon merkkihetket viikon yhteenvetoa varten.
 - **Kun aloitat tilauksen**, enintään 20 aiemmin kirjoittamaasi merkintää lähetetään kerran OpenAI:lle, jotta juttukaverisi tuntee ne.
@@ -92,9 +92,9 @@ OpenAI, Google (Firebasen osalta) ja RevenueCat työskentelevät meille henkilö
 | --- | --- |
 | Tämän puhelimen satunnainen tunniste. Sovelluksessa sen nimi on ”Your ID” (tunnisteesi). Se luodaan, kun otat puhumisen ja muistin käyttöön tai avaat hintasivun | Kunnes poistat sen sovelluksessa. Tieto sen poistamisesta säilyy noin kaksi kuukautta, jotta sen alle ei kirjoiteta enää mitään |
 | Tilauksesi sellaisena kuin RevenueCat ilmoittaa sen: mikä tilaus, milloin ostit sen, ostoksen numero, mihin asti se on voimassa ja onko se peruutettu, hyvitetty tai maksamatta | Kunnes poistat sen sovelluksessa |
-| Kuinka monta minuuttia olet puhunut ja kuinka paljon olet käyttänyt tekoälyä, yhteensä | Kunnes poistat sen sovelluksessa |
+| Kuinka monta minuuttia olet puhunut ja kuinka paljon olet käyttänyt tekoälyä, yhteensä, sekä oletko puhunut aiemmin ja onko ilmainen keskustelu käytetty | Kunnes poistat sen sovelluksessa |
 | Kuinka paljon tilauksesta on käytetty, ostoksen numeron alla | 70 päivää viimeisestä käytöstä. Jos poistat tietosi, tunnisteesi poistetaan tästä ja loput säilyvät tämän ajan, jotta kukaan ei voi aloittaa minuuttejaan alusta |
-| Jokaisesta keskustelusta ja jokaisesta tekoälylle lähetetystä pyynnöstä: aika, tarkoitus, mikä tekoäly, kuinka kauan tai kuinka paljon ja mitä se maksoi | 35 päivää tai kunnes poistat sen sovelluksessa |
+| Jokaisesta keskustelusta ja jokaisesta tekoälylle lähetetystä pyynnöstä: aika, tarkoitus, mikä tekoäly, kuinka kauan tai kuinka paljon, mitä se maksoi ja numero, jonka OpenAI antaa luonnollisen äänen kanssa käydylle keskustelulle | 35 päivää tai kunnes poistat sen sovelluksessa |
 | Minuutit, jotka olemme antaneet sinulle käsin, ja lyhyt muistiinpano | Kunnes poistat ne sovelluksessa tai me poistamme ne |
 | Hälytykset, kun jokin palvelimellamme menee rikki. Ne kertovat, mikä meni rikki, ilman tunnistetta, ilman IP-osoitetta ja ilman mitään sanojasi | 30 päivää |
 
@@ -106,7 +106,7 @@ Mikään näistä ei sisällä sitä, mitä olet sanonut tai kirjoittanut. Häly
 
 ## Ilmainen keskustelu
 
-Jokainen laite saa yhden ilmaisen keskustelun. Jotta niitä olisi vain yksi, palvelimemme kysyy Applelta, onko tämä laite jo käyttänyt sen. Tätä varten puhelimesi lähettää kertakäyttöisen tunnuksen (token), kun olet asentanut sovelluksen ja ottanut puhumisen ja muistin käyttöön, ja uuden, kun ilmainen keskustelu alkaa. Jos sinulla on tilaus, emme käytä tunnusta. Emme koskaan tallenna sitä. Apple säilyttää laitteesta merkin, joka kertoo vain kyllä tai ei. Se ei kerro meille, kuka olet, ja se säilyy, kun poistat sovelluksen.
+Jokainen laite voi saada yhden ilmaisen keskustelun ennen ensimmäistä tilaustasi, niin kauan kuin voimme tarjota sen. Jotta niitä olisi vain yksi, palvelimemme kysyy Applelta, onko tämä laite jo käyttänyt sen. Tätä varten puhelimesi lähettää kertakäyttöisen tunnuksen (token), kun olet asentanut sovelluksen ja ottanut puhumisen ja muistin käyttöön, ja uuden, kun ilmainen keskustelu alkaa. Jos sinulla on tilaus, emme käytä tunnusta. Emme koskaan tallenna sitä. Apple säilyttää laitteesta merkin, joka kertoo vain kyllä tai ei. Se ei kerro meille, kuka olet, ja se säilyy, kun poistat sovelluksen.
 
 ## Ostokset
 
@@ -129,7 +129,7 @@ Päiväkirjassa voi olla asioita terveydestäsi, vakaumuksestasi, poliittisista 
 
 ## Jos saatat olla vaarassa
 
-Sovellus etsii merkkejä siitä, että joku saattaa olla vaarassa. Puhelimesi tekee tämän itse sanaluettelon avulla, myös silloin, kun puhuminen ja muisti ovat pois päältä. Kun ne ovat päällä, myös OpenAI:n tekoäly etsii merkkejä. Jos vaara vaikuttaa selvältä, tekoäly lopettaa ja puhelimesi näyttää, kenelle soittaa. Jos asia ei ole varma, puhelimesi näyttää nämä numerot silloinkin, ja keskustelussa tekoäly kysyy, oletko turvassa.
+Sovellus etsii merkkejä siitä, että joku saattaa olla vaarassa. Puhelimesi tekee tämän itse sanaluettelon avulla, myös silloin, kun puhuminen ja muisti ovat pois päältä. Luettelo kattaa vain englannin, puolan, saksan, espanjan ja ranskan. Kun puhuminen ja muisti ovat päällä, myös OpenAI:n tekoäly etsii merkkejä. Jos vaara vaikuttaa selvältä, tekoäly lopettaa ja puhelimesi näyttää, kenelle soittaa. Jos asia ei ole varma, puhelimesi näyttää nämä numerot silloinkin, ja keskustelussa tekoäly kysyy, oletko turvassa.
 
 Tämän tekee tietokone, ja siltä voi jäädä asioita huomaamatta. Kuuntelemassa ei ole ihmistä, joka voisi lähettää apua, emme hälytä ketään, eikä palvelimemme tallenna tietoa siitä, että näin tapahtui. Voice Of Self ei ole hätäpalvelu.
 

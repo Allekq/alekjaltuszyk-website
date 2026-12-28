@@ -49,7 +49,7 @@ Zwei Dinge sind anders. Dateien einer früheren Version haben diese Verschlüsse
 - **Mit der einfachen Stimme** („Light voice“) wandelt dein Handy das, was du sagst, in Text um. Der Text geht über unseren Server an OpenAI. Die Antwort kommt als Text zurück, und dein Handy liest sie vor. Der Ton deiner Stimme wird nicht gesendet.
 - **Wenn du einfach nur erzählen möchtest** („Just listen“, also nur zuhören), schreibt dein Handy auf, was du sagst. Der fertige Text wird dann wie ein geschriebener Eintrag gesendet.
 - **Mit einem Gespräch** wird Folgendes mitgesendet: vieles von dem, was sich dein Begleiter merkt, kurze Zusammenfassungen deiner letzten Einträge und deiner letzten Woche, deine eigenen Worte aus einem Eintrag vom selben Tag, der noch nicht gelesen werden konnte, einige deiner Meilensteine, Notizen dazu, was schmerzhaft ist, die Namen der Dinge, die dein Begleiter auf deinen Wunsch nicht ansprechen soll, damit er sie ruhen lässt, ein Hinweis, wenn in letzter Zeit etwas sehr schwer war, dein Vorname, wenn du einen eingegeben hast, deine Sprache, das Datum und ob es Morgen oder Abend ist.
-- **Der Hinweis, dass etwas sehr schwer war**, wird mitgesendet, damit dein Begleiter behutsam ist und nicht danach fragt. Nach Anzeichen, dass du in Gefahr sein könntest, sagt er, dass du eine sehr schwere Zeit hattest. Er wird dann an diesem Tag und den zwei Tagen danach gesendet. Nach anderen schweren Nachrichten sagt er, dass etwas Schweres passiert ist, und wird bis zu zehn Tage lang gesendet. Mehr sagt er nicht, aber schon das kann etwas über deine Gesundheit aussagen.
+- **Der Hinweis, dass etwas sehr schwer war**, wird mitgesendet, damit dein Begleiter behutsam ist und nicht danach fragt. Nach Anzeichen, dass du in Gefahr sein könntest, sagt er, dass du eine sehr schwere Zeit hattest. Er wird dann an diesem Tag und den zwei Tagen danach gesendet. Nach anderen schweren Nachrichten sagt er, dass etwas Schweres passiert ist, und wird an diesem Tag und bis zu zehn Tage danach gesendet. Mehr sagt er nicht, aber schon das kann etwas über deine Gesundheit aussagen.
 - **Nach einem Gespräch oder einem geschriebenen Eintrag** geht der Text über unseren Server an OpenAI, zusammen mit deinem Vornamen, wenn du einen eingegeben hast, dem meisten oder allem, was sich dein Begleiter merkt, auch dem, was er nicht ansprechen soll, deinen neuesten Meilensteinen und kurzen Zusammenfassungen früherer Einträge aus etwa den letzten drei Monaten. Die KI von OpenAI schlägt eine Zusammenfassung, Dinge zum Merken, Fragen fürs nächste Mal und Meilensteine vor, die du ändern oder entfernen kannst. Sie sagt auch, welche Themen gerade schmerzhaft sind.
 - **Einmal pro Woche** werden kurze Zusammenfassungen der Einträge dieser Woche und ihre Meilensteine für den Wochenrückblick gesendet.
 - **Wenn du einen Tarif beginnst**, werden bis zu 20 Einträge, die du vorher geschrieben hast, einmal an OpenAI gesendet, damit dein Begleiter sie kennt.
@@ -92,9 +92,9 @@ OpenAI, Google (für Firebase) und RevenueCat arbeiten für uns auf Grundlage vo
 | --- | --- |
 | Eine zufällige ID für dieses Handy. In der App heißt sie „Your ID“ (deine ID). Sie wird erstellt, wenn du Gespräche und Gedächtnis einschaltest oder die Seite mit den Preisen öffnest | Bis du sie in der App löschst. Dass sie gelöscht wurde, bleibt etwa zwei Monate lang vermerkt, damit nichts mehr unter ihr gespeichert wird |
 | Deinen Tarif, wie RevenueCat ihn meldet: welcher es ist, wann du ihn gekauft hast, die Nummer des Kaufs, bis wann er läuft und ob er gekündigt, erstattet oder nicht bezahlt wurde | Bis du ihn in der App löschst |
-| Wie viele Minuten du gesprochen und wie viel KI du genutzt hast, insgesamt | Bis du es in der App löschst |
+| Wie viele Minuten du gesprochen und wie viel KI du genutzt hast, insgesamt, ob du schon einmal gesprochen hast und ob das kostenlose Gespräch genutzt wurde | Bis du es in der App löschst |
 | Wie viel von einem Tarif verbraucht ist, unter der Nummer des Kaufs | 70 Tage nach der letzten Nutzung. Wenn du deine Datensätze löschst, wird deine ID daraus entfernt, und der Rest bleibt für diese Zeit, damit niemand seine Minuten von vorn beginnen kann |
-| Zu jedem Gespräch und jeder Anfrage an die KI: die Zeit, wofür sie war, welche KI, wie lange oder wie viel und was es gekostet hat | 35 Tage oder bis du es in der App löschst |
+| Zu jedem Gespräch und jeder Anfrage an die KI: die Zeit, wofür sie war, welche KI, wie lange oder wie viel, was es gekostet hat und die Nummer, die OpenAI einem Gespräch mit der natürlichen Stimme gibt | 35 Tage oder bis du es in der App löschst |
 | Minuten, die wir dir von Hand gegeben haben, mit einer kurzen Notiz | Bis du sie in der App löschst oder wir sie entfernen |
 | Alarme, wenn auf unserem Server etwas kaputtgeht. Sie sagen, was kaputtgegangen ist, ohne ID, ohne IP-Adresse und ohne eines deiner Worte | 30 Tage |
 
@@ -106,7 +106,7 @@ Nichts davon enthält, was du gesagt oder geschrieben hast. Bis auf die Alarme i
 
 ## Das kostenlose Gespräch
 
-Jedes Gerät bekommt ein kostenloses Gespräch. Damit es bei einem bleibt, fragt unser Server Apple, ob dieses Gerät es schon hatte. Dafür sendet dein Handy ein Einmal-Token, nachdem du die App installiert und Gespräche und Gedächtnis eingeschaltet hast, und ein neues, wenn das kostenlose Gespräch beginnt. Wenn du einen Tarif hast, verwenden wir das Token nicht. Wir speichern es nie. Apple bewahrt für das Gerät eine Markierung auf, die nur Ja oder Nein sagt. Sie verrät uns nicht, wer du bist, und sie bleibt, wenn du die App löschst.
+Jedes Gerät kann vor deinem ersten Tarif ein kostenloses Gespräch bekommen, solange wir es anbieten können. Damit es bei einem bleibt, fragt unser Server Apple, ob dieses Gerät es schon hatte. Dafür sendet dein Handy ein Einmal-Token, nachdem du die App installiert und Gespräche und Gedächtnis eingeschaltet hast, und ein neues, wenn das kostenlose Gespräch beginnt. Wenn du einen Tarif hast, verwenden wir das Token nicht. Wir speichern es nie. Apple bewahrt für das Gerät eine Markierung auf, die nur Ja oder Nein sagt. Sie verrät uns nicht, wer du bist, und sie bleibt, wenn du die App löschst.
 
 ## Käufe
 
@@ -129,7 +129,7 @@ In einem Tagebuch kann etwas über deine Gesundheit, deine Überzeugungen, deine
 
 ## Wenn du in Gefahr sein könntest
 
-Die App sucht nach Anzeichen, dass jemand in Gefahr sein könnte. Dein Handy macht das selbst mit einer Liste von Wörtern, auch wenn Gespräche und Gedächtnis ausgeschaltet sind. Wenn sie eingeschaltet sind, sucht auch die KI von OpenAI danach. Wenn die Gefahr eindeutig scheint, hört die KI auf, und dein Handy zeigt dir, wen du anrufen kannst. Wenn es nicht eindeutig ist, zeigt dein Handy diese Nummern auch, und in einem Gespräch fragt die KI, ob du in Sicherheit bist.
+Die App sucht nach Anzeichen, dass jemand in Gefahr sein könnte. Dein Handy macht das selbst mit einer Liste von Wörtern, auch wenn Gespräche und Gedächtnis ausgeschaltet sind. Die Liste umfasst nur Englisch, Polnisch, Deutsch, Spanisch und Französisch. Wenn Gespräche und Gedächtnis eingeschaltet sind, sucht auch die KI von OpenAI nach solchen Anzeichen. Wenn die Gefahr eindeutig scheint, hört die KI auf, und dein Handy zeigt dir, wen du anrufen kannst. Wenn es nicht eindeutig ist, zeigt dein Handy diese Nummern auch, und in einem Gespräch fragt die KI, ob du in Sicherheit bist.
 
 Das macht ein Computer, und er kann etwas übersehen. Es hört kein Mensch zu, der Hilfe schicken könnte, wir alarmieren niemanden, und unser Server speichert nicht, dass es passiert ist. Voice Of Self ist kein Notdienst.
 

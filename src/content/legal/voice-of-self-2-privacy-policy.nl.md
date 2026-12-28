@@ -49,7 +49,7 @@ Twee dingen zijn anders. Bestanden van een eerdere versie hebben deze versleutel
 - **Met de lichte stem** (“Light voice”) zet je telefoon wat je zegt om in tekst. Die tekst gaat via onze server naar OpenAI. Het antwoord komt terug als tekst, en je telefoon leest het voor. Het geluid van je stem wordt niet verstuurd.
 - **Als je alleen je verhaal kwijt wilt** (“Just listen”), schrijft je telefoon op wat je zegt. De voltooide tekst wordt daarna verstuurd zoals een geschreven notitie.
 - **Met een gesprek** gaat het volgende mee: veel van wat je metgezel onthoudt, korte samenvattingen van je laatste notities en je laatste week, je eigen woorden uit een notitie van dezelfde dag die nog niet kon worden gelezen, een deel van je mijlpalen, aantekeningen over wat pijnlijk is, de namen van dingen waarover je metgezel op jouw verzoek niet moet beginnen, zodat hij ze laat rusten, een melding als er kort geleden iets heel zwaar was, je voornaam als je die hebt ingevuld, je taal, de datum, en of het ochtend of avond is.
-- **De melding dat iets heel zwaar was** gaat mee zodat je metgezel voorzichtig is en er niet naar vraagt. Na signalen dat je misschien in gevaar bent, zegt die melding dat je het heel zwaar hebt gehad. Ze wordt dan op die dag en de twee dagen erna verstuurd. Na ander zwaar nieuws zegt ze dat er iets zwaars is gebeurd, en dan wordt ze maximaal tien dagen verstuurd. Meer dan dat zegt ze niet, maar zelfs dat kan iets zeggen over je gezondheid.
+- **De melding dat iets heel zwaar was** gaat mee zodat je metgezel voorzichtig is en er niet naar vraagt. Na signalen dat je misschien in gevaar bent, zegt die melding dat je het heel zwaar hebt gehad. Ze wordt dan op die dag en de twee dagen erna verstuurd. Na ander zwaar nieuws zegt ze dat er iets zwaars is gebeurd, en dan wordt ze op die dag en maximaal tien dagen erna verstuurd. Meer dan dat zegt ze niet, maar zelfs dat kan iets zeggen over je gezondheid.
 - **Na een gesprek of een geschreven notitie** gaat de tekst via onze server naar OpenAI, met je voornaam als je die hebt ingevuld, het meeste of alles van wat je metgezel onthoudt, ook waar hij niet over moet beginnen, je nieuwste mijlpalen, en korte samenvattingen van eerdere notities uit ongeveer de laatste drie maanden. De AI van OpenAI stelt een samenvatting voor, dingen om te onthouden, vragen voor de volgende keer en mijlpalen, die je kunt aanpassen of verwijderen. Ook zegt de AI welke onderwerpen op dit moment pijnlijk zijn.
 - **Eén keer per week** worden korte samenvattingen van de notities van die week en de mijlpalen ervan verstuurd voor het weekoverzicht.
 - **Als je een abonnement neemt**, worden maximaal 20 notities die je eerder hebt geschreven één keer naar OpenAI gestuurd, zodat je metgezel ze kent.
@@ -92,9 +92,9 @@ OpenAI, Google (voor Firebase) en RevenueCat werken voor ons op basis van verwer
 | --- | --- |
 | Een willekeurig ID voor deze telefoon. In de app heet het “Your ID” (je ID). Het wordt gemaakt als je gesprekken en geheugen aanzet of de pagina met de prijzen opent | Tot je het in de app verwijdert. Dat het is verwijderd, blijft ongeveer twee maanden genoteerd, zodat er niets meer onder wordt opgeslagen |
 | Je abonnement zoals RevenueCat het doorgeeft: welk abonnement, wanneer je het hebt gekocht, het nummer van de aankoop, tot wanneer het loopt, en of het is opgezegd, terugbetaald of niet betaald | Tot je het in de app verwijdert |
-| Hoeveel minuten je hebt gepraat en hoeveel AI je hebt gebruikt, in totaal | Tot je het in de app verwijdert |
+| Hoeveel minuten je hebt gepraat en hoeveel AI je hebt gebruikt, in totaal, of je al eens hebt gepraat en of het gratis gesprek is gebruikt | Tot je het in de app verwijdert |
 | Hoeveel van een abonnement is gebruikt, onder het nummer van de aankoop | 70 dagen na het laatste gebruik. Als je je ID en gegevens verwijdert, wordt je ID eruit gehaald en blijft de rest die tijd staan, zodat niemand opnieuw met alle minuten kan beginnen |
-| Voor elk gesprek en elk verzoek aan de AI: het tijdstip, waar het voor was, welke AI, hoelang of hoeveel, en wat het heeft gekost | 35 dagen, of tot je het in de app verwijdert |
+| Voor elk gesprek en elk verzoek aan de AI: het tijdstip, waar het voor was, welke AI, hoelang of hoeveel, wat het heeft gekost, en het nummer dat OpenAI aan een gesprek met de natuurlijke stem geeft | 35 dagen, of tot je het in de app verwijdert |
 | Minuten die we je handmatig hebben gegeven, met een korte toelichting | Tot je ze in de app verwijdert, of wij ze weghalen |
 | Alarmen als er iets op onze server kapotgaat. Ze zeggen wat er kapot is, zonder ID, zonder IP-adres en zonder ook maar één woord van je | 30 dagen |
 
@@ -106,7 +106,7 @@ In niets hiervan staat wat je hebt gezegd of geschreven. Op de alarmen na is all
 
 ## Het gratis gesprek
 
-Elk apparaat krijgt één gratis gesprek. Om te zorgen dat het bij één blijft, vraagt onze server aan Apple of dit apparaat het al heeft gehad. Daarvoor stuurt je telefoon een eenmalig token nadat je de app hebt geïnstalleerd en gesprekken en geheugen hebt aangezet, en een nieuw token als het gratis gesprek begint. Als je een abonnement hebt, gebruiken we het token niet. We slaan het nooit op. Apple bewaart voor het apparaat een markering die alleen ja of nee zegt. Die vertelt ons niet wie je bent, en blijft bestaan als je de app verwijdert.
+Elk apparaat kan vóór je eerste abonnement één gratis gesprek krijgen, zolang we het kunnen aanbieden. Om te zorgen dat het bij één blijft, vraagt onze server aan Apple of dit apparaat het al heeft gehad. Daarvoor stuurt je telefoon een eenmalig token nadat je de app hebt geïnstalleerd en gesprekken en geheugen hebt aangezet, en een nieuw token als het gratis gesprek begint. Als je een abonnement hebt, gebruiken we het token niet. We slaan het nooit op. Apple bewaart voor het apparaat een markering die alleen ja of nee zegt. Die vertelt ons niet wie je bent, en blijft bestaan als je de app verwijdert.
 
 ## Aankopen
 
@@ -129,7 +129,7 @@ In een dagboek kunnen dingen staan over je gezondheid, overtuigingen, politieke 
 
 ## Als je misschien in gevaar bent
 
-De app let op signalen dat iemand misschien in gevaar is. Je telefoon doet dit zelf met een lijst van woorden, ook als gesprekken en geheugen uitstaan. Als ze aanstaan, let ook de AI van OpenAI erop. Als het gevaar duidelijk lijkt, stopt de AI en toont je telefoon wie je kunt bellen. Als het niet zeker is, toont je telefoon deze nummers ook, en in een gesprek vraagt de AI of je veilig bent.
+De app let op signalen dat iemand misschien in gevaar is. Je telefoon doet dit zelf met een lijst van woorden, ook als gesprekken en geheugen uitstaan. De lijst bevat alleen Engels, Pools, Duits, Spaans en Frans. Als gesprekken en geheugen aanstaan, let ook de AI van OpenAI op zulke signalen. Als het gevaar duidelijk lijkt, stopt de AI en toont je telefoon wie je kunt bellen. Als het niet zeker is, toont je telefoon deze nummers ook, en in een gesprek vraagt de AI of je veilig bent.
 
 Dit doet een computer, en die kan dingen missen. Er luistert geen mens mee die hulp kan sturen, we waarschuwen niemand, en onze server slaat niet op dat het is gebeurd. Voice Of Self is geen hulpdienst.
 

@@ -49,7 +49,7 @@ Två saker är annorlunda. Filer från en tidigare version har inte den här kry
 - **Med den lätta rösten** (”Light voice”) gör din telefon om det du säger till text. Texten går via vår server till OpenAI. Svaret kommer tillbaka som text, och din telefon läser upp det. Ljudet av din röst skickas inte.
 - **När du bara vill prata av dig** (”Just listen”) skriver din telefon ner det du säger. Den färdiga texten skickas sedan på samma sätt som ett skrivet inlägg.
 - **Med ett samtal** skickas mycket av det din följeslagare minns, korta sammanfattningar av dina senaste inlägg och din senaste vecka, dina egna ord från ett inlägg från samma dag som ännu inte har kunnat läsas, några av dina milstolpar, anteckningar om vad som är smärtsamt, namnen på sådant som du har bett den att inte ta upp, så att den låter det vara, en uppgift om att något har varit mycket svårt, om det har varit så på sistone, ditt förnamn om du har angett det, ditt språk, datumet och om det är morgon eller kväll.
-- **Uppgiften om att något har varit mycket svårt** följer med för att din följeslagare ska vara varsam och inte fråga om det. Efter tecken på att du kan vara i fara säger den att du har haft det mycket svårt. Den skickas då den dagen och de två följande dagarna. Efter andra tunga besked säger den att något svårt har hänt, och skickas i upp till tio dagar. Den säger inte mer än så, men även det kan säga något om din hälsa.
+- **Uppgiften om att något har varit mycket svårt** följer med för att din följeslagare ska vara varsam och inte fråga om det. Efter tecken på att du kan vara i fara säger den att du har haft det mycket svårt. Den skickas då den dagen och de två följande dagarna. Efter andra tunga besked säger den att något svårt har hänt, och skickas den dagen och i upp till tio dagar därefter. Den säger inte mer än så, men även det kan säga något om din hälsa.
 - **Efter ett samtal eller ett skrivet inlägg** går texten via vår server till OpenAI, tillsammans med ditt förnamn om du har angett det, det mesta eller allt av det din följeslagare minns, även det den inte ska ta upp, dina senaste milstolpar och korta sammanfattningar av tidigare inlägg från ungefär de senaste tre månaderna. OpenAI:s AI föreslår en sammanfattning, saker att minnas, frågor till nästa gång och milstolpar, som du kan ändra eller ta bort. Den säger också vilka ämnen som är smärtsamma just nu.
 - **En gång i veckan** skickas korta sammanfattningar av veckans inlägg och veckans milstolpar för att skapa veckosammanfattningen.
 - **När du startar ett abonnemang** skickas upp till 20 av dina tidigare inlägg till OpenAI, en enda gång, så att din följeslagare känner till dem.
@@ -92,9 +92,9 @@ OpenAI, Google (för Firebase) och RevenueCat arbetar för oss enligt personuppg
 | --- | --- |
 | Ett slumpmässigt ID för den här telefonen. I appen heter det ”Your ID” (ditt ID). Det skapas när du slår på samtal och minne eller öppnar sidan med priserna | Tills du raderar det i appen. Att det har raderats finns antecknat i ungefär två månader, så att inget skrivs under det igen |
 | Ditt abonnemang så som RevenueCat rapporterar det: vilket det är, när du köpte det, köpets nummer, hur länge det gäller och om det har sagts upp, återbetalats eller inte betalats | Tills du raderar det i appen |
-| Hur många minuter du har pratat och hur mycket AI du har använt, totalt | Tills du raderar det i appen |
+| Hur många minuter du har pratat och hur mycket AI du har använt, totalt, samt om du har pratat tidigare och om det kostnadsfria samtalet har använts | Tills du raderar det i appen |
 | Hur mycket av ett abonnemang som har använts, under köpets nummer | 70 dagar efter att det senast användes. Om du raderar dina uppgifter på servern tas ditt ID bort härifrån, och resten finns kvar under den tiden, så att ingen kan börja om med sina minuter |
-| För varje samtal och varje förfrågan till AI:n: tidpunkten, vad det gällde, vilken AI, hur länge eller hur mycket och vad det kostade | 35 dagar, eller tills du raderar det i appen |
+| För varje samtal och varje förfrågan till AI:n: tidpunkten, vad det gällde, vilken AI, hur länge eller hur mycket, vad det kostade och det nummer som OpenAI ger ett samtal med den naturliga rösten | 35 dagar, eller tills du raderar det i appen |
 | Minuter som vi har gett dig manuellt, med en kort anteckning | Tills du raderar dem i appen eller vi tar bort dem |
 | Larm när något på vår server går sönder. De säger vad som gick sönder, utan ID, utan IP-adress och utan något av dina ord | 30 dagar |
 
@@ -106,7 +106,7 @@ Inget av detta innehåller det du har sagt eller skrivit. Bortsett från larmen 
 
 ## Det kostnadsfria samtalet
 
-Varje enhet får ett kostnadsfritt samtal. För att det ska förbli ett enda frågar vår server Apple om den här enheten redan har haft det. För detta skickar din telefon en engångstoken efter att du har installerat appen och slagit på samtal och minne, och en ny när det kostnadsfria samtalet börjar. Om du har ett abonnemang använder vi inte denna token. Vi sparar den aldrig. Apple behåller en markering för enheten som bara säger ja eller nej. Den talar inte om för oss vem du är, och den finns kvar när du raderar appen.
+Varje enhet kan få ett kostnadsfritt samtal före ditt första abonnemang, så länge vi kan erbjuda det. För att det ska förbli ett enda frågar vår server Apple om den här enheten redan har haft det. För detta skickar din telefon en engångstoken efter att du har installerat appen och slagit på samtal och minne, och en ny när det kostnadsfria samtalet börjar. Om du har ett abonnemang använder vi inte denna token. Vi sparar den aldrig. Apple behåller en markering för enheten som bara säger ja eller nej. Den talar inte om för oss vem du är, och den finns kvar när du raderar appen.
 
 ## Köp
 
@@ -129,7 +129,7 @@ En dagbok kan innehålla sådant som rör din hälsa, dina övertygelser, politi
 
 ## Om du kan vara i fara
 
-Appen letar efter tecken på att någon kan vara i fara. Din telefon gör det själv med hjälp av en lista med ord, även när samtal och minne är avstängda. När de är påslagna letar också OpenAI:s AI. Om faran verkar tydlig slutar AI:n svara, och din telefon visar vem du kan ringa. Om det är osäkert visar din telefon också de numren, och i ett samtal frågar AI:n om du är i säkerhet.
+Appen letar efter tecken på att någon kan vara i fara. Din telefon gör det själv med hjälp av en lista med ord, även när samtal och minne är avstängda. Listan omfattar bara engelska, polska, tyska, spanska och franska. När samtal och minne är påslagna letar också OpenAI:s AI efter sådana tecken. Om faran verkar tydlig slutar AI:n svara, och din telefon visar vem du kan ringa. Om det är osäkert visar din telefon också de numren, och i ett samtal frågar AI:n om du är i säkerhet.
 
 Det här görs av en dator, och den kan missa saker. Det finns ingen människa som lyssnar och kan skicka hjälp, vi larmar inte någon, och vår server sparar inte att det hände. Voice Of Self är ingen larmtjänst.
 

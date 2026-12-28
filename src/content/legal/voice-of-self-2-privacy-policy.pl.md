@@ -49,7 +49,7 @@ Dwie rzeczy działają inaczej. Pliki wcześniejszej wersji nie mają tego szyfr
 - **Przy lekkim głosie** („Light voice”) Twój telefon zamienia to, co mówisz, w tekst. Tekst przechodzi przez nasz serwer do OpenAI. Odpowiedź wraca jako tekst, a Twój telefon czyta ją na głos. Dźwięk Twojego głosu nie jest wysyłany.
 - **Gdy chcesz się tylko wygadać** („Just listen”), Twój telefon zapisuje to, co mówisz. Gotowy tekst jest potem wysyłany tak jak napisany wpis.
 - **Razem z rozmową** wysyłane są: duża część tego, co pamięta Twój towarzysz, krótkie podsumowania Twoich ostatnich wpisów i ostatniego tygodnia, Twoje własne słowa z wpisu z tego samego dnia, którego jeszcze nie udało się przeczytać, część Twoich ważnych chwil, notatki o tym, co bolesne, nazwy spraw, których towarzysz ma na Twoją prośbę nie poruszać, żeby zostawił je w spokoju, informacja, jeśli ostatnio coś było bardzo trudne, Twoje imię, jeśli je podasz, Twój język, data oraz to, czy jest rano, czy wieczór.
-- **Informacja, że coś było bardzo trudne**, jest wysyłana, żeby Twój towarzysz był delikatny i o to nie pytał. Po oznakach, że możesz być w niebezpieczeństwie, mówi ona, że masz za sobą bardzo trudny czas. Jest wtedy wysyłana tego samego dnia i przez dwa kolejne. Po innych trudnych wiadomościach mówi, że wydarzyło się coś trudnego, i jest wysyłana najwyżej przez dziesięć dni. Nie mówi nic więcej, ale już samo to może mówić coś o Twoim zdrowiu.
+- **Informacja, że coś było bardzo trudne**, jest wysyłana, żeby Twój towarzysz był delikatny i o to nie pytał. Po oznakach, że możesz być w niebezpieczeństwie, mówi ona, że masz za sobą bardzo trudny czas. Jest wtedy wysyłana tego samego dnia i przez dwa kolejne. Po innych trudnych wiadomościach mówi, że wydarzyło się coś trudnego, i jest wysyłana tego samego dnia i najwyżej przez dziesięć kolejnych. Nie mówi nic więcej, ale już samo to może mówić coś o Twoim zdrowiu.
 - **Po rozmowie lub napisanym wpisie** tekst przechodzi przez nasz serwer do OpenAI razem z Twoim imieniem, jeśli je podasz, większością lub całością tego, co pamięta Twój towarzysz, także tego, czego ma nie poruszać, Twoimi najnowszymi ważnymi chwilami i krótkimi podsumowaniami wcześniejszych wpisów z mniej więcej ostatnich trzech miesięcy. AI firmy OpenAI proponuje podsumowanie, rzeczy do zapamiętania, pytania na następny raz i ważne chwile. Możesz je zmienić lub usunąć. Mówi też, które tematy są teraz bolesne.
 - **Raz w tygodniu** wysyłane są krótkie podsumowania wpisów z tego tygodnia i jego ważne chwile, żeby powstało podsumowanie tygodnia.
 - **Gdy zaczynasz plan**, do 20 Twoich wcześniejszych wpisów jest raz wysyłanych do OpenAI, żeby Twój towarzysz je znał.
@@ -90,11 +90,11 @@ OpenAI, Google (w zakresie Firebase) i RevenueCat pracują dla nas na podstawie 
 
 | Co | Jak długo |
 | --- | --- |
-| Losowy identyfikator tego telefonu. W aplikacji nazywa się „Your ID”. Powstaje, gdy włączysz rozmowy i pamięć lub otworzysz stronę z cenami | Dopóki nie usuniesz go w aplikacji. Informację, że został usunięty, trzymamy około dwóch miesięcy, żeby nic nie zostało pod nim ponownie zapisane |
+| Losowy identyfikator tego telefonu. W aplikacji nazywa się „Your ID” (Twój identyfikator). Powstaje, gdy włączysz rozmowy i pamięć lub otworzysz stronę z cenami | Dopóki nie usuniesz go w aplikacji. Informację, że został usunięty, trzymamy około dwóch miesięcy, żeby nic nie zostało pod nim ponownie zapisane |
 | Twój plan, tak jak podaje go RevenueCat: który to plan, kiedy był kupiony, numer zakupu, do kiedy trwa oraz czy został anulowany, czy zwrócono za niego pieniądze i czy jest opłacony | Dopóki nie usuniesz go w aplikacji |
-| Ile minut łącznie trwały Twoje rozmowy i ile łącznie użyto AI | Dopóki nie usuniesz tego w aplikacji |
+| Ile minut łącznie trwały Twoje rozmowy i ile łącznie użyto AI, czy odbyła się już jakaś rozmowa i czy bezpłatna rozmowa została wykorzystana | Dopóki nie usuniesz tego w aplikacji |
 | Ile planu zostało wykorzystane, pod numerem zakupu | 70 dni od ostatniego użycia. Jeśli usuniesz swoje zapisy, Twój identyfikator jest z tego usuwany, a reszta zostaje na ten czas, żeby nikt nie mógł zacząć swoich minut od nowa |
-| Dla każdej rozmowy i każdego zapytania do AI: kiedy to było, do czego służyło, która to AI, jak długo to trwało lub ile AI zużyto i ile to kosztowało | 35 dni albo dopóki nie usuniesz tego w aplikacji |
+| Dla każdej rozmowy i każdego zapytania do AI: kiedy to było, do czego służyło, która to AI, jak długo to trwało lub ile AI zużyto, ile to kosztowało oraz numer, który OpenAI nadaje rozmowie z naturalnym głosem | 35 dni albo dopóki nie usuniesz tego w aplikacji |
 | Minuty, które daliśmy Ci ręcznie, z krótką notatką | Dopóki nie usuniesz ich w aplikacji lub my ich nie usuniemy |
 | Alarmy, gdy coś na naszym serwerze się zepsuje. Mówią, co się zepsuło, bez identyfikatora, bez adresu IP i bez żadnych Twoich słów | 30 dni |
 
@@ -106,7 +106,7 @@ Nic z tego nie zawiera tego, co mówisz lub piszesz. Poza alarmami jest to powi�
 
 ## Bezpłatna rozmowa
 
-Na każde urządzenie przypada jedna bezpłatna rozmowa. Żeby pozostała jedna, nasz serwer pyta Apple, czy to urządzenie już ją miało. W tym celu Twój telefon wysyła jednorazowy token po zainstalowaniu aplikacji i włączeniu rozmów i pamięci, a potem nowy, gdy zaczyna się bezpłatna rozmowa. Jeśli masz plan, nie używamy tokenu. Nigdy go nie zapisujemy. Apple przechowuje dla urządzenia znacznik, który mówi tylko „tak” lub „nie”. Nie mówi nam, kim jesteś, i zostaje, gdy usuniesz aplikację.
+Każde urządzenie może mieć jedną bezpłatną rozmowę przed Twoim pierwszym planem, dopóki możemy ją oferować. Żeby pozostała jedna, nasz serwer pyta Apple, czy to urządzenie już ją miało. W tym celu Twój telefon wysyła jednorazowy token po zainstalowaniu aplikacji i włączeniu rozmów i pamięci, a potem nowy, gdy zaczyna się bezpłatna rozmowa. Jeśli masz plan, nie używamy tokenu. Nigdy go nie zapisujemy. Apple przechowuje dla urządzenia znacznik, który mówi tylko „tak” lub „nie”. Nie mówi nam, kim jesteś, i zostaje, gdy usuniesz aplikację.
 
 ## Zakupy
 
@@ -129,13 +129,13 @@ Dziennik może zawierać informacje o Twoim zdrowiu, przekonaniach, poglądach p
 
 ## Jeśli możesz być w niebezpieczeństwie
 
-Aplikacja szuka oznak, że ktoś może być w niebezpieczeństwie. Twój telefon robi to sam, na podstawie listy słów, także wtedy, gdy rozmowy i pamięć są wyłączone. Gdy są włączone, szuka ich także AI firmy OpenAI. Jeśli niebezpieczeństwo wydaje się oczywiste, AI przestaje odpowiadać, a Twój telefon pokazuje, do kogo zadzwonić. Jeśli nie jest to pewne, telefon też pokazuje te numery, a w rozmowie AI pyta, czy nic Ci nie grozi.
+Aplikacja szuka oznak, że ktoś może być w niebezpieczeństwie. Twój telefon robi to sam, na podstawie listy słów, także wtedy, gdy rozmowy i pamięć są wyłączone. Lista obejmuje tylko język angielski, polski, niemiecki, hiszpański i francuski. Gdy rozmowy i pamięć są włączone, takich oznak szuka także AI firmy OpenAI. Jeśli niebezpieczeństwo wydaje się oczywiste, AI przestaje odpowiadać, a Twój telefon pokazuje, do kogo zadzwonić. Jeśli nie jest to pewne, telefon też pokazuje te numery, a w rozmowie AI pyta, czy nic Ci nie grozi.
 
 Robi to komputer i może coś przeoczyć. Nie słucha tego żaden człowiek, który mógłby wysłać pomoc, nikogo nie powiadamiamy, a nasz serwer nie zapisuje, że do tego doszło. Voice Of Self nie jest służbą ratunkową.
 
 ## Wyłączanie AI, usuwanie danych i Twoje prawa
 
-- **Wyłącz AI** w ustawieniach, w „AI usage”, w każdej chwili, także bez połączenia z internetem. Od tego momentu żadne z Twoich słów nie jest wysyłane. To, co zostało wysłane wcześniej, może zostać w OpenAI do 30 dni, w rzadkich przypadkach dłużej, jak opisano wyżej.
+- **Wyłącz AI** w ustawieniach, w „AI usage” (korzystanie z AI), w każdej chwili, także bez połączenia z internetem. Od tego momentu żadne z Twoich słów nie jest wysyłane. To, co zostało wysłane wcześniej, może zostać w OpenAI do 30 dni, w rzadkich przypadkach dłużej, jak opisano wyżej.
 - **„Erase everything”** (usuń wszystko) w ustawieniach usuwa Twój dziennik, wszystko, co pamięta Twój towarzysz, i Twoje ustawienia na tym telefonie, a także pliki wcześniejszej wersji. Twój losowy identyfikator zostaje na telefonie, zwykle także po usunięciu aplikacji, żeby opłacony plan nadal działał. „Erase everything” nie usuwa zapisów na naszym serwerze ani w RevenueCat i nie anuluje subskrypcji.
 - **„Delete your ID and records”** (usuń swój identyfikator i zapisy) w ustawieniach usuwa te zapisy. Nasz serwer od razu usuwa Twój identyfikator i wszystko, co jest pod nim zapisane, z wyjątkami podanymi w tabeli wyżej. W kopiach zapasowych Google może to zostać do 180 dni. W RevenueCat usuwamy to w ciągu miesiąca. Wyłącza to AI i zostawia Twój dziennik na telefonie. **Nie anuluje to subskrypcji.** Jeśli włączysz AI ponownie, telefon dostanie nowy identyfikator, a swój plan możesz przywrócić w aplikacji. Zapis o Twoim zakupie i znacznik bezpłatnej rozmowy zostają w Apple.
 - **Żeby zobaczyć te zapisy** albo żeby je usunąć, gdy nie masz już aplikacji, napisz na `voiceofselfapp@gmail.com` i dodaj „Your ID” z ustawień. Bez niego nie możemy ich znaleźć. Jeśli aplikacja została usunięta, zainstaluj ją ponownie na tym samym telefonie: „Your ID” zwykle nadal tam jest. Prosimy, nie wysyłaj wpisów z dziennika.

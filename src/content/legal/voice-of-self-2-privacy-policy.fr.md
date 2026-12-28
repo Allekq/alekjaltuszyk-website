@@ -14,7 +14,7 @@ L’application elle-même est en anglais. C’est pourquoi nous citons les noms
 
 ## En bref
 
-- Voice Of Self est un journal intime à qui vous pouvez parler. La voix avec laquelle vous parlez, votre compagnon, est une IA et non une personne.
+- Voice Of Self est un journal intime auquel vous pouvez parler. La voix avec laquelle vous dialoguez, votre compagnon, est une IA et non une personne.
 - Il n’y a pas de compte : pas d’adresse e-mail, pas de mot de passe, pas de connexion à faire.
 - Votre journal est stocké sur votre téléphone, sous forme chiffrée. Nous n’en avons aucune copie.
 - Les conversations et la mémoire utilisent l’IA. Elles sont désactivées tant que vous ne les activez pas. Sans elles, c’est un journal écrit, et aucun de vos mots n’est envoyé.
@@ -45,11 +45,11 @@ Deux choses sont différentes. Les fichiers d’une version antérieure n’ont 
 
 ## Ce qui est envoyé quand les conversations et la mémoire sont activées
 
-- **Pendant que vous parlez avec la voix naturelle** (« Natural voice »), le son va directement de votre téléphone à OpenAI, et la réponse revient sous forme de voix. Cela continue quand vous verrouillez le téléphone ou ouvrez une autre application, jusqu’à ce que vous mettiez fin à la conversation ou que personne n’ait parlé pendant quelques minutes. Notre serveur met la conversation en place et y met fin. Toutes les quelques secondes, notre serveur transmet aussi à OpenAI le texte de ce qui est dit, pour chercher des signes indiquant que vous avez peut-être besoin d’aide.
+- **Pendant que vous parlez avec la voix naturelle** (« Natural voice »), le son va directement de votre téléphone à OpenAI, et la réponse revient sous forme de voix. Cela continue quand vous verrouillez le téléphone ou ouvrez une autre application, jusqu’à ce que vous mettiez fin à la conversation ou que personne n’ait parlé pendant quelques minutes. Notre serveur met la conversation en place et y met fin. À intervalles de quelques secondes, notre serveur transmet aussi à OpenAI le texte de ce qui est dit, pour chercher des signes indiquant que vous avez peut-être besoin d’aide.
 - **Avec la voix légère** (« Light voice »), votre téléphone transforme ce que vous dites en texte. Notre serveur transmet ce texte à OpenAI. La réponse revient sous forme de texte, et votre téléphone la lit à voix haute. Le son de votre voix n’est pas envoyé.
 - **Quand vous voulez seulement qu’on vous écoute** (« Just listen »), votre téléphone note ce que vous dites. Le texte terminé est ensuite envoyé comme une entrée écrite.
 - **Avec une conversation** partent aussi une grande partie de ce que votre compagnon retient, de courts résumés de vos dernières entrées et de votre dernière semaine, vos propres mots tirés d’une entrée du même jour qui n’a pas encore pu être lue, certains de vos moments marquants, des notes sur ce qui est douloureux, le nom des choses que vous lui avez demandé de ne pas aborder, pour qu’il les laisse de côté, une note si quelque chose a été très dur ces derniers temps, votre prénom si vous en avez indiqué un, votre langue, la date, et si c’est le matin ou le soir.
-- **La note disant que quelque chose a été très dur** est envoyée pour que votre compagnon se montre doux et ne pose pas de questions à ce sujet. Après des signes indiquant que vous êtes peut-être en danger, elle dit que vous avez traversé un moment très dur. Elle est alors envoyée ce jour-là et les deux jours suivants. Après d’autres nouvelles difficiles, elle dit que quelque chose de dur est arrivé, et elle est envoyée pendant dix jours au plus. Elle n’en dit pas plus, mais même cela peut révéler quelque chose sur votre santé.
+- **La note disant que quelque chose a été très dur** est envoyée pour que votre compagnon se montre doux et ne pose pas de questions à ce sujet. Après des signes indiquant que vous êtes peut-être en danger, elle dit que vous avez traversé un moment très dur. Elle est alors envoyée ce jour-là et les deux jours suivants. Après d’autres nouvelles difficiles, elle dit que quelque chose de dur est arrivé, et elle est envoyée ce jour-là et pendant les dix jours suivants au plus. Elle n’en dit pas plus, mais même cela peut révéler quelque chose sur votre santé.
 - **Après une conversation ou une entrée écrite**, notre serveur transmet le texte à OpenAI, avec votre prénom si vous en avez indiqué un, la plus grande partie ou la totalité de ce que votre compagnon retient, y compris ce qu’il ne doit pas aborder, vos derniers moments marquants et de courts résumés d’entrées plus anciennes, sur les trois derniers mois environ. L’IA d’OpenAI propose un résumé, des choses à retenir, des questions pour la prochaine fois et des moments marquants, que vous pouvez modifier ou supprimer. Elle indique aussi quels sujets sont douloureux en ce moment.
 - **Une fois par semaine**, de courts résumés des entrées de la semaine et ses moments marquants sont envoyés pour le résumé de la semaine.
 - **Quand vous commencez un forfait**, jusqu’à 20 entrées que vous avez écrites auparavant sont envoyées une fois à OpenAI, pour que votre compagnon les connaisse.
@@ -92,9 +92,9 @@ OpenAI, Google (pour Firebase) et RevenueCat travaillent pour nous dans le cadre
 | --- | --- |
 | Un identifiant aléatoire pour ce téléphone. Dans l’application, il s’appelle « Your ID » (votre identifiant). Il est créé quand vous activez les conversations et la mémoire ou ouvrez la page des prix | Jusqu’à ce que vous le supprimiez dans l’application. Le fait qu’il a été supprimé reste noté pendant environ deux mois, pour que rien ne soit de nouveau enregistré sous cet identifiant |
 | Votre forfait tel que RevenueCat nous l’indique : lequel, quand vous l’avez acheté, le numéro de l’achat, jusqu’à quand il court, et s’il a été résilié, remboursé ou impayé | Jusqu’à ce que vous le supprimiez dans l’application |
-| Le nombre total de minutes pendant lesquelles vous avez parlé et la quantité totale d’IA que vous avez utilisée | Jusqu’à ce que vous le supprimiez dans l’application |
+| Le nombre total de minutes pendant lesquelles vous avez parlé, la quantité totale d’IA que vous avez utilisée, et l’information indiquant si vous avez déjà eu une conversation et si la conversation gratuite a été utilisée | Jusqu’à ce que vous le supprimiez dans l’application |
 | La part d’un forfait qui a été utilisée, sous le numéro de l’achat | 70 jours après la dernière utilisation. Si vous supprimez vos données enregistrées, votre identifiant en est retiré, et le reste est conservé pendant cette durée, pour que personne ne puisse recommencer ses minutes à zéro |
-| Pour chaque conversation et chaque requête à l’IA : l’heure, à quoi elle servait, quelle IA, la durée ou la quantité, et ce que cela a coûté | 35 jours, ou jusqu’à ce que vous le supprimiez dans l’application |
+| Pour chaque conversation et chaque requête à l’IA : l’heure, à quoi elle servait, quelle IA, la durée ou la quantité, ce que cela a coûté, et le numéro qu’OpenAI donne à une conversation avec la voix naturelle | 35 jours, ou jusqu’à ce que vous le supprimiez dans l’application |
 | Les minutes que nous vous avons données manuellement, avec une courte note | Jusqu’à ce que vous les supprimiez dans l’application, ou que nous les retirions |
 | Des alertes quand quelque chose tombe en panne sur notre serveur. Elles disent ce qui est en panne, sans identifiant, sans adresse IP et sans aucun de vos mots | 30 jours |
 
@@ -106,7 +106,7 @@ Rien de tout cela ne contient ce que vous avez dit ou écrit. À part les alerte
 
 ## La conversation gratuite
 
-Chaque appareil a droit à une conversation gratuite. Pour qu’il n’y en ait qu’une, notre serveur demande à Apple si cet appareil l’a déjà eue. Pour cela, votre téléphone envoie un jeton à usage unique après que vous avez installé l’application et activé les conversations et la mémoire, puis un nouveau quand la conversation gratuite commence. Si vous avez un forfait, nous n’utilisons pas le jeton. Nous ne le stockons jamais. Apple conserve pour l’appareil une marque qui dit seulement oui ou non. Elle ne nous dit pas qui vous êtes, et elle reste quand vous supprimez l’application.
+Chaque appareil peut avoir une conversation gratuite avant votre premier forfait, tant que nous pouvons la proposer. Pour qu’il n’y en ait qu’une, notre serveur demande à Apple si cet appareil l’a déjà eue. Pour cela, votre téléphone envoie un jeton à usage unique après que vous avez installé l’application et activé les conversations et la mémoire, puis un nouveau quand la conversation gratuite commence. Si vous avez un forfait, nous n’utilisons pas le jeton. Nous ne le stockons jamais. Apple conserve pour l’appareil une marque qui dit seulement oui ou non. Elle ne nous dit pas qui vous êtes, et elle reste quand vous supprimez l’application.
 
 ## Achats
 
@@ -129,7 +129,7 @@ Un journal peut contenir des choses sur votre santé, vos convictions, vos opini
 
 ## Si vous êtes peut-être en danger
 
-L’application cherche des signes indiquant que quelqu’un est peut-être en danger. Votre téléphone le fait lui-même à l’aide d’une liste de mots, même quand les conversations et la mémoire sont désactivées. Quand elles sont activées, l’IA d’OpenAI cherche aussi. Si le danger semble clair, l’IA s’arrête et votre téléphone montre qui appeler. Si ce n’est pas certain, votre téléphone montre aussi ces numéros et, dans une conversation, l’IA demande si vous êtes en sécurité.
+L’application cherche des signes indiquant que quelqu’un est peut-être en danger. Votre téléphone le fait lui-même à l’aide d’une liste de mots, même quand les conversations et la mémoire sont désactivées. Cette liste ne couvre que l’anglais, le polonais, l’allemand, l’espagnol et le français. Quand les conversations et la mémoire sont activées, l’IA d’OpenAI cherche aussi ces signes. Si le danger semble clair, l’IA s’arrête et votre téléphone montre qui appeler. Si ce n’est pas certain, votre téléphone montre aussi ces numéros et, dans une conversation, l’IA demande si vous êtes en sécurité.
 
 C’est un ordinateur qui fait cela, et des choses peuvent lui échapper. Il n’y a personne à l’écoute qui pourrait envoyer de l’aide, nous ne prévenons personne, et notre serveur n’enregistre pas que cela s’est produit. Voice Of Self n’est pas un service d’urgence.
 
