@@ -15,6 +15,7 @@ const audioBookChoicesBasePath = "/apps/AudioBookChoices/";
 export const takeMeSomewhereAppStoreHref =
   "https://apps.apple.com/pl/app/take-me-somewhere/id6776450751";
 export const logicGatesAppStoreHref = "https://apps.apple.com/app/id6833691656";
+export const codeWorkroomAppStoreHref = "https://apps.apple.com/app/id6835087306";
 export const planKeptAppStoreHref = "https://apps.apple.com/pl/app/plankept/id6762317618";
 // This storefront is live; the US listing returned 404 when verified 2026-11-17.
 export const voiceOfSelfAppStoreHref = "https://apps.apple.com/pl/app/voice-of-self/id6760653378";
@@ -92,6 +93,7 @@ export const siteRoutes = {
     logicGatesSupport: createInternalRoute(`${logicGatesBasePath}support/`),
     logicGatesLegalManifest: createInternalRoute(`${logicGatesBasePath}legal-manifest.json`),
     codeWorkroom: createInternalRoute(codeWorkroomBasePath),
+    codeWorkroomGet: createInternalRoute(`${codeWorkroomBasePath}get/`),
     codeWorkroomSupport: createInternalRoute(`${codeWorkroomBasePath}support/`),
     codeWorkroomPrivacyPolicy: createInternalRoute(`${codeWorkroomBasePath}privacy-policy/`),
     codeWorkroomTermsOfUse: createInternalRoute(`${codeWorkroomBasePath}terms-of-use/`),
@@ -350,11 +352,11 @@ export const appDirectory = [
     focus: "Code Workroom IDE brings local programming, guided exercises and user-directed Git to iPad.",
     pitch: "Make room for your next idea.",
     theme: "mint",
-    chips: ["Python · C · C++", "Bundled offline runtimes"],
+    chips: ["Python · C · C++", "Bundled offline runtimes", "Live on the App Store"],
     href: siteRoutes.apps.codeWorkroom.href,
     iconHref: withBase("/media/apps/code-workroom-ide/app-icon-180.png"),
     external: false,
-    releaseStage: "unreleased",
+    releaseStage: "released",
     platforms: ["iOS"],
   },
 ] as const satisfies readonly AppDirectoryItem[];

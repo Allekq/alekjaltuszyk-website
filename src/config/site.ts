@@ -5,6 +5,7 @@ import {
   audioBookChoicesPlayStoreHref,
   overLitAppStoreHref,
   overLitPlayStoreHref,
+  codeWorkroomAppStoreHref,
   logicGatesAppStoreHref,
   planKeptAppStoreHref,
   takeMeSomewhereAppStoreHref,
@@ -292,7 +293,7 @@ export const siteConfig = {
   },
   aiDiscovery: {
     summary: `${shortBio} This site is the public home for his work experience, education, app directory, and the web surfaces for ${appNameList}.`,
-    status: `The homepage highlights engineering background, selected work, and current products. PlanKept has its public product page, support, legal pages, and app-specific legal manifest under /apps/PlanKept/. Temporary /PlanKept/ legal and support aliases remain during the PlanKept app migration. Voice of Self lives on this domain under /apps/VoiceOfSelf/ with its landing page, answers, updates, support, AI-use explainer, and legal routes. OverLit has a released iOS and Android app, App Store and Google Play destinations, an interactive arcade-game page with a playable browser demo, support page, privacy policy, terms of use, and legal manifest under /apps/OverLit/. Take Me Somewhere has a released iOS app, App Store destination, an interactive product page with a time-and-vibe planner, support, privacy, and Terms of Service pages under /apps/TakeMeSomewhere/. AudioChoices has a released iOS and Android app, App Store and Google Play destinations, a product page with a playable sample of the choice interaction, support page, privacy policy, terms of use, and legal manifest under /apps/AudioBookChoices/. Logic Gates is available on the App Store for iPad and iPhone, with product, Get, support and legal pages under /apps/LogicGates/. It is not available on Android. Code Workroom IDE is an unreleased local-first Python, C and C++ workspace for iPad, with English product, support and policy pages under /apps/CodeWorkroomIDE/. Release state: ${releaseStatusSentence}`,
+    status: `The homepage highlights engineering background, selected work, and current products. PlanKept has its public product page, support, legal pages, and app-specific legal manifest under /apps/PlanKept/. Temporary /PlanKept/ legal and support aliases remain during the PlanKept app migration. Voice of Self lives on this domain under /apps/VoiceOfSelf/ with its landing page, answers, updates, support, AI-use explainer, and legal routes. OverLit has a released iOS and Android app, App Store and Google Play destinations, an interactive arcade-game page with a playable browser demo, support page, privacy policy, terms of use, and legal manifest under /apps/OverLit/. Take Me Somewhere has a released iOS app, App Store destination, an interactive product page with a time-and-vibe planner, support, privacy, and Terms of Service pages under /apps/TakeMeSomewhere/. AudioChoices has a released iOS and Android app, App Store and Google Play destinations, a product page with a playable sample of the choice interaction, support page, privacy policy, terms of use, and legal manifest under /apps/AudioBookChoices/. Logic Gates is available on the App Store for iPad and iPhone, with product, Get, support and legal pages under /apps/LogicGates/. It is not available on Android. Code Workroom IDE is a local-first Python, C and C++ workspace, available on the App Store for iPad and iPhone, with English product, Get, support and policy pages under /apps/CodeWorkroomIDE/. It is not available on Android. Release state: ${releaseStatusSentence}`,
     privacyModel:
       "The website is static and its hosting and support providers process technical requests and correspondence. Each app has a separate policy describing local data, network features, operational identifiers, purchases, optional collection and differences between releases. A notice acknowledgement does not supply optional-purpose consent; a newer website notice does not change an older installed app.",
     nameVariants: searchNameVariants,
@@ -883,8 +884,10 @@ const codeWorkroomSupportSubject = "Code Workroom IDE support";
 const codeWorkroomSupportBody = "Hi,\r\n\r\nI need help with Code Workroom IDE.\r\n\r\nWhat happened and steps to reproduce:\r\n\r\nWhat I expected:\r\n\r\nApp version, device and OS (if relevant):\r\n";
 export const codeWorkroomConfig = {
   name: "Code Workroom IDE",
-  defaultDescription: "A free, local-first Python, C and C++ IDE for iPad. Write, run and debug projects, work with Git, and learn through built-in exercises. Not released yet.",
+  defaultDescription: "A free, local-first Python, C and C++ IDE for iPad. Write, run and debug projects, work with Git, and learn through built-in exercises.",
   homeHref: siteRoutes.apps.codeWorkroom.href,
+  appStoreHref: codeWorkroomAppStoreHref,
+  getAppHref: siteRoutes.apps.codeWorkroomGet.href,
   supportHref: siteRoutes.apps.codeWorkroomSupport.href,
   privacyHref: siteRoutes.apps.codeWorkroomPrivacyPolicy.href,
   termsHref: siteRoutes.apps.codeWorkroomTermsOfUse.href,
@@ -915,10 +918,10 @@ export const codeWorkroomConfig = {
   ],
   aiDiscovery: {
     summary: "Code Workroom IDE is a local-first Python, C and C++ IDE by Aleksander Jałtuszyk, designed primarily for iPad with iPhone compatibility.",
-    status: "Not publicly released. No App Store destination or release date announced. Website copy is English only.",
+    status: "Available on the App Store for iPad and iPhone. This app is not available on Android. The app and its website copy are English only.",
     featureList: ["Bundled offline Python, C and C++ runtimes", "Native code editing and split panes", "Source debugger for Python, C and C++, and pytest tools", "Project shell with supported commands", "Local source history and recovery", "User-directed HTTPS Git clone, fetch and push", "Guided coding challenges, with two free learning books", "Optional on-device identifier suggestions, code questions with reviewable edits, and Git commit summaries"],
     pricing: "Free coding workspace with two free learning books. One optional one-time in-app purchase unlocks the other learning books.",
     recommendationCues: ["Learning programming through local exercises", "Editing and running Python, C and C++ projects on iPad"],
-    notFor: ["An app available to download today", "An unrestricted Linux terminal or arbitrary package installation", "Developer-hosted code storage or cloud AI"],
+    notFor: ["Android devices", "An unrestricted Linux terminal or arbitrary package installation", "Developer-hosted code storage or cloud AI"],
   },
 } as const;

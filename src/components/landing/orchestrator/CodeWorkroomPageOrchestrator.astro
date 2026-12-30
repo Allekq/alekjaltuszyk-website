@@ -12,6 +12,6 @@ const brandIconWebp = withBase("/media/apps/code-workroom-ide/app-icon-72.webp")
   <CodeWorkroomHero />
   <CodeWorkroomWorkspace />
   <CodeWorkroomMedia />
-  <section class="cw-container cw-close" data-rise><p class="cw-eyebrow">Built with care, still taking shape</p><h2>Good tools begin<br />with good questions.</h2><p>Have a question, an idea, or a workflow you care about?</p><a class="cw-button" href={codeWorkroomConfig.supportHref}>Get in touch ↗</a></section>
+  <section class="cw-container cw-close" data-rise><p class="cw-eyebrow">Free on the App Store</p><h2>Ready when<br />you are.</h2><p>The editor, the coding tools and two learning books are free.</p><a class="cw-button" href={codeWorkroomConfig.getAppHref}>Get the app ↗</a></section>
   <footer class="cw-footer cw-container"><a href={siteConfig.homeHref}>Made by Alek Jałtuszyk ↗</a><nav aria-label="Code Workroom IDE legal and support">{codeWorkroomConfig.footerLinks.filter((link) => link.href !== codeWorkroomConfig.homeHref).map((link) => <a href={link.href}>{link.label}</a>)}</nav></footer>
 </div>
